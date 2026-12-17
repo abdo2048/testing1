@@ -6,13 +6,14 @@
 # also the only person who can approve changes to it.
 #
 # ---------------------------------------------------------------------------
-# FILL THESE IN BEFORE INVITING ANYONE. Until the two handles below are real
-# GitHub accounts, every rule naming them is inert and R1 is enforced by
-# nothing but trust.
-#   ARENA_GITHUB_USERNAME  ->  @<arena-username>
-#   QWEN_GITHUB_USERNAME   ->  @<qwen-username>
-# Replace the four bracketed placeholders, commit, and confirm with a test
-# pull request from each account that editing the other's folder is blocked.
+# FILL THESE IN BEFORE INVITING ANYONE. Until the handles below are real GitHub
+# accounts, every rule naming them is inert and R1 is enforced by nothing but
+# trust. Three placeholders, repeated throughout this file:
+#   @<owner-username>  ->  your own GitHub handle
+#   @<arena-username>  ->  Arena AI's
+#   @<qwen-username>   ->  Qwen AI's
+# Replace all three, commit, and confirm with a test pull request from each
+# account that editing the other's folder is blocked.
 # ---------------------------------------------------------------------------
 
 # Default: everything belongs to the dataset owner. This is the rule that
