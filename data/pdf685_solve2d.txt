@@ -1,0 +1,26 @@
+TWO-DIMENSIONAL COORDINATE SOLVE FOR THE DISPLACED BLOCKS
+Method: for each candidate latitude, the best-fitting longitude is solved in closed
+form (residual mean divided by -4 min per degree) and then refined +/-2 min.
+Latitude is swept 22..33 E in 0.05 deg steps. Result is the coordinate pair that
+maximises exact-minute agreement, plus the nearest real city to that pair.
+
+=== طابا ===
+  solution : lon 30.95  lat 29.50   exact 85.0%   w1 100.0%
+  nearest real cities to that point:
+    الفـيــوم                 lon 30.841  lat 29.277   dist 27.0 km
+    6أكتـوبر                  lon 30.930  lat 29.921   dist 46.8 km
+    بنى سويف                  lon 31.093  lat 29.096   dist 46.8 km
+
+=== بلطيم ===
+  solution : lon 31.54  lat 31.10   exact 83.2%   w1 100.0%
+  nearest real cities to that point:
+    المنصورة                  lon 31.395  lat 31.021   dist 16.5 km
+    الحامول                   lon 31.153  lat 31.287   dist 42.4 km
+    دميـاط                    lon 31.822  lat 31.400   dist 42.6 km
+
+=== الحمام ===
+  solution : lon 30.83  lat 29.30   exact 84.0%   w1 100.0%
+  nearest real cities to that point:
+    الفـيــوم                 lon 30.841  lat 29.277   dist 2.8 km
+    بنى سويف                  lon 31.093  lat 29.096   dist 34.0 km
+    الفشن الجديدة             lon 30.656  lat 28.802   dist 57.8 km

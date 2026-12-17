@@ -1,0 +1,329 @@
+# RESUME — read this first
+
+Handoff note so a new session (or another model) can continue without re-doing the investigation.
+**`FINDINGS.md` is the full report; this file is the "where we are".**
+
+Last updated: 2026-12-17
+
+---
+
+## 0. TL;DR of the whole project
+
+ESA's official prayer times are **not a secret method**. They are the textbook Egyptian calculation (Fajr 19.5°, Isha 17.5°, Shafi Asr, real per-city coordinates, solar noon for Dhuhr, minute rounding) — reproducible with a good ephemeris to **99.67 % within ±1 minute** and **80.24 % exactly** over 696,894 archived values.
+
+The last minute is closed in public, not in secret: the open-source **Mihrab Methods** engine reports ESA **99.373 % exact "by the method alone"** plus **1,056 correction entries** to reach 100 % for **2026 only**. That correction list *is* the "100 % match" people brag about.
+
+We tested that engine against our own archive (it never had it): **100.000 % on the certified 2026 span**, but only **88.6 % exact / 99.82 % within ±1 min** for 2024–2025, and **82.1 %** for 2022–2025 (the 2023 coordinate incident). So the corrections are date-specific polish, not a generalisable model — and that answers the 2027 question.
+
+Nobody — not Mihrab, not cairoprayertime, not Aladhan, not any app — has **2027**. ESA's own site fills month-by-month.
+
+---
+
+## 1. State of the work
+
+| Item | Status |
+|---|---|
+| ESA archive harvest | **DONE** — 1,804 dates, 116,483 values, 82 cities, **2022-01-01 → 2026-12-09, zero gaps** |
+| Dar al-Ifta | **DONE** — 20 Wayback snapshots (2025-04 → 2026-11), **20/20 identical to ESA**, 0 differ |
+| Solar inversion | **DONE** — recovered real coordinates, 19.50°/17.49°, DST transitions, from the data alone |
+| Reconstruction accuracy | **DONE** — 80.24 % exact / **99.667 % within ±1 min** (see §4 for per-prayer) |
+| Data-quality incident | **QC PASSED (2026-12-13)** — 24 live re-fetches × 81 cities = 1,944 rows, **0 cells differ** from the archive; the 18 cities really are wrong on the live site May–Dec 2023 |
+| Mihrab / cairoprayertime | **TESTED (2026-12-08)** — 100.000 % on certified 2026; 88.648 % exact / 99.82 % within ±1 outside it |
+| `mihrab-methods` vs our 2022–2025 data | **DONE** — see §4b; corrections do **not** generalise |
+| 2023 incident QC refetch | **DONE 2026-12-13** — 1,944/1,944 rows identical to live site, 0 cells differ (`scripts/qc_refetch.mjs`, FINDINGS §12.5) |
+| Ramadan 1447 insakiyya | **EXTRACTED + VALIDATED (2026-12-13)** — Cairo, 29 days × 8 times; **174/174 = 100 % print = web** (user-verified); **imsak = fajr − 20**, **suhoor = imsak − 120** (FINDINGS §14, `data/emskaya_1447_cairo.json`) |
+| Bolbol 2015 paper | **READ + REPRODUCED (2026-12-13)** — 6/6 ESA values exact for 2015-04-20; paper's Asr/sunrise errors are its own, not ESA's (FINDINGS §15) |
+| Other Arabic papers (`some resources/`) | **FAST PASS DONE (2026-12-13)** — Hussein Kamal al-Din 1975 is the key find: Fajr k=**19°**, Isha k=17.5°, "nearest minute", and the documented historical **+5 min Maghrib / −5 min Sunrise تمكين** margin. Zainab Salim (Jordan) & Ahmad Fahmi (2023) are pure fiqh, no numbers. Now written up as **FINDINGS §16**. |
+| `printingmain.aspx` family | **CLOSED (2026-12-14)** — all three sibling pages saved to `some resources/` and read: presses-sector content only (machine lists, printing history, directorate remit), **zero prayer-time material**. By-product: printing is a separate sector from the geodesy/calendar directorate, which is *why* print and web agree to the minute (FINDINGS §13.4.1). |
+| `reports/` deliverables | **DONE (2026-12-13)** — `qc.md`, `reverse-engineering.md`, `dar-alifta.md`, all written for a stranger reader |
+| 2022 single-city key | **RESOLVED (2026-12-13)** — the city is **منوف**; the site itself serves only 1 row for Feb–Dec 2022 (verified live, `scripts/probe_2022_rows.mjs`) |
+| Per-city parameter table | **DONE (2026-12-13)** — `scripts/city_fit.mjs` → `data/city_fit.json`, 79 cities, all 19.5°/17.5°, **81.20 % exact / 99.778 % ±1** |
+| **2027 official calendar** | ***BREAKTHROUGH — ESA SERVES THE WHOLE OF 2027* (found 2026-12-17)** — the `praytimes.aspx` postback returns **78 city rows for every date from 2027-01-01 to 2027-12-31**; 2028-01-01 returns **0 rows** (probe to 2028-01-01). Static `/monthly/2027/1/*.jpg` still 404, so the year comes through the postback only. Spot check: ESA's own Cairo 2027-12-31 = **05:18 06:51 11:58 14:46 17:05 18:28**, identical to the leaked PDF row for the same date. Harvested with `scripts/harvest_esa.mjs --from=2027-01 --to=2027-12`. Probes: `scripts/probe_jan2027.mjs`, `scripts/probe_2027_extent.mjs` → `data/probe_jan2027.txt`, `data/probe_2027_extent.txt` |
+| ESA Facebook cards | **READ + VALIDATED (2026-12-14)** — 5 cities × 6 times; 31 Dec 2024 card **30/30 identical to archive**; 14 Dec 2026 card is **5 days past the archive end = first true out-of-sample test**: our inversion **27/30 = 90 % exact, 30/30 ±1** (FINDINGS §17) |
+| `hijri` column in archive | **UNUSABLE (found 2026-12-14)** — 343 labels for 116,483 rows; **89,809 (77.1 %) carry one string «30 ربيع الأول 1448»**. The page prints *today's* Hijri, not the row's → never use as a date key (FINDINGS §17.5, `scripts/hijri_audit.mjs`). Times unaffected. |
+| Egyptra.pro | **CLOSED FOOTNOTE (2026-12-14)** — owner ruled it out; no data contributed. Kept only as a cautionary illustration in FINDINGS §18 (declares our exact parameters 19.5/17.5/Shafi/−0.833 yet scores **45/54 = 83.3 %** vs ESA). Do not spend further effort on it. |
+| **Source review (§20)** | **DONE (2026-12-14)** — astronomycenter.net / IAC (Odeh) **independently names Egypt's 19.5°/17.5°** while arguing no study justifies anything but 18°; praytimes.org `Egypt 19.5/17.5`, no coordinates/rounding/accuracy claim; `mohamoud_2017.pdf` Table 1.0 is the **same convention census**, not an independent witness; **salatcalendar.com** (IAC's own calculator) **reaches only 54–64 % exact vs ESA**, and a forward model with IAC's coordinates + a **0.644° elevation dip** reaches **100 % ±1** — so the residual is elevation + city point, not the angle. Wrote `FINDINGS.md` §20, `reports/salatcalendar-vs-esa.md`, `scripts/salatcalendar_harvest.mjs` |
+| **2027 annual table (`685.pdf`)** | **SETTLED — IT *IS* THE AUTHORITY'S 2027 CALENDAR (2026-12-17)** — direct comparison against ESA's own published 2027 rows, **no model in between**: **157,314 / 157,320 values identical = 100.00 % exact**, 157,320 / 157,320 = 100.00 % within ±1 min, **73 whole-city blocks × 365 days**, every prayer at 100.00 %. The only 6 differences are all **2027-01-01** in the column labelled `رى` (one foreign row contaminating the head of the شلاتين column). 2 further blocks are OCR page-debris, not cities (`سيدي بر ي` 3 rows → سيدى برانى 18/18; `شالتيى` 1 row → شلاتين 6/6). Comparator: `scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt` (FINDINGS §19.3–§19.5). **The 84.91 % model figure is now a statement about *our reconstruction*, not about the leak's quality.** **Custody (unchanged)** — the Authority's working spreadsheet handed to a reporter (Excel 2019 → iLovePDF, author `shimaa`, no letterhead, created 6 min before the article). Contents: daily grid pp. 1–730, **imsakiyya pp. 731–811**, **Eid pp. 812–814**. **Clone check (`data/_check_clones.txt`):** the three clerical defects are in the Authority's own 2027 output — الحمام = الفيوم in **2,190/2,190 values for 2027** (all other years <8 %), طابا/بلطيم not clones (50.50 % / 46.48 %) |
+| **2027 Cairo rebuild (§19.7)** | **DONE (2026-12-16)** — `scripts/gen_2027_cairo.mjs` → `data/esa_2027_cairo.{xlsx,sql,json}`; **84.16 % exact / 100.00 % within ±1 min**, 129 perfect days, max difference 1 min. Imsakiyya block **80.46 % / 100.00 %**; −20/−120 margins exact on all 2,262 rows (RESUME §4d) |
+
+---
+
+## 2. Files
+
+| File | What it is |
+|---|---|
+| `FINDINGS.md` | Full living report (§0–§20 + changelog). **Primary deliverable.** |
+| `reports/qc.md` | Data-quality report: coverage, gaps, duplicates, anomalies, integrity checks. Self-contained. |
+| `reports/reverse-engineering.md` | The method report: inversion, recovered parameters, accuracy, residual physics, the Asr answer, all 79 cities. Self-contained. |
+| `reports/dar-alifta.md` | The mirror verdict with dates. Self-contained. |
+| `RESUME.md` | This handoff. |
+| `PLAN.md` | Original phase plan (partly superseded by this file). |
+| `ai_report_gemini.md` | Gemini conversation; claims scored in `FINDINGS.md` §13.2. |
+| `prayer conversation ai.md` | Older chat with another AI (motivation; several claims disproved). |
+| `data/esa.sqlite` | **The archive.** 116,483 rows. Tables: `days`, `observations`, `runs`. |
+| `data/raw/esa/*.html.gz` | Raw HTML per date (source of truth for re-parsing). |
+| `data/dar_wayback.json` | Parsed Dar al-Ifta snapshots. |
+| `data/solar_inversion.json` | Fitted lat/lon/angles per city. |
+| `scripts/*.mjs` | All working code (Node 26, ESM). |
+
+### Scripts that matter
+
+| Script | Purpose |
+|---|---|
+| `lib/esa.mjs` | WebForms client: `dayIndex`, `parseHidden`, `parseRows`, `to24`, `cityKey`, class `EsaSession` (cookie + ViewState, `post(arg)`, `goToMonth`, `day`). |
+| `harvest_esa.mjs` | Harvester → SQLite + gzip raw. Flags `--from --to --workers --delay --limit --force --no-raw`. Resume-safe. |
+| `verify_harvest.mjs` | Totals, cities/month, missing dates, Dar-vs-ESA join. |
+| `inspect_db.mjs` | Quick sanity rows + counts. |
+| `lib/solar.mjs` | Old rough NOAA model (kept for comparison only — **do not use**). |
+| `lib/sun.mjs` | **Meeus solar position** (current). `solarNoonMin`, `sunPos`, re-exports `latFromDayLength`, `asrAltitude`. |
+| `analyze_city.mjs` | Inverts lat/lon/angles/tz per city; `--tz` prints DST transitions. |
+| `reconstruct.mjs` | Full first-principles reconstruction + accuracy + residual histogram. |
+| `eras.mjs` | Per-era coordinate fits + the 2023 data-quality incident. |
+| `city_fit.mjs` | **Per-city** lat/lon/angles over the clean 2024+ era → `data/city_fit.json`; 81.20 % exact / 99.778 % ±1. |
+| `fb_card_check.mjs` | ESA Facebook cards vs archive (2024-12-31, 30/30) and vs our model (2026-12-14, out-of-sample 27/30). |
+| `fb_card_crop.py` | Crops card table/header regions; keeps crops ≤1800 px so vision does not downsample. |
+| `hijri_audit.mjs` | `hijri` column census — 343 labels, 89,809 rows sharing one string; proves it is a page-timestamp artefact. |
+| `probe_2022_rows.mjs` | Proves the Feb–Dec 2022 single-row pages are site-side (city = منوف). |
+| `bolbol_check.mjs` | Reproduces the 2015 Benha paper's ESA test case 6/6. |
+| `emskaya_validate.mjs` | Hand-read Ramadan 1447 insakiyya → 174/174 vs archive; writes `data/emskaya_1447_cairo.json`. |
+| `qc_refetch.mjs` | Live re-fetch QC: 1,944 rows, 0 differences. |
+| `diag_residuals.mjs` | Finds cities/eras with bad coordinates. |
+| `dar_wayback_harvest.mjs` | Wayback → Dar snapshots (`--compare`). |
+| `probe_misrquran*.mjs`, `misrquran_vs_esa.mjs` | Radio Qur'an API discovery + comparison. |
+| `aladhan_vs_esa.mjs` | Aladhan `method=5` vs ESA. |
+
+**Note:** observations use `provider='esa_daily'` (not `'esa'`). Wrong string silently returns 0 rows.
+
+---
+
+## 3. Established facts — do not re-derive
+
+### ESA site
+- Calendar postback: `__EVENTTARGET=ctl00$placeholder1$Calendar1`; argument = **days since 2000-01-01**; month nav = `V<same>`; **±1 month only**; out of range → HTTP 500.
+- `?date=` is a **trap** (echoed into `action=`, grid still shows today). No query param selects data.
+- `monthlymwaket.aspx`: 2 dropdowns (city, month), **no year** (`DateTime.Now.Year`); city values contain **tatweel**.
+- Image archive: `https://www.esa.gov.eg/monthly/<Y>/<M>/<D>.jpg` (no `/images/`), starts 2024-09-01.
+- Data is a DB filled **one month at a time**, ~5–10 days before the month. Whole-month JPEG batch shares one `Last-Modified`.
+- No API: every `.asmx`, `/api/*`, `.ashx`, swagger, alternate page → 404. `/login.aspx` exists (admin CMS).
+
+### ESA numbers
+- Method: **19.50° / 17.49°**, Shafi Asr, Maghrib = sunset, Dhuhr = solar noon.
+- Coordinates: **real per-city**, recovered from the data (Cairo 30.052 / 31.293 vs true 30.044 / 31.236 — note the ~0.057° eastward longitude, consistent with a survey/triangulation point rather than the city centre).
+- DST: inferred from Dhuhr alone — **+2, → +3 on 2026-04-24, → +2 on 2026-11-01** (matches Egypt's rule).
+- **Retracted:** "ESA uses a non-iterative Asr formula." With correct coordinates the difference is indistinguishable (mean 0.03 vs 0.04 min). The seasonal signal was adhan's bias.
+
+### Archive shape
+- 2022-01: 79 cities × 31 days (pilot import).
+- 2022-02 → 2022-12: **1 city/day**, keyed under an unidentified `city_key`.
+- 2023-01 → 2023-12: 81 cities/day.
+- 2024: 79 cities/day. 2025–2026: 78 cities/day.
+- 82 distinct cities over all history.
+
+### Third-party sources
+| Source | Behaviour |
+|---|---|
+| Dar al-Ifta `/ar/Partial/_TimePrayer?town=` | **Verbatim ESA mirror** (20/20 over 16 months). Display bugs: Dhuhr printed `11:46 م`, no ص/م, broken "next prayer" highlight, option `45792`. |
+| Radio Qur'an `api.misrquran.gov.eg/api/PrayerTimes/GetTodaysTimes?lat=&lng=` | Own engine, **today only, UTC**, 31/36 exact vs ESA (86.1 %). |
+| Aladhan `method=5` | 64.5–90.3 % exact, ±1 min. **Not** a match. |
+| adhan (npm) | 84–88 % exact; its `Egyptian()` preset wrongly adds +1 min to Dhuhr — zero it. |
+| **Mihrab Methods** (MPL-2.0) | Egypt: 77 places, 168,630 times, **0 off**, **99.373 % by method alone**, **1,056 corrections**, **2026 only**. |
+| cairoprayertime.com | Thin front-end over Mihrab + Dar al-Ifta table. Honest about 2026-only certification. |
+
+---
+
+## 4. Current accuracy (the headline table)
+
+Reconstruction over 696,894 values, 2022–2026, Meeus ephemeris, era-specific coordinates:
+
+| Prayer | Exact | Within ±1 min |
+|---|---|---|
+| Fajr | 75.2 % | 99.31 % |
+| Sunrise | 79.6 % | 99.83 % |
+| Dhuhr | 94.7 % | 99.92 % |
+| Asr | 85.4 % | 99.86 % |
+| Maghrib | 75.6 % | 99.73 % |
+| Isha | 71.0 % | 99.35 % |
+| **All** | **80.24 %** | **99.667 %** |
+
+Interpretation: exact-minute reproduction is capped by minute quantisation + a sub-minute ephemeris difference. **Judge any claim on "within ±1 min", not "exact".**
+
+**Per-city fit, clean era (2024-01-01 → 2026-12-09), all 79 cities** (`scripts/city_fit.mjs`): **81.20 % exact / 99.778 % within ±1 min**, and every city fits **19.5° / 17.5°** to within ±0.03°. This is the fairest headline, because the 2022–2023 era contains ESA's own coordinate bugs. Dhuhr's 94.7 % is the practical ceiling — its parameter was fitted from Dhuhr itself.
+
+### 4a. Residual physics — why ~80 % is the ceiling
+
+A model off by `r` seconds disagrees with the rounded minute only when the true instant lies within `r` s of a half-minute boundary: probability ≈ `r/60`. With 8–15 s residuals that predicts 75–87 % exact — exactly what is observed. The biases are **seconds** (fajr −4 s, sunrise −4 s, dhuhr 0, asr +4 s, maghrib +8 s, isha +8 s), so nothing is systematically wrong.
+
+**The "+1/+2 min Maghrib safety margin" hypothesis is NOT supported.** The 1975 Al-Azhar article documents such a margin historically (add 5 min to Maghrib, subtract 5 from Sunrise), but the modern site does not do it: sunrise's bias is −4 s and its ±1 histogram is symmetric (11,657 : 11,653). A one-sided Maghrib margin would have lengthened the apparent day, forced the latitude fit low, and produced a matching +5 min bias in sunrise. Sunrise and Maghrib cannot both be right if the margin exists — and both are right. The real asymmetry is only ~8 s, the size of an unspecified last-digit convention.
+
+### 4b. Mihrab Methods vs our archive (2026-12-08)
+
+| Period | Mihrab status | Values | Exact | Within ±1 |
+|---|---|---:|---:|---:|
+| 2026 (certified) | corrections ON | 158,466 | **100.000 %** | 100 % |
+| 2024–2025 | method only | 337,716 | 88.648 % | **99.82 %** |
+| 2022–2025 | method only | 520,668 | 82.077 % | ~95 % |
+
+- Their 100 % is **real** and reproduced against data they never had.
+- It is **entirely the 1,056-entry correction table**: the engine alone is 88.6 % exact.
+- The 82.1 % figure is the 2023 incident (their modern survey coordinates cannot reproduce ESA's wrong rows).
+- Mihrab's coordinates are **survey points** (Cairo 30.075 / 31.2764 ≈ 3.4 km NE of the centre) — corroborating the geodetic-station claim and our recovered 31.293.
+- Unmatched labels: ديرب نجم، منوف، ابو تشت، سمالوط، **مدينة 15 مايو** (3,294 rows).
+
+**Consequence:** outside a certified year the best engine is ~99.8 % within ±1 min. That is the ceiling for anyone publishing "ESA 2027" before ESA does.
+
+### The 2023 incident (publishable)
+18 cities (mostly `الجديدة` new towns + طابا، منوف، راس غارب) published times of a **different location** (offset 1–16 min) during 2023-05 → 2023-12. Same wrong coordinate table also appears in the Jan-2022 pilot (offsets agree to 0.1 min), was partially fixed 2023-01, regressed 2023-05, and fully fixed in the 2024-01 rebuild. Independent corroboration: Mihrab's verification doc says days where "another town's times under a name" appear were set aside and listed.
+
+**QC status: PASSED 2026-12-13** — 24 live re-fetches, 1,944 rows, 0 cells differ. The rows are on the live site, not a harvest artifact.
+
+### 4c. The 2027 annual table — the strongest evidence in the project (2026-12-14)
+
+A leaked 365-day 2027 table (`685.pdf`, from a Vetogate article) was scored against our **archive-derived** model — i.e. a genuine forward prediction, since the model has never seen a 2027 value.
+
+| | Result |
+|---|---|
+| Blocks assigned (label-free, exact% as discriminator) | **69 of 72** |
+| Values compared, all 365 days, correct 2027 DST | **150,636** |
+| Exact | **84.91 %** |
+| Within ±1 min | **99.99 %** (9 values outside) |
+
+That is the model's own noise floor (§4, 80–81 % exact). The PDF is a **correct re-implementation of the same algorithm**, not a coincidence. Proof of rounding convention: floor/ceil both ≈50 %, round ≈77–98 % per prayer — **ESA rounds, never truncates**; mean residuals are ±0.06 min.
+
+Three blocks fail, all for clerical reasons established by fitting coordinates back out of the numbers:
+- **الحمام** — byte-identical to الفيوم **365/365**; a copy-pasted city row.
+- **طابا** — a correct computation at **30.95 °E** instead of its real 34.39 °E (longitude-only error, 13.8 min).
+- **بلطيم** — a correct computation at **(31.54, 31.10)** instead of (31.095, 31.351); its latitude cell holds ~its own longitude.
+
+**Keep two claims apart:** the *arithmetic* is demonstrably the Authority's; the *document* is the Authority's working spreadsheet passed along rather than published (Excel 2019 → iLovePDF, author `shimaa`, no letterhead, created 6 min before the article). It contains all three tables: daily grid pp. 1–730, **Ramadan imsakiyya pp. 731–811** (8 Feb – 8 Mar, 78 cities; `Imsak = Fajr − 20` and `Suhoor = Imsak − 120` exact on all 2,262 rows) and **Eid prayers pp. 812–814**. Full write-up: FINDINGS §19.
+
+### 4d. The 2027 annual table against the Authority itself, and the Cairo rebuild (2026-12-16 → 17)
+
+**First, the direct comparison — no model in between.** Once ESA published 2027 on its own site the leaked table could be scored against the source itself: `scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt`.
+
+| | Result |
+|---|---|
+| Whole-city blocks compared | **73 of 75** (2 are page debris) |
+| Values compared | **157,320** |
+| Identical to the minute | **157,314 = 100.00 %** |
+| Within ±1 min | **157,320 = 100.00 %** |
+| Prayers below 100.00 % | **none** |
+
+Every one of the 6 non-zero differences is **2027-01-01 in the column labelled `رى`** (+37 Fajr, +43 Sunrise, +27 Dhuhr, +12 Asr, +11 Maghrib, +16 Isha) — a single foreign row at the head of the شلاتين column; from 2027-01-02 that column is exact for 364 days. The judgement is therefore unambiguous: **the leaked table is the Authority's own 2027 calendar, value for value.** The model score below is consequently a measurement of *our reconstruction*, not of the table.
+
+Two blocks are excluded as page-continuation debris rather than cities, and both are perfect on the rows they kept: `سيدي بر ي` (3 rows → سيدى برانى, 18/18) and `شالتيى` (1 row → شلاتين, 6/6). Three ESA cities are simply absent from the PDF — `العلمين`, `المنصورة الجديدة`, `بورسعيد الجديدة سلام` — the newest entries on the list, which dates the table.
+
+**Clone check** (`scripts/_check_clones.mjs` → `data/_check_clones.txt`): the three clerical defects found by the model are in the Authority's own published output, not introduced by the leak. **الحمام and الفيوم are identical in all 2,190 values of 2027** and agree on under 8 % of values in 2022, 2024, 2025 and 2026 — so the duplication happened while the 2027 table was assembled. طابا (50.50 %) and بلطيم (46.48 %) are **not** clones; they are wrong-coordinate computations.
+
+**Second, the rebuild.** `scripts/gen_2027_cairo.mjs` regenerates Cairo 2027 from fitted coordinates + 19.5°/17.5° + Shafi Asr + the per-prayer rounding bias, with the summer-time window derived from the calendar (last Friday of April → last Thursday of October).
+
+| | Result |
+|---|---|
+| Values compared (365 days × 6 prayers) | **2,190** |
+| Exact | **1,843 = 84.16 %** |
+| Within ±1 min | **2,190 = 100.00 %** |
+| Days matching on all six prayers | **129 of 365** |
+| Largest difference anywhere | **1 minute** |
+| Mean offset, every prayer | **inside ±0.08 min** |
+
+Deliverables: `data/esa_2027_cairo.xlsx` (6 sheets incl. colour-coded comparison), `data/esa_2027_cairo.sql` (2 tables + view, 365 rows each), `data/esa_2027_cairo.json`.
+
+**Imsakiyya forward check:** the 29 Ramadan days score **80.46 % exact / 100.00 % within ±1 min** (174 Cairo values); its Fajr equals the daily-table Fajr on all 29 dates, and the −20/−120 margins are exact on **all 2,262 rows** — the §14 Cairo-1447 convention is national policy, not a Cairo habit.
+
+---
+
+## 5. Open questions
+
+1. ~~**2022 single-city key**~~ **ANSWERED 2026-12-13: `منوف`.** Verified live — the site itself returns one row for any Feb–Dec 2022 date.
+2. ~~**Maghrib/Isha positive skew**~~ **ANSWERED 2026-12-13: not a margin.** ~8 s bias; the historical 5-min تمكين is gone. See §4a.
+3. **Geodetic points vs city centres** — the recovered longitude offsets are systematic and eastward for Cairo. Test by comparing recovered coordinates with the official geodetic station list, if obtainable.
+4. ~~`esa.gov.eg/printingmain.aspx`~~ **CLOSED 2026-12-14** — the three sibling pages were read: presses-sector content only (machine list, printing history, directorate remit), no prayer-time material. See FINDINGS §13.4.1.
+5. ~~Does Mihrab's correction table generalise?~~ **Answered 2026-12-08: no.** See §4b.
+6. **The remaining ~8 s PM bias** — open but low-value. Candidate causes: one rounded internal solar position reused, or EoT evaluated at 0h UT instead of at the event. Would need sub-minute ground truth that ESA does not publish.
+7. **The 2023 wrong-coordinate table** — does it match a specific published gazetteer or a projected/planned-town location? Would explain the `الجديدة` pattern.
+
+---
+
+## 6. Next tasks, in order
+
+1. ~~QC refetch of the 2023 incident~~ **DONE 2026-12-13** — passed, zero cell differences; the incident is publishable.
+2. ~~Write `reports/qc.md` and `reports/reverse-engineering.md`~~ **DONE 2026-12-13** — plus `reports/dar-alifta.md`; all three written for a stranger reader.
+3. ~~Check `printingmain.aspx`~~ **CLOSED 2026-12-14** — three sibling pages read from `some resources/`; printing-sector content only, no calculation material (FINDINGS §13.4.1).
+4. ~~Resolve the 2022 single-city key~~ **DONE** — `منوف`.
+5. ~~Watch for January 2027~~ **ANSWERED 2026-12-17, and it over-delivered** — ESA now serves **every day of 2027** for all 78 cities through the `praytimes.aspx` postback (2028 returns 0 rows). No watch is needed for the rest of the year. Harvested to `data/esa.sqlite`.
+6. ~~Compare the printed 2027 calendar vs the site~~ **DONE 2026-12-17 — and the answer is unambiguous.** Direct comparison, no model: `scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt`. **157,314 / 157,320 values identical = 100.00 %**, 73 whole-city blocks × 365 days, all six prayers at 100.00 %; the 6 remaining differences are one contaminated row on 2027-01-01. The PDF's custody question is answered in practice: the table is the Authority's own calendar. The only test still worth running is the printed-book vs website check for the three defective cities (§7).
+7. **Optional, high value:** extract the remaining ~80 city Ramadan 1447 insakiyyas in `1447/` — same layout, gives ESA's imsak/suhoor margin for every city (it exists nowhere else), and tests whether −20/−120 is national policy.
+8. **Optional:** mine the 1975 Al-Azhar article's Riyadh worked example as a third independent numeric cross-check.
+
+**Done:** `mihrab-methods` vs our archive — 100.000 % (2026 certified) / 88.648 % exact, 99.82 % ±1 (2024–2025). Script: `scripts/compare_mihrab.mjs`. **Source review (§20)** — the four public "how does Egypt compute it" sources read and scored: praytimes.org, astronomycenter.net (IAC), `mohamoud_2017.pdf`, salatcalendar.com.
+
+---
+
+## 7. How to resume
+
+```
+Read RESUME.md and FINDINGS.md in E:\egyptian general authority of survey prayer time,
+then continue with §6 task 5 (watch for January 2027 from 2026-12-15).
+The three reports in reports/ are complete and self-contained — read them for the
+polished narrative, FINDINGS.md for the full evidence trail.
+```
+
+Environment: Windows, Node **v26.13.1** (built-in `node:sqlite`, no native deps), ESM `.mjs`, working dir `scripts/`, DB at `../data/esa.sqlite`.
+
+---
+
+## 8. Session log
+
+- **2026-12-06** — Site recon: postback protocol, monthly page, image archive, publication calendar, coverage, first adhan comparison, Aladhan `method=5` test.
+- **2026-12-07 (am)** — Dar al-Ifta mirror proven; radio API discovered; harvest tooling built and validated.
+- **2026-12-07 (pm)** — Full harvest (1,804 dates). Solar inversion → textbook method; Asr claim retracted. Era analysis → 2023 coordinate incident; accuracy 80.24 % / 99.667 %.
+- **2026-12-07 (night)** — Read Gemini report; verified Mihrab Methods claim from its own certification record; this handoff rewritten; next task = test Mihrab against the archive.
+- **2026-12-08** — Tested Mihrab against our 520,668-value archive: 100.000 % on certified 2026, 88.648 % exact / 99.82 % ±1 for 2024–2025, 82.077 % for 2022–2025. Corrections proven non-generalisable. `FINDINGS.md` §13.6 written; next task = 2023 incident QC refetch.
+- **2026-12-13** — Read second Gemini chat (all retractions confirmed); **QC-passed the 2023 incident** (1,944/1,944 live rows identical, 0 cells differ); **extracted the Ramadan 1447 insakiyya** and validated it against the archive — **174/174 = 100 %**, imsak = fajr − 20, suhoor = imsak − 120; **read and reproduced the Bolbol 2015 paper** (6/6 exact; its Asr/sunrise errors are its own); **fast-passed the other Arabic papers** (Hussein Kamal al-Din 1975 = Fajr 19°, the historical 5-min Maghrib تحقيق/تمكين, "nearest minute"); **resolved the 2022 key = منوف** (site-side, verified live); built `scripts/city_fit.mjs` → 79-city table, all 19.5°/17.5°, 81.20 % exact / 99.778 % ±1; **wrote `reports/qc.md`, `reports/reverse-engineering.md`, `reports/dar-alifta.md`**. Next: watch January 2027 from 2026-12-15.
+- **2026-12-14** — Closed `printingmain.aspx` permanently: saved and read all three sibling pages (some resources/), all presses-sector content with **no prayer-time material** (FINDINGS §13.4.1); by-product: printing is a separate sector from the geodesy/calendar directorate, explaining print≡web to the minute. Promoted the **1975 Al-Azhar article** to its own section (FINDINGS §16): Egyptian convention then was **Fajr 19° / Isha 17.5°** (angle changed by 2015), **nearest-minute** rounding, and a deliberate **+5 min Maghrib / −5 min Sunrise تمكين** — which the modern 8-second skew shows is no longer applied. Also: read ESA's two **Facebook prayer cards** — 31 Dec 2024 gives **30/30 identical to the archive**, 14 Dec 2026 is **five days past the archive end** and is therefore the first true out-of-sample test: our inversion scores **27/30 = 90 % exact / 30/30 ±1** (and beats Egyptra's 25/30 on the same card). Found the archive's **`hijri` column is a page-timestamp artefact** — 89,809 of 116,483 rows (77 %) all say «30 ربيع الأول 1448» because the page prints *today's* Hijri, so it must never key a date. Assessed **egyptra.pro** at the user's request: a travel operator's SEO pages (31 cities, no history, `?date=` ignored, no API) that nonetheless declare our exact recovered parameters (19.5°/17.5°/Shafi/−0.833°) and still land **83.3 %** exact against ESA — the thesis in miniature; its insakiyya uses imsak = fajr − 10, not ESA's −20. Written up as **FINDINGS §17–§18**. Next: January 2027 watch (starts 2026-12-15).
+- **2026-12-14 (source review)** — Read the four public sources normally cited as the answer to "does anyone else compute Egypt's times", and wrote **FINDINGS §20**. **astronomycenter.net** is the International Astronomical Center (IAC, UAE); its 2001 article is by **محمد شوكت عودة** (head of ICOP, head of the Jordanian Astronomical Society's crescent/prayer-time committee, member of the Jordan and UAE official crescent committees). Its §7-3 **independently names Egypt's convention as 19.5° Fajr / 17.5° Isha** — corroborating our inversion from outside — **and simultaneously argues no real study justifies any angle but 18°**, i.e. an explicit outside critique of the Authority. IAC's own method is **18°/18°**, horizon **90.83333°**, an Asr with a refraction correction, elevation-dip support (1000 m → 91.948°), advice to compute Fajr/sunrise at a city's **east** edge and the rest at its **west** edge (opposite of ESA's single point), and **no rounding rule at all**. **praytimes.org** gives `Egypt | 19.5° | 17.5° | = Senset | mid Sunset to Sunrise` — no coordinates, no rounding, no accuracy claim, and assigns that "Egyptian" method to "Africa, Syria, Lebanon, Malaysia" as a *regional default*. **`some resources/mohamoud_2017.pdf`** (Mohamoud, *Middle-East Journal of Scientific Research* 25(8):1650–1663, 2017, DOI 10.5829/idosi.mejsr.2017.1650.1663) studies East-African capitals + Mecca, contains **no Egyptian data**, and its Table 1.0 cites Egypt at 19.5/17.5 — but that table is byte-for-byte the **same convention census** (ISNA 15/15, MWL 18/17, Karachi 18/18, Qum 16/14), so the three sources are **one witness repeating itself, not three**. **salatcalendar.com** is the IAC's own consumer calculator (`og:description: Prayer Times by IAC`, CodeIgniter, co-branded with an Islamic-affairs logo). Reverse-engineered its unauthenticated endpoints — `POST index.php/app/set_location` (bracketed `geoData[...]` fields; it snaps your coordinate onto IAC's own city record and echoes IAC's lat/lng/altitude back, ~1 km radius, otherwise invents an `id:null` ad-hoc location with `TimeZone:"A"`) and `POST index.php/app/get_period` with `from`/`to` + session cookie → HTML table. Scored 2026, 343 days, 14 snapped cities: **54–64 % exact, nothing near a match**; 10 cities excluded rather than reported as zeros. Then **proved the mechanism instead of guessing it**: our model on IAC's own coordinates with elevation OFF reproduces Fajr/Dhuhr/Asr/Isha at 100 % ±1 but is systematically wrong on sunrise/sunset (0.00 %); adding the standard dip `acos(R/(R+h))` = **0.644° at 402.5 m** lifts sunrise to 64.72 % and maghrib to 58.31 % exact and the whole table to **100.00 % ±1 / 75.27 % exact**. So **the entire ESA-vs-IAC residual is the elevation term plus which point each calls the city centre — not the angle, not the Asr school, not rounding.** Also recorded that IAC's article recommends 18°/18° while IAC's own product runs 19.5/17.5 (the angle it publicly argued was unjustified), and quantified the angle's real cost: switching Cairo to 18° moves **Fajr +7.1 min (+9.5 in June)** and **Isha +2.4 to +3.1 min**. Wrote `reports/salatcalendar-vs-esa.md` and `scripts/salatcalendar_harvest.mjs`.
+- **2026-12-14 (2027 table)** — Validated the **leaked 2027 annual table** against a genuine forward prediction. Provenance nailed (Vetogate `5786988`; PDF = Excel 2019 → iLovePDF, author `shimaa`, created 6 min before publication, no letterhead). Extraction defeated three defects (`#` = narrow-column placeholder on the date column; `M/D/YYYY`; numeric cells in visual RTL order) and fixed a **12-hour-clock bug in our own scorer** that turned Dhuhr 13:05 into 01:05. Definitive label-free assignment (`scripts/pdf685_final.mjs`): **69/72 blocks, 150,636 values, 84.91 % exact / 99.99 % within ±1 min** — the model's own noise floor. Rounding proven (`floor`/`ceil` ≈50 %, `round` 77–98 %), so ESA **rounds, never truncates**. All three failing blocks solved: **الحمام = byte-copy of الفيوم 365/365**; **طابا correct at 30.95 °E not 34.39 °E** (13.8 min, longitude only); **بلطيم correct at (31.54, 31.10)**, a partly-swapped coordinate pair. Written up as **FINDINGS §19**; egyptra.pro (§18) downgraded to a closed footnote at the owner's request.
+- **2026-12-16 (2027 rebuild)** — The owner converted the leaked PDF to `prayer_times_2027_egypt.xlsx` (10 sheets: 12h/24h daily grids, by-city, Ramadan imsakiyya 1448, Eid prayers, QA, city directory, sanity check, method). Reading it corrected four §19 claims and produced the first **generated** deliverable. **Corrections:** (a) the PDF **does** carry the **Ramadan imsakiyya, pp. 731–811** — a separate 8-column table, one page per city, **29 days from 8 Feb 2027**, headers split into `Assr_H/Assr_M … Mghrb_H/Mghrb_M` with an eighth column that is **Suhoor** printing under a header mangled to `ohor_`; (b) it **does** carry the **Eid prayers, pp. 812–814**; (c) **`15-May` is the town of 15 مايو**, romanised, a genuine 19-row block — not a misread date cell; (d) the **missing AM/PM is not a defect** for a human reader, only a parser trap. Custody was upgraded from "unproven" to "consistent, and best explained by one path": a government office's working spreadsheet handed to a reporter, which is why it has no letterhead and a `shimaa` author field. **Verification:** the workbook's 2,262 imsakiyya rows satisfy `Fajr − Imsak = 20` and `Imsak − Suhoor = 120` with **zero exceptions across all 78 cities**, so the §14 Cairo-1447 margin is national policy. **New deliverable:** `scripts/gen_2027_cairo.mjs` regenerates all 365 Cairo days with the summer-time window derived from the calendar, and writes `data/esa_2027_cairo.{json,sql,xlsx}`. Score against the leaked Cairo block: **1,843/2,190 = 84.16 % exact, 2,190/2,190 = 100.00 % within ±1 min, 129 of 365 days perfect, largest difference 1 minute, every mean offset inside ±0.08 min.** The 29 Ramadan days score **80.46 % / 100.00 %**, and the imsakiyya Fajr equals the daily-table Fajr on all 29 dates. **Also established:** the PDF **renders correctly** — only its embedded text layer is broken (page 1 reads `قسقسقسقسقسقس` where the header should be and fuses each row into `city + digits + M/D/YYYY`), so Arabic garbling in extraction is our tooling's fault, not the document's. Written up as **FINDINGS §19.7**; `reports/reverse-engineering.md` line 455 corrected and checked for self-correction narration.
+- **2026-12-17 (the decisive comparison)** — With ESA serving the whole of 2027, the leaked table was scored **against the Authority's own published rows with no model in between** (`scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt`): **157,314 / 157,320 values identical = 100.00 % exact**, 157,320/157,320 within ±1 min, **73 whole-city blocks × 365 days, every prayer at 100.00 %**. All six non-zero differences are **2027-01-01 in the column labelled `رى`** (+37 Fajr, +43 Sunrise, +27 Dhuhr, +12 Asr, +11 Maghrib, +16 Isha) — one foreign row at the head of the شلاتين column; 364/364 days after it are exact. Two of the 75 blocks are page-continuation debris rather than cities (`سيدي بر ي` 3 rows → سيدى برانى 18/18; `شالتيى` 1 row → شلاتين 6/6) and are excluded from the totals but reported. Three ESA cities are absent from the PDF (`العلمين`, `المنصورة الجديدة`, `بورسعيد الجديدة سلام`) — the newest on the list, which dates the table. **Frame shift:** the 84.91 % model figure is now a statement about *our reconstruction*, not about the leak's quality; the leak **is** the Authority's calendar. **Clone check** (`scripts/_check_clones.mjs` → `data/_check_clones.txt`): the three clerical defects are upstream — **الحمام and الفيوم are byte-identical across all 2,190 values of 2027** while agreeing on under 8 % of values in 2022/2024/2025/2026 (the duplication happened while the 2027 table was assembled); طابا (50.50 %) and بلطيم (46.48 %) are not clones but wrong-coordinate computations. FINDINGS §19 restructured into §19.1–§19.10 with the direct result as the headline; RESUME §1/§4d/§6/§8 synced.
+
+---
+
+## 9. Scripts added for the 2027 validation and the source review
+
+All read `data/pdf685.json` + `data/city_fit.json`; none touch sqlite, so they run freely in parallel.
+
+| Script | Output | What it decides |
+|---|---|---|
+| `pdf685_extract2.py` | `data/pdf685.json` | The working extractor (M/D/YYYY + visual-RTL order + forward/backward date fill). **Use this one.** |
+| `pdf685_labels.mjs` | `data/pdf685_labels.txt` | 75-label inventory with row counts. |
+| `pdf685_score2.mjs` | `data/pdf685_score2.txt` | DST-aware scoring + Levenshtein label pairing (68/72 paired). |
+| `pdf685_identity.mjs` | `data/pdf685_identity.txt` | Label-ignoring block×city ranking. **Superseded by `pdf685_final`** — its subsampling mis-ranked Delta cities. |
+| `pdf685_verify.mjs` | `data/pdf685_verify.txt` | Literal side-by-side times per candidate city — the audit trail. |
+| `pdf685_final.mjs` | `data/pdf685_final.txt`, `data/pdf685_mapping.json` | **The authoritative assignment + headline.** Full 72×79 matrix, exact% greedy, w1 ≥ 95 % gate. |
+| `pdf685_rounding.mjs` | `data/pdf685_rounding.txt` | floor/round/ceil test + 1-D longitude sweep. |
+| `pdf685_solve2d.mjs` | `data/pdf685_solve2d.txt` | Closed-form longitude + latitude sweep for the three bad blocks. |
+| `pdf685_hypotheses.mjs` | `data/pdf685_hypotheses.txt` | Named hypotheses (الحمام≡الفيوم, طابا longitude, بلطيم transposition). |
+| `pdf685_balteem.mjs` | `data/pdf685_balteem.txt` | بلطيم coordinate-pair ladder. |
+
+**Superseded (do not re-run):** `pdf685_extract.py`, `pdf685_vs_model.mjs`, `pdf685_anomaly.mjs`, `pdf685_implied.mjs`.
+
+**Two traps to remember:** `data/pdf685.json` label keys contain invisible bidi/zero-width marks, so all lookups must go through `norm()`; and **never pass Arabic as a command-line argument** from pwsh to node — it arrives as mojibake and the script silently solves garbage.
+
+### Source-review scripts (§20)
+
+| Script / file | What it does |
+|---|---|
+| `scripts/salatcalendar_harvest.mjs` | IAC per-city harvest: `POST /app/set_location` (bracketed `geoData[...]`) → `POST /app/get_period` → score vs ESA → `reports/_salatcalendar_multi.json`. `--elev` adds the horizon dip. |
+| `reports/salatcalendar-vs-esa.md` | Rendered per-city comparison tables for all snapped cities + the elevation forward-model proof. |
+
+**Traps:** `geoData` must be sent as separate bracketed fields, not as a JSON blob (the server reads `{` as each value). The dead routes `/countries/select_city/<id>` and `/app/change_city/city/<id>` return 307/404 — an earlier multi-city table built on them was garbage and must never be quoted. A no-snap response is identifiable by `id:null` + empty `Altitude` + `TimeZone:"A"`.
+
+### The 2027 Cairo generator (§19.7)
+
+| Script | Output | What it does |
+|---|---|---|
+| `scripts/gen_2027_cairo.mjs` | `data/esa_2027_cairo.json`, `.sql`, `.txt` | Emits all 365 Cairo 2027 days from the fitted coordinates, scores them against the leaked Cairo block, writes the SQL dump. |
+| `scripts/gen_2027_cairo.mjs` + `make_xlsx.py` | `data/esa_2027_cairo.xlsx` | Six-sheet workbook with a colour-coded value-by-value comparison. |
+
+**Design notes:** the summer-time window is *derived*, not hardcoded — last Friday of April to last Thursday of October, so the same script works for any year. Per-prayer rounding bias (seconds): `fajr −4, sunrise −4, dhuhr 0, asr +4, maghrib +8, isha +8`. The SQL uses no dialect-specific syntax (no `AUTOINCREMENT`, no `INSERT OR REPLACE`) so it loads into SQLite, PostgreSQL and MySQL unchanged.
+
+**Traps:** when emitting SQL from a loop, never `padEnd` a string that already contains its trailing comment — the padding collapses the separator and the column name fuses onto the comment, producing a syntax error two lines later. Build the column list as `[name, type, note]` and pad `name + ' ' + type` only. Also: **never name a scratch python file `bisect.py`** (or `random.py`, `types.py`, `json.py`) in any `sys.path`-visible directory — it shadows the stdlib and breaks `openpyxl`.

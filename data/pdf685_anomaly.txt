@@ -1,0 +1,46 @@
+=== FIT ENTRIES FOR SUSPECTS ===
+  الحمام     -> {"city":"الحمام","label":"الحمام","days":1074,"lon":29.393,"lat":30.827,"latSd":0.151,"fajrAngle":19.51,"ishaAngle":17.5,"exactPct":82.2,"within1Pct":99.89}
+  برنيس      -> {"city":"برنيس","label":"برنيس","days":1074,"lon":35.505,"lat":23.725,"latSd":0.181,"fajrAngle":19.51,"ishaAngle":17.51,"exactPct":83.4,"within1Pct":99.91}
+  بلطيم      -> {"city":"بلطيم","label":"بلطيم","days":1074,"lon":31.095,"lat":31.351,"latSd":0.187,"fajrAngle":19.51,"ishaAngle":17.52,"exactPct":77.8,"within1Pct":99.52}
+  بورسعيد    -> {"city":"بورسعيد","label":"بورسعيـد","days":1074,"lon":32.317,"lat":31.243,"latSd":0.172,"fajrAngle":19.51,"ishaAngle":17.52,"exactPct":77.9,"within1Pct":99.86}
+  طابا       -> {"city":"طابا","label":"طابا","days":1074,"lon":34.393,"lat":29.466,"latSd":0.17,"fajrAngle":19.52,"ishaAngle":17.52,"exactPct":80.1,"within1Pct":99.46}
+
+=== طابا: scored against all 79 fitted cities (59 days) ===
+  6أكتـوبر               mean=   0.13  lon= 30.930 lat= 29.921  per-prayer {"fajr":-0.12,"sunrise":-0.75,"dhuhr":-0.07,"asr":0.63,"maghrib":0.71,"isha":0.36}
+  بنى مزار الجديدة       mean=  -0.19  lon= 30.945 lat= 28.516  per-prayer {"fajr":0.83,"sunrise":1.59,"dhuhr":0,"asr":-1.37,"maghrib":-1.47,"isha":-0.71}
+  الفـيــوم              mean=  -0.42  lon= 30.841 lat= 29.277  per-prayer {"fajr":-0.07,"sunrise":0,"dhuhr":-0.54,"asr":-0.68,"maghrib":-0.69,"isha":-0.54}
+  أسيــوط                mean=   0.43  lon= 31.174 lat= 27.156  per-prayer {"fajr":2.88,"sunrise":4.64,"dhuhr":0.86,"asr":-2.29,"maghrib":-2.61,"isha":-0.93}
+  كفر الشيخ              mean=   0.44  lon= 30.933 lat= 31.085  per-prayer {"fajr":-1.07,"sunrise":-2.61,"dhuhr":-0.05,"asr":2.46,"maghrib":2.61,"isha":1.27}
+  توشكى                  mean=   0.45  lon= 31.417 lat= 22.763  per-prayer {"fajr":7.22,"sunrise":12.07,"dhuhr":1.81,"asr":-6.63,"maghrib":-8.1,"isha":-3.69}
+
+=== الحمام: scored against all 79 fitted cities (59 days) ===
+  سفنكس الجديدة          mean=  -0.00  lon= 30.749 lat= 30.083  per-prayer {"fajr":-0.68,"sunrise":-1.34,"dhuhr":-0.29,"asr":0.92,"maghrib":1.02,"isha":0.36}
+  الفـيــوم              mean=   0.12  lon= 30.841 lat= 29.277  per-prayer {"fajr":0.31,"sunrise":0.29,"dhuhr":0.02,"asr":0.05,"maghrib":0.05,"isha":0.02}
+  بنى مزار الجديدة       mean=   0.35  lon= 30.945 lat= 28.516  per-prayer {"fajr":1.2,"sunrise":1.88,"dhuhr":0.56,"asr":-0.64,"maghrib":-0.73,"isha":-0.15}
+  المنـيـا               mean=  -0.52  lon= 30.760 lat= 28.077  per-prayer {"fajr":0.8,"sunrise":1.75,"dhuhr":-0.25,"asr":-1.95,"maghrib":-2.12,"isha":-1.32}
+  سمالوط                 mean=  -0.64  lon= 30.707 lat= 28.282  per-prayer {"fajr":0.41,"sunrise":1.36,"dhuhr":-0.41,"asr":-1.88,"maghrib":-2.02,"isha":-1.29}
+  6أكتـوبر               mean=   0.67  lon= 30.930 lat= 29.921  per-prayer {"fajr":0.25,"sunrise":-0.46,"dhuhr":0.49,"asr":1.36,"maghrib":1.46,"isha":0.92}
+
+=== بلطيم: scored against all 79 fitted cities (59 days) ===
+  العبور                 mean=   0.01  lon= 31.579 lat= 30.224  per-prayer {"fajr":1.02,"sunrise":1.66,"dhuhr":0.1,"asr":-1.08,"maghrib":-1.19,"isha":-0.42}
+  الزقـازيق              mean=  -0.23  lon= 31.501 lat= 30.553  per-prayer {"fajr":0.46,"sunrise":0.73,"dhuhr":-0.17,"asr":-0.9,"maghrib":-0.95,"isha":-0.58}
+  المنصورة الجديدة       mean=  -0.33  lon= 31.404 lat= 31.474  per-prayer {"fajr":-0.54,"sunrise":-1.12,"dhuhr":-0.58,"asr":0.17,"maghrib":0.2,"isha":-0.14}
+  سـوهاج                 mean=  -0.47  lon= 31.687 lat= 26.530  per-prayer {"fajr":4.2,"sunrise":7.8,"dhuhr":0.66,"asr":-5.88,"maghrib":-6.49,"isha":-3.1}
+  المنصورة               mean=  -0.52  lon= 31.395 lat= 31.021  per-prayer {"fajr":-0.25,"sunrise":-0.47,"dhuhr":-0.61,"asr":-0.56,"maghrib":-0.61,"isha":-0.61}
+  العاشر من رمضان        mean=   0.64  lon= 31.738 lat= 30.289  per-prayer {"fajr":1.51,"sunrise":2.08,"dhuhr":0.8,"asr":-0.37,"maghrib":-0.41,"isha":0.25}
+
+=== برنيس: scored against all 79 fitted cities (59 days) ===
+  برنيس                  mean=   0.09  lon= 35.505 lat= 23.725  per-prayer {"fajr":0.42,"sunrise":0.54,"dhuhr":0.03,"asr":-0.14,"maghrib":-0.19,"isha":-0.14}
+  شلاتين                 mean=   0.34  lon= 35.604 lat= 23.107  per-prayer {"fajr":1.29,"sunrise":1.73,"dhuhr":0.37,"asr":-0.37,"maghrib":-0.66,"isha":-0.32}
+  مرسى علم               mean=  -2.12  lon= 34.888 lat= 25.039  per-prayer {"fajr":-3.12,"sunrise":-3.88,"dhuhr":-2.46,"asr":-1.07,"maghrib":-0.73,"isha":-1.47}
+  نويـبع                 mean=  -2.12  lon= 34.653 lat= 29.052  per-prayer {"fajr":-7.05,"sunrise":-10.98,"dhuhr":-3.39,"asr":3.34,"maghrib":4.44,"isha":0.9}
+  دهب                    mean=  -2.84  lon= 34.515 lat= 28.477  per-prayer {"fajr":-7.25,"sunrise":-10.64,"dhuhr":-3.95,"asr":1.98,"maghrib":2.98,"isha":-0.14}
+  طابا                   mean=  -3.04  lon= 34.393 lat= 29.466  per-prayer {"fajr":-8.37,"sunrise":-12.59,"dhuhr":-4.42,"asr":2.92,"maghrib":4.1,"isha":0.15}
+
+=== بورسعيد: scored against all 79 fitted cities (59 days) ===
+  الأقصر                 mean=   0.10  lon= 32.647 lat= 25.689  per-prayer {"fajr":5.8,"sunrise":10.24,"dhuhr":1.39,"asr":-6.37,"maghrib":-7.34,"isha":-3.1}
+  بورسعيـد               mean=   0.17  lon= 32.317 lat= 31.243  per-prayer {"fajr":0.47,"sunrise":0.25,"dhuhr":0.07,"asr":0.1,"maghrib":0.12,"isha":0.02}
+  الإسماعيلية            mean=  -0.28  lon= 32.257 lat= 30.571  per-prayer {"fajr":0.61,"sunrise":1,"dhuhr":-0.15,"asr":-1.12,"maghrib":-1.24,"isha":-0.76}
+  اسنا                   mean=  -0.34  lon= 32.565 lat= 25.276  per-prayer {"fajr":5.73,"sunrise":10.49,"dhuhr":1.05,"asr":-7.25,"maghrib":-8.2,"isha":-3.85}
+  قـــنا                 mean=   0.44  lon= 32.703 lat= 26.130  per-prayer {"fajr":5.78,"sunrise":9.78,"dhuhr":1.68,"asr":-5.64,"maghrib":-6.44,"isha":-2.53}
+  ادفو                   mean=   0.71  lon= 32.839 lat= 24.958  per-prayer {"fajr":7.15,"sunrise":12.08,"dhuhr":2.12,"asr":-6.49,"maghrib":-7.59,"isha":-3}

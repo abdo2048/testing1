@@ -1,0 +1,1145 @@
+{
+ "note": "Greyscale half-resolution JPEG q85 derivatives of the photographed Ramadan 1447 sheets in 1447/. The originals are NOT in git. Any quoted figure must be traceable to the original photograph.",
+ "scale": 0.5,
+ "quality": 85,
+ "mode": "L",
+ "count": 81,
+ "total_source_bytes": 234509082,
+ "total_derivative_bytes": 30762781,
+ "files": [
+  {
+   "source": "أبوزنيمة2.jpg",
+   "derivative": "أبوزنيمة2.jpg",
+   "source_bytes": 2913947,
+   "derivative_bytes": 376111,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "أسوان2.jpg",
+   "derivative": "أسوان2.jpg",
+   "source_bytes": 2914091,
+   "derivative_bytes": 381403,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "أكتوبر2.jpg",
+   "derivative": "أكتوبر2.jpg",
+   "source_bytes": 2866890,
+   "derivative_bytes": 374244,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "ادفو2.jpg",
+   "derivative": "ادفو2.jpg",
+   "source_bytes": 2844375,
+   "derivative_bytes": 376616,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "اسنا2.jpg",
+   "derivative": "اسنا2.jpg",
+   "source_bytes": 2877917,
+   "derivative_bytes": 378934,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "اسيوط2.jpg",
+   "derivative": "اسيوط2.jpg",
+   "source_bytes": 2923397,
+   "derivative_bytes": 383478,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الأسكندرية2.jpg",
+   "derivative": "الأسكندرية2.jpg",
+   "source_bytes": 2949632,
+   "derivative_bytes": 390674,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الإسماعيلية2.jpg",
+   "derivative": "الإسماعيلية2.jpg",
+   "source_bytes": 2944470,
+   "derivative_bytes": 384945,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "البلينا2.jpg",
+   "derivative": "البلينا2.jpg",
+   "source_bytes": 2821903,
+   "derivative_bytes": 364609,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الحامول2.jpg",
+   "derivative": "الحامول2.jpg",
+   "source_bytes": 2933576,
+   "derivative_bytes": 380216,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الحمام2.jpg",
+   "derivative": "الحمام2.jpg",
+   "source_bytes": 2850583,
+   "derivative_bytes": 380759,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الخارجه2.jpg",
+   "derivative": "الخارجه2.jpg",
+   "source_bytes": 2907263,
+   "derivative_bytes": 383640,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الدلنجات2.jpg",
+   "derivative": "الدلنجات2.jpg",
+   "source_bytes": 2916621,
+   "derivative_bytes": 383461,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الزقازيق2.jpg",
+   "derivative": "الزقازيق2.jpg",
+   "source_bytes": 2926202,
+   "derivative_bytes": 384381,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "السادات2.jpg",
+   "derivative": "السادات2.jpg",
+   "source_bytes": 2882307,
+   "derivative_bytes": 373967,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "السلوم2.jpg",
+   "derivative": "السلوم2.jpg",
+   "source_bytes": 2927150,
+   "derivative_bytes": 385579,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "السويس2.jpg",
+   "derivative": "السويس2.jpg",
+   "source_bytes": 2922618,
+   "derivative_bytes": 380447,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الصالحية الجديدة2.jpg",
+   "derivative": "الصالحية الجديدة2.jpg",
+   "source_bytes": 2849136,
+   "derivative_bytes": 374756,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الضبعة2.jpg",
+   "derivative": "الضبعة2.jpg",
+   "source_bytes": 2864175,
+   "derivative_bytes": 381396,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الطور2.jpg",
+   "derivative": "الطور2.jpg",
+   "source_bytes": 2953618,
+   "derivative_bytes": 384780,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "العاشر من رمضان2.jpg",
+   "derivative": "العاشر من رمضان2.jpg",
+   "source_bytes": 2885177,
+   "derivative_bytes": 374208,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "العاصمة الادارية الجديدة2.jpg",
+   "derivative": "العاصمة الادارية الجديدة2.jpg",
+   "source_bytes": 2878316,
+   "derivative_bytes": 374001,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "العبور الجديدة2.jpg",
+   "derivative": "العبور الجديدة2.jpg",
+   "source_bytes": 2815740,
+   "derivative_bytes": 368995,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "العريش2.jpg",
+   "derivative": "العريش2.jpg",
+   "source_bytes": 2942036,
+   "derivative_bytes": 383790,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "العلمين2.jpg",
+   "derivative": "العلمين2.jpg",
+   "source_bytes": 2884008,
+   "derivative_bytes": 382205,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الغردقة2.jpg",
+   "derivative": "الغردقة2.jpg",
+   "source_bytes": 2944408,
+   "derivative_bytes": 377322,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الفرافرة2.jpg",
+   "derivative": "الفرافرة2.jpg",
+   "source_bytes": 2895090,
+   "derivative_bytes": 386803,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الفشن الجديدة2.jpg",
+   "derivative": "الفشن الجديدة2.jpg",
+   "source_bytes": 2845779,
+   "derivative_bytes": 374591,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "الفيوم2.jpg",
+   "derivative": "الفيوم2.jpg",
+   "source_bytes": 2877318,
+   "derivative_bytes": 378895,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "القاهرة الجديدة2.jpg",
+   "derivative": "القاهرة الجديدة2.jpg",
+   "source_bytes": 2927980,
+   "derivative_bytes": 380512,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "القاهرة2.jpg",
+   "derivative": "القاهرة2.jpg",
+   "source_bytes": 2924380,
+   "derivative_bytes": 386391,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "القصير2.jpg",
+   "derivative": "القصير2.jpg",
+   "source_bytes": 2870191,
+   "derivative_bytes": 375826,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "المحلة2.jpg",
+   "derivative": "المحلة2.jpg",
+   "source_bytes": 2892121,
+   "derivative_bytes": 377615,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "المنصورة الجديدة2.jpg",
+   "derivative": "المنصورة الجديدة2.jpg",
+   "source_bytes": 2929464,
+   "derivative_bytes": 384199,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "المنصورة2.jpg",
+   "derivative": "المنصورة2.jpg",
+   "source_bytes": 2875952,
+   "derivative_bytes": 376429,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "المنيا2.jpg",
+   "derivative": "المنيا2.jpg",
+   "source_bytes": 2881529,
+   "derivative_bytes": 377690,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "النوبارية الجديدة2.jpg",
+   "derivative": "النوبارية الجديدة2.jpg",
+   "source_bytes": 2885818,
+   "derivative_bytes": 379550,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "بئر العبد الجديدة2.jpg",
+   "derivative": "بئر العبد الجديدة2.jpg",
+   "source_bytes": 2912303,
+   "derivative_bytes": 377960,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "برانيس2.jpg",
+   "derivative": "برانيس2.jpg",
+   "source_bytes": 2876439,
+   "derivative_bytes": 377755,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "بلطيم2.jpg",
+   "derivative": "بلطيم2.jpg",
+   "source_bytes": 2884577,
+   "derivative_bytes": 380317,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "بنى سويف2.jpg",
+   "derivative": "بنى سويف2.jpg",
+   "source_bytes": 2872837,
+   "derivative_bytes": 375785,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "بنى مزار الجديدة2.jpg",
+   "derivative": "بنى مزار الجديدة2.jpg",
+   "source_bytes": 2861357,
+   "derivative_bytes": 375163,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "بورسعيد الجديدة2.jpg",
+   "derivative": "بورسعيد الجديدة2.jpg",
+   "source_bytes": 2890734,
+   "derivative_bytes": 379982,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "بورسعيد2.jpg",
+   "derivative": "بورسعيد2.jpg",
+   "source_bytes": 2876954,
+   "derivative_bytes": 378868,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "توشكى الجديدة2.jpg",
+   "derivative": "توشكى الجديدة2.jpg",
+   "source_bytes": 2888008,
+   "derivative_bytes": 378160,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "توشكى2.jpg",
+   "derivative": "توشكى2.jpg",
+   "source_bytes": 2881134,
+   "derivative_bytes": 377014,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "حدائق العاصمة الادارية2.jpg",
+   "derivative": "حدائق العاصمة الادارية2.jpg",
+   "source_bytes": 2855779,
+   "derivative_bytes": 375549,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "حلايب2.jpg",
+   "derivative": "حلايب2.jpg",
+   "source_bytes": 2897690,
+   "derivative_bytes": 380808,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "دشنا2.jpg",
+   "derivative": "دشنا2.jpg",
+   "source_bytes": 3165217,
+   "derivative_bytes": 407622,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "دمنهور2.jpg",
+   "derivative": "دمنهور2.jpg",
+   "source_bytes": 2863176,
+   "derivative_bytes": 378357,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "دمياط2.jpg",
+   "derivative": "دمياط2.jpg",
+   "source_bytes": 2900186,
+   "derivative_bytes": 381509,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "دهب2.jpg",
+   "derivative": "دهب2.jpg",
+   "source_bytes": 2923124,
+   "derivative_bytes": 384659,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "ديرب نجم2.jpg",
+   "derivative": "ديرب نجم2.jpg",
+   "source_bytes": 3173011,
+   "derivative_bytes": 409099,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "رأس غارب2.jpg",
+   "derivative": "رأس غارب2.jpg",
+   "source_bytes": 2873959,
+   "derivative_bytes": 375540,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "راس سدر2.jpg",
+   "derivative": "راس سدر2.jpg",
+   "source_bytes": 2873719,
+   "derivative_bytes": 375171,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "رشيد الجديدة2.jpg",
+   "derivative": "رشيد الجديدة2.jpg",
+   "source_bytes": 2866626,
+   "derivative_bytes": 375859,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "رفح الجديدة2.jpg",
+   "derivative": "رفح الجديدة2.jpg",
+   "source_bytes": 2849995,
+   "derivative_bytes": 374611,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "سفاجة2.jpg",
+   "derivative": "سفاجة2.jpg",
+   "source_bytes": 2874049,
+   "derivative_bytes": 377681,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "سفنكس الجديدة2.jpg",
+   "derivative": "سفنكس الجديدة2.jpg",
+   "source_bytes": 2859621,
+   "derivative_bytes": 378826,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "سوهاج2.jpg",
+   "derivative": "سوهاج2.jpg",
+   "source_bytes": 2948965,
+   "derivative_bytes": 384885,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "سيدى برانى2.jpg",
+   "derivative": "سيدى برانى2.jpg",
+   "source_bytes": 2896199,
+   "derivative_bytes": 382049,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "شرق العوينات الجديدة2.jpg",
+   "derivative": "شرق العوينات الجديدة2.jpg",
+   "source_bytes": 2900763,
+   "derivative_bytes": 381869,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "شرم الشيخ2.jpg",
+   "derivative": "شرم الشيخ2.jpg",
+   "source_bytes": 2908531,
+   "derivative_bytes": 382093,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "شلاتين2.jpg",
+   "derivative": "شلاتين2.jpg",
+   "source_bytes": 2834225,
+   "derivative_bytes": 372697,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "طابا2.jpg",
+   "derivative": "طابا2.jpg",
+   "source_bytes": 2902974,
+   "derivative_bytes": 381443,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "طنطا2.jpg",
+   "derivative": "طنطا2.jpg",
+   "source_bytes": 2882451,
+   "derivative_bytes": 376002,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "غرب النوباربة2.jpg",
+   "derivative": "غرب النوباربة2.jpg",
+   "source_bytes": 2908272,
+   "derivative_bytes": 378985,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "قنا2.jpg",
+   "derivative": "قنا2.jpg",
+   "source_bytes": 2865244,
+   "derivative_bytes": 372986,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "كاترين2.jpg",
+   "derivative": "كاترين2.jpg",
+   "source_bytes": 2901517,
+   "derivative_bytes": 377810,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "كفر الشيخ2.jpg",
+   "derivative": "كفر الشيخ2.jpg",
+   "source_bytes": 2872214,
+   "derivative_bytes": 372718,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "مدينة 15 مايو2.jpg",
+   "derivative": "مدينة 15 مايو2.jpg",
+   "source_bytes": 2776313,
+   "derivative_bytes": 376661,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "مدينة الاقصر2.jpg",
+   "derivative": "مدينة الاقصر2.jpg",
+   "source_bytes": 2858486,
+   "derivative_bytes": 376533,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "مدينة البويطى2.jpg",
+   "derivative": "مدينة البويطى2.jpg",
+   "source_bytes": 2908271,
+   "derivative_bytes": 382541,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "مدينة بدر2.jpg",
+   "derivative": "مدينة بدر2.jpg",
+   "source_bytes": 2853679,
+   "derivative_bytes": 375512,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "مرسى علم2.jpg",
+   "derivative": "مرسى علم2.jpg",
+   "source_bytes": 2894532,
+   "derivative_bytes": 379115,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "مرسى مطروح2.jpg",
+   "derivative": "مرسى مطروح2.jpg",
+   "source_bytes": 2921164,
+   "derivative_bytes": 385102,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "نجع حمادى2.jpg",
+   "derivative": "نجع حمادى2.jpg",
+   "source_bytes": 2848836,
+   "derivative_bytes": 376430,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "نويبع2.jpg",
+   "derivative": "نويبع2.jpg",
+   "source_bytes": 2894340,
+   "derivative_bytes": 380947,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "واحة باريس2.jpg",
+   "derivative": "واحة باريس2.jpg",
+   "source_bytes": 2904602,
+   "derivative_bytes": 381625,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "واحة سيوة2.jpg",
+   "derivative": "واحة سيوة2.jpg",
+   "source_bytes": 2876090,
+   "derivative_bytes": 382034,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  },
+  {
+   "source": "واحة موط2.jpg",
+   "derivative": "واحة موط2.jpg",
+   "source_bytes": 2885741,
+   "derivative_bytes": 383031,
+   "source_size": [
+    2550,
+    3579
+   ],
+   "derivative_size": [
+    1275,
+    1789
+   ]
+  }
+ ]
+}

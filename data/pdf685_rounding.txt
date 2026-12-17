@@ -1,0 +1,42 @@
+ROUNDING-CONVENTION TEST
+For each prayer: how often does PDF equal floor(raw), round(raw), ceil(raw)?
+If ESA truncates, floor wins on sunrise/maghrib and the +1 shoulder collapses.
+
+prayer           n    floor%    round%     ceil%
+fajr          7298     53.36     77.64     46.29
+sunrise       7298     54.52     82.64     45.44
+dhuhr         7298     49.10     97.74     50.89
+asr           7298     49.11     87.85     50.63
+maghrib       7298     44.90     82.93     54.89
+isha          7298     47.11     78.42     52.34
+
+MEAN RESIDUAL PER PRAYER (PDF minus round(raw)), top-20 blocks
+A value near 0.0 means no offset. A consistent +/-0.4 means a convention shift.
+  fajr        -0.031
+  sunrise     -0.042
+  dhuhr        0.011
+  asr          0.011
+  maghrib      0.060
+  isha         0.035
+
+=== LONGITUDE SOLVE: what meridian was each displaced block computed at? ===
+Latitude is held at the city's fitted value; longitude is swept 28..36 E and the
+best exact% is reported together with the implied time offset from the true site.
+
+  طابا
+    fitted site          : lon 34.393  lat 29.466
+    best-fit meridian    : lon 30.96   exact 84.7%  w1 100.0%  mean 0.03
+    displacement         : -3.433 deg  =  -13.7 min of solar time
+    nearest real city    : الفـيــوم (30.84, 29.28)
+
+  بلطيم
+    fitted site          : lon 31.095  lat 31.351
+    best-fit meridian    : lon 31.54   exact 59.9%  w1 98.6%  mean -0.00
+    displacement         : 0.445 deg  =  1.8 min of solar time
+    nearest real city    : المنصورة الجديدة (31.40, 31.47)
+
+  الحمام
+    fitted site          : lon 29.393  lat 30.827
+    best-fit meridian    : lon 30.84   exact 24.1%  w1 41.1%  mean 0.03
+    displacement         : 1.447 deg  =  5.8 min of solar time
+    nearest real city    : المحلة الكبرى (30.95, 30.96)

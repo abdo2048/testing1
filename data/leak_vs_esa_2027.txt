@@ -1,0 +1,39 @@
+LEAKED 2027 TABLE  vs  ESA LIVE 2027  (Cairo, all 365 days)
+==============================================================
+leak dates        : 365
+ESA dates present : 365
+dates compared    : 365
+leak dates with no ESA row   : 0
+unreadable cells  : 0
+
+total values      : 2190
+exact             : 2190 = 100.00%
+within 1 minute   : 2190 = 100.00%
+
+prayer         n   exact   exact%    +-1%    mean
+fajr         365     365   100.00  100.00    0.00
+sunrise      365     365   100.00  100.00    0.00
+dhuhr        365     365   100.00  100.00    0.00
+asr          365     365   100.00  100.00    0.00
+maghrib      365     365   100.00  100.00    0.00
+isha         365     365   100.00  100.00    0.00
+
+signed difference histogram (leak - ESA, minutes)
+     0     2190
+
+days identical on all six prayers : 365 / 365
+largest single difference         : 0 min
+
+worst days (date, exact/6, max |diff|):
+  2027-01-01  6/6  0 min
+  2027-01-02  6/6  0 min
+  2027-01-03  6/6  0 min
+  2027-01-04  6/6  0 min
+  2027-01-05  6/6  0 min
+  2027-01-06  6/6  0 min
+  2027-01-07  6/6  0 min
+  2027-01-08  6/6  0 min
+  2027-01-09  6/6  0 min
+  2027-01-10  6/6  0 min
+  2027-01-11  6/6  0 min
+  2027-01-12  6/6  0 min

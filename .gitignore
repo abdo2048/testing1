@@ -1,0 +1,53 @@
+# --- Regenerable, so not tracked -------------------------------------------
+# The canonical archive in git is data/export/*.csv.gz plus data/schema.sql.
+# data/esa.sqlite is the working copy: a binary that rewrites itself on every
+# harvest, so its diffs are unreadable and it grows toward GitHub's file limit.
+# Rebuild it with:  node scripts/rebuild_db.mjs
+data/esa.sqlite
+data/esa.sqlite-journal
+data/esa.sqlite-wal
+data/esa.sqlite-shm
+data/.esa.verify.sqlite
+
+# Raw HTML, one gzipped page per date, 2,169 files / 37 MB. Every one of them
+# is re-fetchable: the Authority still serves any date through the postback,
+# so this is a cache, not evidence. The parsed result is in data/export/.
+# `harvest_esa.mjs --from X --to Y` regenerates it.
+data/raw/
+
+# The 81 photographed Ramadan 1447 sheets, 224 MB of 2550x3579 camera output.
+# The originals stay on the dataset owner's disk; the greyscale half-resolution
+# reading copy in data/scan/1447/ is what git holds.
+#   python scripts/compress_1447.py   regenerates it
+# Anchored with a leading slash on purpose: an unanchored `1447/` matches at
+# any depth and would silently swallow data/scan/1447/ as well.
+/1447/
+
+# --- Tooling ---------------------------------------------------------------
+scripts/node_modules/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Scratch --------------------------------------------------------------
+# Working files that scripts write on the way to a results file. The results
+# files are tracked; these are the leftovers.
+_*.txt
+data/_*.txt
+scripts/_*
+*.tmp
+*.bak
+
+# --- Editor / OS ----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local secrets --------------------------------------------------------
+.env
+.env.*
+!.env.example

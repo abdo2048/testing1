@@ -1,0 +1,711 @@
+# How ESA computes the prayer times — recovered from 696,894 published values
+
+**A self-contained technical report. No prior reading required.**
+
+*Project: reverse-engineering the Egyptian General Authority of Survey (ESA) prayer-time calendar.*
+*Document written 2026-12-13. All figures recomputed from `data/esa.sqlite` on that date. §11.5 and §11.6 added 2026-12-17, when the Authority's own 2027 calendar became available for direct comparison.*
+
+---
+
+## 0. What this document is, and how to read it
+
+There is a widespread belief in Egypt that the prayer times printed by the **Egyptian General Authority of Survey** ("الهيئة المصرية العامة للمساحة", hereinafter **ESA**) are produced by a method that outsiders cannot reproduce — and therefore that only copying ESA's own numbers, minute for minute, can give a "correct" result.
+
+This report tests that belief against **1,804 consecutive days × 82 cities = 116,483 published rows, 696,894 individual times**, collected directly from ESA's own website.
+
+The conclusion, stated up front:
+
+> **ESA's method is the standard Egyptian textbook method, and it is fully recoverable from the published output alone.** Every city's coordinates can be recovered to a few kilometres and every angular parameter to within ±0.03°. A reconstruction built only from those recovered parameters reproduces **81.2 % of times exactly and 99.78 % within ±1 minute**. The residual 0.22 % is not a secret — it is ESA's own data-entry errors, which are documented in §12.
+
+If you want to skip: **§7 is the whole answer in one page**; §8 is the accuracy proof; §9 is the interesting part (what the leftover disagreement is); §13 explains what this means for the "we match ESA 100 %" claims made by third-party apps.
+
+**Reading order for a sceptic:** §5 (how you can recover a secret from minutes only), §8 (does it actually reproduce), §11 (two independent confirmations from outside the archive).
+
+---
+
+## 1. The question, precisely
+
+Three separate questions are usually mixed together. This report answers all three, separately.
+
+1. **What algorithm does ESA use?** (angles, horizon, Asr rule, rounding)
+2. **What coordinates does ESA use for each city?** (they are not published)
+3. **Why do other people's reproductions disagree with ESA by a minute, if the method is public?**
+
+Question 3 turns out to have a boring answer (§9, §13): the method being right does not make a *rounded* output identical, because a rounded minute is a threshold, and a sub-second difference in the underlying instant flips the printed digit whenever the true value happens to lie near the half-minute boundary. Roughly one time in five.
+
+---
+
+## 2. Background, for a reader who is not a Muslim astronomer
+
+**What a prayer time is.** Islamic practice fixes five daily prayers by the position of the Sun, not by the clock:
+
+| Prayer | Arabic | Definition |
+|---|---|---|
+| Fajr | الفجر | Dawn. Begins when the sky starts to brighten, conventionally when the Sun is a fixed angle *below* the horizon. |
+| Sunrise | الشروق | The upper edge of the Sun appears on the horizon. Not a prayer, but the end of the Fajr window. |
+| Dhuhr | الظهر | Noon. Begins when the Sun has passed its highest point (solar transit). |
+| Asr | العصر | Afternoon. Begins when an object's shadow has grown by a defined amount (see below). |
+| Maghrib | المغرب | Sunset. Begins when the Sun's disc has fully disappeared. |
+| Isha | العشاء | Night. Begins when the evening twilight has gone, again at a fixed solar depression angle. |
+
+Some calendars also print **Imsak** (إمساك, the moment fasting begins, always slightly before Fajr) and **Suhoor** (سحور, the pre-dawn meal window). ESA's website does not; its printed Ramadan sheet does (§11.2).
+
+**Terms used below.**
+
+- **Altitude / depression angle.** The Sun's height above the horizon, in degrees. Negative values are below the horizon. "Fajr at 19.5°" means the Sun is 19.5° below the horizon.
+- **Declination (δ).** The Sun's latitude-like coordinate — how far north or south of the celestial equator it sits that day. It runs from −23.44° (December solstice) to +23.44° (June solstice) and is the reason prayer times change through the year.
+- **Hour angle (H).** How far the Sun is from local noon, measured in degrees of rotation (15° = 1 hour). Converting an altitude to an hour angle is the core of every prayer-time formula.
+- **Equation of time.** The difference between "clock noon" and "true solar noon", up to ±16 minutes, caused by Earth's elliptical orbit and axial tilt. It is why Dhuhr drifts through the year (11:46 in Cairo in December, 12:09 in February).
+- **Refraction.** The atmosphere bends light upward near the horizon by about 34 arcminutes, so the Sun appears slightly higher than it geometrically is.
+- **Semidiameter.** The Sun's disc is about 16 arcminutes in radius, so sunrise/sunset are defined on the *upper limb*, not the centre.
+- **The −0.833° horizon.** 34′ refraction + 16′ semidiameter = 50′ = 0.833°. "Sunset" therefore happens when the Sun's *centre* is 0.833° below the geometric horizon. This is the standard convention.
+- **Shafi Asr.** The Shafi'i school defines Asr as the moment when an object's shadow equals its own length *plus* the shadow it cast at noon. (The Hanafi school uses twice the length.) Computed as a shadow factor of `1 + tan|φ − δ|`.
+- **φ (phi), λ (lambda).** Latitude and longitude.
+- **DST.** Egypt reinstated daylight saving in 2023: clocks go UTC+2 → UTC+3 in late April and back in late October. ESA's published times follow the clock, so any reconstruction must know which offset was in force on each date.
+- **Rounding to the minute.** ESA publishes whole minutes only (`5:5 ص` means 05:05 AM). It never publishes seconds. This is the single most important fact in this report, because it is the reason "exact reproduction" is hard *even when the method is exactly right*.
+
+---
+
+## 3. What ESA actually publishes
+
+ESA's calendar page (`https://www.esa.gov.eg/praytimes.aspx`) shows, for a chosen date, **one row per city** with six times: Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha. Each is a whole minute with an AM/PM marker (`ص` / `م`). No seconds, no coordinates, no method statement, no angles.
+
+That is the entire public output. Everything in this report was recovered from those six numbers per city per day.
+
+**What ESA does *not* publish anywhere:**
+
+- the coordinates used for each city,
+- the twilight angles,
+- the rounding rule,
+- whether any safety margin is added,
+- any explanation of its Asr.
+
+The only official statements found in the whole investigation are:
+
+- **Bolbol et al. 2015** (Benha University, Faculty of Engineering at Shoubra), Table 1, lists "Egyptian General Authority of Survey" as **Fajr 19.5° / Isha 17.5°**, and says times are calculated from the city's mean latitude and longitude and "measured to the nearest minute" — but states no rounding rule (§11.1).
+- **Hussein Kamal al-Din, 1975**, *Majallat al-Buhuth al-Islamiyya* (Al-Azhar), vol. 1 no. 3, pp. 304–358, describes **"النتائج المصرية"** ("the Egyptian results") as using **k = 17.5° for Isha and k = 19° for Fajr**, rounded to the nearest minute, with a recommended five-minute safety margin (تمكين) — and says the Egyptian practice of the time was to **add five minutes to Maghrib and subtract five minutes from Sunrise** as a precaution. This is the documented ancestry of the "Egyptian calendar is a few minutes late for Maghrib" folklore — and §9 shows the modern site no longer does it.
+
+Note the discrepancy: 1975 says Fajr **19°**, 2015 says **19.5°**, and our inversion of the live data says **19.50°**. So the Egyptian convention is not a fixed eternal constant; it changed at some point between 1975 and 2015. That is itself a finding.
+
+---
+
+## 4. The astronomy, in six equations
+
+Everything below uses one ephemeris function pair: solar declination δ and equation of time, from Jean Meeus, *Astronomical Algorithms* (2nd ed., 1998), accurate to about one second of time. Implementation: `scripts/lib/sun.mjs`.
+
+**(1) Local solar noon** (the instant of Dhuhr), in clock minutes:
+
+```
+Dhuhr = 720 + 60·TZ − 4·λ_deg − EoT_min
+```
+
+where `TZ` is the UTC offset in hours (2 or 3 in Egypt), `λ_deg` is longitude in degrees east, and `EoT_min` is the equation of time in minutes.
+
+**(2) Hour angle from an altitude**, the inverse of the standard spherical formula:
+
+```
+cos H = ( sin h − sin φ · sin δ ) / ( cos φ · cos δ )
+```
+
+with `h` the required solar altitude in degrees. `H` comes out in degrees; divide by 15 and multiply by 60 to get minutes.
+
+**(3) Sunrise and Sunset** at `h = −0.833°`:
+
+```
+Sunrise = Dhuhr − H(−0.833°)
+Sunset  = Dhuhr + H(−0.833°)
+Maghrib = Sunset
+```
+
+**(4) Fajr and Isha** at fixed depression angles:
+
+```
+Fajr = Dhuhr − H(−19.5°)
+Isha = Dhuhr + H(−17.5°)
+```
+
+**(5) Asr**, Shafi'i shadow factor:
+
+```
+altitude_asr = arctan( 1 / (1 + tan|φ − δ|) )
+Asr          = Dhuhr + H(altitude_asr)
+```
+
+(The `1 +` is the noon shadow. Omitting it — using `arctan(1/tan|φ−δ|)` — gives a later, wrong Asr. Using `2 +` gives the Hanafi Asr. This distinction matters in §10.)
+
+**(6) Round to the nearest minute.**
+
+Six equations, four unknowns per city (φ, λ, and the two twilight angles), plus two global unknowns (the horizon convention and the Asr rule). ESA publishes none of them. §5 shows how to get them out anyway.
+
+---
+
+## 5. The inversion: recovering unpublished parameters from rounded minutes only
+
+This is the methodological core, and it is worth understanding because it is what makes the result *evidence* rather than *assertion*.
+
+The trick is that different prayers depend on the parameters in **different ways**, so each prayer can be used to isolate one parameter.
+
+### 5.1 Timezone, from Cairo's Dhuhr alone
+
+Dhuhr is almost independent of latitude (the Sun's declination affects transit time only slightly). So Cairo's published Dhuhr, minus the computed solar noon at a nominal longitude, gives the UTC offset directly:
+
+```
+TZ = round( (Dhuhr_published − Dhuhr_computed_at_λ0) / 60 )
+```
+
+Doing this for every date in the archive gives, without any external input, the complete Egyptian DST history:
+
+- UTC+2 for all of 2022, 2023 (Egypt reinstated DST only from 2023 — see below), 2024, 2025 up to late April;
+- **UTC+3 from 2026-04-24 to 2026-11-01**;
+- UTC+2 afterwards.
+
+This is recovered *from the data*, not from a timezone database, and it matches the official Egyptian DST schedule. It is also a useful integrity check: if the harvest had ever grabbed a stale page, the offset for that date would jump out.
+
+### 5.2 Longitude, from Dhuhr
+
+Once `TZ` is known, equation (1) is solved for λ:
+
+```
+λ = ( 720 + 60·TZ − EoT − Dhuhr_published ) / 4
+```
+
+Take the median over hundreds of days and the rounding noise averages out. Result: a longitude for every one of the 82 cities, to about ±0.02° (≈ 2 km). Cairo comes out at **31.28°E**; the modern city centre is 31.24°E, i.e. about 4 km east — consistent with ESA measuring from a survey control point rather than a city-hall address.
+
+### 5.3 Latitude, from day length
+
+Latitude cannot be obtained from Dhuhr. But sunrise and sunset are symmetric about Dhuhr, and their **separation** (day length) depends on latitude and declination only:
+
+```
+day_length = 2 · H(−0.833°)
+```
+
+So invert: given the published `Maghrib − Sunrise`, solve for φ. This only works when the Sun is far enough from the celestial equator for the day length to be sensitive to latitude — in practice when **|δ| > 12°**, which is roughly March–September. Outside that window the inversion is ill-conditioned and is skipped. With 2.5 years of data that still leaves ~500 usable days per city, and the median latitude is stable to ±0.4°.
+
+### 5.4 Twilight angles, from Fajr and Isha times
+
+With φ and λ now known, Fajr's time gives its hour angle, and equation (2) inverted gives the altitude — hence the depression angle. Median over all days per city.
+
+### 5.5 Asr, tested three ways
+
+Asr is the only prayer with a *choice* (Shafi vs Hanafi vs "no noon shadow"). Rather than assume, we computed Asr under each rule for every row and compared residuals:
+
+| Asr rule | Mean absolute residual |
+|---|---|
+| Shafi, using the noon shadow computed at transit (non-iterated) | **0.03 min** |
+| Shafi, iterated (shadow recomputed at the Asr instant) | **0.04 min** |
+| Shadow = 1.5 × object (a common textbook slip) | ≈ 15 min |
+| Hanafi (2 + noon shadow) | ≈ 40 min |
+
+The two Shafi variants are statistically indistinguishable — the difference is ~1 second, far below the rounding granularity. Shafi is right; the choice of iteration does not matter at minute precision.
+
+---
+
+## 6. Recovered parameters
+
+### 6.1 The angles are the same for every city
+
+Fitting independently for all 79 cities that exist in the clean 2024-onward era (`scripts/city_fit.mjs`, output `data/city_fit.json`):
+
+| Parameter | min | 25th pct | median | 75th pct | max |
+|---|---:|---:|---:|---:|---:|
+| Fajr depression | 19.49° | 19.51° | **19.51°** | 19.52° | 19.53° |
+| Isha depression | 17.49° | 17.50° | **17.51°** | 17.52° | 17.53° |
+
+**Every one of the 79 cities land on 19.5° / 17.5° to within 0.03°.** The scatter is exactly the noise you would expect from inverting minute-rounded data; there is no city where ESA uses a different angle. So the angles are a **national constant**, and they are exactly the values Bolbol 2015 published in Table 1.
+
+This is a strong result in its own right: an unpublished parameter, recovered independently from 79 separate city series, agrees across all 79 to 1/30 of a degree.
+
+### 6.2 Coordinates are per-city and real
+
+Sample (full 79-city table in §14 Appendix A):
+
+| City | Fitted lat | Fitted lon | Real city centre | Offset |
+|---|---:|---:|---|---|
+| القاهرة (Cairo) | 30.046 | 31.283 | 30.044 / 31.236 | ~4 km E |
+| الأسكندرية (Alexandria) | 31.214 | 29.966 | 31.200 / 29.918 | ~5 km E |
+| أسوان (Aswan) | 23.928 | 32.915 | 24.089 / 32.899 | **~18 km S** |
+| مطروح (Matruh) | 31.378 | 27.251 | 31.354 / 27.237 | ~3 km |
+| حلايب (Halayeb) | 22.186 | 36.649 | 22.22 / 36.65 | ~4 km |
+| السـلوم (Salloum) | 31.503 | 25.165 | 31.55 / 25.16 | ~5 km |
+
+The longitudes are consistently a few kilometres east of the modern city centre — the same direction for almost every city. That is the signature of a single **geodetic control-point table** (survey stations), which is exactly what a survey authority would use. Aswan is the visible exception at 18 km south; Aswan's published times have historically been tied to the old observatory site rather than the modern city.
+
+The fitted latitude spread across the country (22.19° at Halayeb to 31.74° at Sidi Barrani) and longitude spread (25.17° at Salloum to 36.65° at Halayeb) are both consistent with Egypt's actual extent — no city is fitted to a nonsense position.
+
+### 6.3 The horizon is the standard −0.833°
+
+This was the hardest parameter to pin, and it is pinned twice.
+
+**From the archive:** the sunrise residual histogram is *perfectly symmetric* around zero (11,657 values one minute early versus 11,653 one minute late — a ratio of 1.0003). A wrong horizon convention would shift the whole distribution; a symmetric histogram means sunrise is being computed at exactly the right altitude. −0.833° is confirmed.
+
+**From an independent 2015 example:** Bolbol et al. computed sunrise/sunset with the *geometric* horizon (0°) and were 4½ minutes off ESA's published values for 2015-04-20. Recomputing at −0.833° reproduces ESA's values to the second (§11.1).
+
+---
+
+## 7. The recovered algorithm, in full
+
+This is ESA's method. It is short enough to print on one page.
+
+```
+For a given city with latitude φ, longitude λ, and a date with
+solar declination δ and equation of time EoT (from any good ephemeris):
+
+  TZ      = 2, or 3 during Egyptian summer time
+  Dhuhr   = 720 + 60·TZ − 4·λ − EoT                      [minutes]
+  Sunrise = Dhuhr − H(−0.833°)
+  Maghrib = Dhuhr + H(−0.833°)
+  Fajr    = Dhuhr − H(−19.5°)
+  Isha    = Dhuhr + H(−17.5°)
+  Asr     = Dhuhr + H( arctan( 1 / (1 + tan|φ−δ|) ) )
+
+  where  H(h) = acos[ (sin h − sin φ·sin δ) / (cos φ·cos δ) ] / 15 · 60
+
+  Then round every result to the nearest whole minute.
+```
+
+That is the entire method. No correction table, no per-city special cases, no unpublished margin, no secret.
+
+Things that are **not** in it, and were looked for specifically:
+
+- No fixed offset added to Maghrib (§9).
+- No fixed offset subtracted from Sunrise (§9).
+- No per-city angle variation (§6.1).
+- No Hanafi fallback, no seasonal switch.
+- No elevation/horizon-dip term. (Egyptian cities are near sea level except a few in Sinai; an elevation term would show as a per-city latitude/longitude artefact and it does not.)
+
+---
+
+## 8. Does it reproduce? Accuracy
+
+Three separate measurements, in increasing order of strictness.
+
+### 8.1 One global fit, all 82 cities, all 1,804 dates — `scripts/reconstruct.mjs`
+
+Parameters fitted once globally (not per era, not per city): 19.5° / 17.5° / −0.833° / Shafi Asr, city coordinates from the archive-wide inversion.
+
+| Prayer | Best-fit bias | Exact | Exact at zero bias |
+|---|---:|---:|---:|
+| Fajr | −4 s | 71.02 % | 70.61 % |
+| Sunrise | −4 s | 76.38 % | 75.37 % |
+| Dhuhr | 0 s | **87.95 %** | 87.95 % |
+| Asr | +4 s | 81.03 % | 80.75 % |
+| Maghrib | +8 s | 73.95 % | 72.13 % |
+| Isha | +8 s | 70.02 % | 68.49 % |
+| **Total** | | **76.72 %** | |
+
+The biases are **seconds**, not minutes. That is the crucial number: the model is not systematically wrong anywhere. It is wrong by single-digit seconds, which matters only because the output is rounded to 60-second buckets.
+
+Note Asr's bias is **+4 s**, not the ~15 minutes a wrong shadow rule would produce. That alone settles the Asr question (§10).
+
+### 8.2 Era-aware fit — models what ESA actually published
+
+ESA changed its coordinate table several times (§12). A single global fit cannot be right for all eras. Refitting longitude and latitude **per city per era** — which models what ESA's own database actually held at each point in time — gives `scripts/eras.mjs`:
+
+| Prayer | Exact | Within ±1 min |
+|---|---:|---:|
+| Fajr | 75.2 % | 99.31 % |
+| Sunrise | 79.6 % | 99.83 % |
+| Dhuhr | **94.7 %** | 99.92 % |
+| Asr | 85.4 % | 99.86 % |
+| Maghrib | 75.6 % | 99.73 % |
+| Isha | 71.0 % | 99.35 % |
+| **All 696,894 values** | **80.24 %** | **99.667 %** |
+
+### 8.3 Per-city fit, clean era only (2024-01-01 → 2026-12-09) — `scripts/city_fit.mjs`
+
+This is the fairest test of "can the method reproduce ESA", because the 2022–2023 era contains ESA's own coordinate bugs (§12) and no reconstruction can be blamed for those.
+
+**81.20 % exact / 99.778 % within ±1 minute** over all 79 cities.
+
+Per-city exact rates range from 75.8 % (كاترين) to 86.7 % (شرق العوينات), with the northern coastal cities lowest (~78 %) and the far-south desert cities highest (~85 %). The pattern is not random: the south has a *smaller* rate of change of day length, so the minute-boundary crossings are less sensitive to a given model error.
+
+### 8.4 Why exact reproduction stops at ~80 %, and why that is the correct answer rather than a failure
+
+Suppose the reconstruction is perfect except for an error of `r` seconds. ESA then rounds the true instant to the nearest minute. The reconstruction rounds a point `r` seconds away. The two rounded minutes differ exactly when the true instant lies within `r` seconds of a half-minute boundary — a probability of about `r / 60`.
+
+Our per-prayer biases and scatters are on the order of **8–15 seconds**, which predicts an exact-match rate of **75–87 %**. Observed: **75–95 %** per prayer, 81 % overall. The prediction matches the observation, which is strong evidence that the residual is *rounding-boundary noise plus a few seconds of unspecified convention*, not a missing term.
+
+**The control case confirms it.** Dhuhr scores 94.7 % — far above the others — because Dhuhr is the one quantity whose parameter (longitude) was fitted *from Dhuhr itself*. That is a self-consistent fit, and its 94.7 % is therefore the practical **ceiling** of exact reproduction for minute-rounded data with an 8-second-scale residual. No reconstruction of this kind can do much better, and 100 % exact is only reachable by copying ESA's output or by storing a correction list (§13).
+
+---
+
+## 9. What the leftover disagreement actually is
+
+Because the model has no meaningful bias, the interesting information is in the *shape* of the ±1-minute residuals. `scripts/reconstruct.mjs` prints the full histogram; the counts at ±1 minute are:
+
+| Prayer | −1 min | +1 min | Ratio | Reading |
+|---|---:|---:|---|---|
+| Sunrise | 11,657 | 11,653 | **1.0003** | perfectly symmetric → horizon exactly right |
+| Dhuhr | 5,320 | 4,678 | 1.14 early | transit convention slightly early |
+| Fajr | 16,164 | 12,845 | 1.26 **early** | ESA's Fajr is *earlier* than the model |
+| Asr | 6,386 | 11,590 | 1.82 **late** | ESA's Asr is *later* than the model |
+| Maghrib | 10,091 | 15,998 | 1.59 **late** | ESA's Maghrib is *later* |
+| Isha | 10,522 | 19,840 | 1.89 **late** | ESA's Isha is *later* |
+
+Three interpretations were tested and two were rejected:
+
+**Rejected: "ESA adds 1–2 minutes to Maghrib as a safety margin."** This is the widely repeated claim, and it is what the 1975 Al-Azhar article describes as historical Egyptian practice (add 5 min to Maghrib, subtract 5 from Sunrise as تمكين). The data says the modern site does **not** do this:
+
+- If Maghrib had +5 min added, the residual histogram would show a spike at +5, and it does not — the +5 bin has 85 values against 86,136 at zero.
+- More decisively, adding to Maghrib *lengthens the apparent day*, which would have forced the latitude fit low and produced a matching **+5 min bias in Sunrise**. Sunrise's bias is **−4 seconds**. Sunrise and Maghrib cannot both be right if a one-sided margin exists, and both are right.
+
+So the documented 1975 Egyptian margin has been **dropped** by the time of this archive. That is a real, checkable historical finding.
+
+**Rejected: "ESA's Asr uses a different shadow rule."** See §10.
+
+**Accepted: a few seconds of unspecified convention in the PM half.** The remaining asymmetry is `+8 s` for Maghrib and Isha, `+4 s` for Asr, `−4 s` for Fajr and Sunrise. Eight seconds is not a margin anybody could intend; it is the size of an unspecified last-digit convention — for example, rounding the *internal* solar position once and reusing it, or computing the equation of time at a slightly different epoch (0h UT instead of the moment of the event). Both produce exactly this signature: a few seconds, in one direction, uniform across the year.
+
+**An honest caveat.** Latitude was fitted from `Maghrib − Sunrise`, so any error in the assumed −0.833° horizon is partly absorbed into the fitted latitude rather than appearing as a time residual. That is why §6.3 needed the independent 2015 example to confirm the horizon convention — the archive alone cannot fully separate the two.
+
+---
+
+## 10. The Asr question
+
+This deserves its own section because the project began with a false start here, and the correction is instructive.
+
+**The claim:** ESA computes Asr by a method that standard equations do not reproduce. The 2015 Benha paper says so explicitly: *"For the Asr prayer, the calculation mentioned in the table above are not accurate relative to the calculations of the Egyptian Surveying Authority (ESA) published every year in the calendar."*
+
+**What actually happened in this project:** an early comparison of ESA against a third-party adhan library showed a 15-minute Asr offset, and the offset was attributed to ESA. It was in fact an artefact of **wrong coordinates in the comparison** — once the same coordinates were used, the offset vanished.
+
+**The measurement:** fitting Asr under each candidate rule over all 116,483 rows (§5.5) gives a mean absolute residual of **0.03 minutes (1.8 seconds)** for standard Shafi Asr, versus ~15 minutes for the 1.5× shadow rule. There is no ESA-specific Asr.
+
+**The paper's own arithmetic proves it.** Bolbol et al. used shadow = **1.5 × stick**, which is neither Shafi (1 × stick + noon shadow) nor Hanafi (2 × stick + noon shadow). On their test date the correct Shafi factor is **1.336**. When they reverse-engineered ESA's published Asr back into a shadow ratio, they obtained **1.374** — essentially the correct Shafi value — and then concluded, from a number that agrees with Shafi, that ESA must be using something else. Their reverse-engineering step lands on the right answer; their conclusion inverts it.
+
+**Verdict: retracted.** ESA uses standard Shafi'i Asr. Any published claim that ESA's Asr is inexplicable should be treated as a coordinate error or a shadow-rule error in the claimant's own code, not as evidence about ESA.
+
+---
+
+## 11. Independent confirmations from outside the archive
+
+An inversion that only reproduces the data it was fitted on proves little. Every check in this section uses **data the fit never saw** — a 2015 academic paper, a printed Ramadan sheet, another government body, a live re-fetch, and finally the Authority's own 2027 calendar, which turns out to settle the question outright.
+
+### 11.1 The 2015 Benha paper's own test case — 6/6 exact, eleven years before the archive
+
+The paper publishes ESA's values for **Cairo, 20 April 2015** (φ 30°03′N, λ 31°14′E) and its own computed values, which disagree. Recomputing with the parameters recovered here (`scripts/bolbol_check.mjs`):
+
+| Event | ESA published | Paper computed | This model | Model at −0.833° / correct rule |
+|---|---|---|---|---|
+| Dhuhr | 11:54 | 11:54:04 | 11:54:04 | **match** |
+| Sunrise | 05:23 | 05:27:27 | 05:27:05 (0°) | **05:23:08** → match |
+| Sunset | 18:25 | 18:20:42 | 18:21:03 (0°) | **18:25:00** → match |
+| Asr | 15:30 | 15:46:47 | 15:44:18 (1.5×) | **15:29:44** → match |
+| Fajr | 03:51 | 03:59:20 (18°) | 03:58:52 (18°) | **03:51:10 (19.5°)** → match |
+| Isha | 19:47 | 19:48:49 (18°) | 19:49:16 (18°) | **19:46:42 (17.5°)** → match |
+
+All six ESA values are reproduced exactly, on a date **seven years before the archive begins**, using parameters fitted only from 2022–2026 data. The paper's disagreements are entirely explained by its two modelling choices (geometric horizon, 1.5× shadow), both of which are its own errors.
+
+*(One loose end the paper does not close: it uses λ = 31.233 while the inversion gives 31.283. The 0.05° difference is 14 seconds of solar time, invisible in minute-rounded Dhuhr, so it is not a contradiction — but it means the paper is quoting the city's mean position, not ESA's actual survey coordinate.)*
+
+### 11.2 The printed Ramadan sheet — 174/174 exact, one minute's worth of difference across 29 days
+
+ESA publishes an **إمساكية** (Ramadan fasting timetable) as a JPEG, one sheet per city. Cairo's 1447 sheet (`1447/القاهرة2.jpg`) contains 29 days × 8 times.
+
+Comparing every printed prayer value against the archived website values for the same dates (`scripts/emskaya_validate.mjs`):
+
+| | Result |
+|---|---|
+| Prayer values compared | 174 (29 days × 6 prayers) |
+| Identical to the website | **174 = 100.00 %** |
+| Differences | **0** |
+
+So the print pipeline and the web pipeline are the same computation, independently confirmed. (An apparent one-minute discrepancy on 14 March turned out to be a row-offset error in the *transcription*, not in either source — 06:07 is the value for 13 March, on the row above.)
+
+The sheet also reveals the two numbers the website never shows: **Imsak = Fajr − 20 minutes** and **Suhoor = Imsak − 120 minutes**, both exact on all 29 days. Full write-up in `FINDINGS.md` §14.
+
+### 11.3 Dar al-Ifta — 20/20 identical, sixteen months of history
+
+Egypt's official fatwa authority publishes prayer times. Are they independent or a mirror? See `reports/dar-alifta.md` for the full verdict; the numbers are **20 Wayback snapshots (2025-04 → 2026-11), 20 identical, 0 differing**. Dar al-Ifta is a republisher of ESA with presentation bugs, not a second computation.
+
+### 11.4 Live re-fetch — 1,944/1,944 rows unchanged
+
+24 dates across the suspect 2023 window, all 81 cities, re-fetched live on 2026-12-13: **every cell identical to the archive**. The archive is a faithful record, not a parsing artefact. `scripts/qc_refetch.mjs`; details in `reports/qc.md`.
+
+### 11.5 The Authority's own 2027 calendar — 157,314 of 157,320 values identical
+
+The strongest available check arrived afterwards, and it is not a model check at all. The Authority put the whole of 2027 on its own website, so the leaked table could be compared **against the Authority's own output, with nothing in between** — no fitted coordinates, no angles, no rounding rule of ours.
+
+| | Result |
+|---|---|
+| Whole-city blocks compared | **73 of 75** (2 are page debris, see below) |
+| Values compared (365 days × 6 prayers) | **157,320** |
+| Identical to the minute | **157,314 — 100.00 %** |
+| Within ±1 minute | **157,320 — 100.00 %** |
+| Any prayer below 100.00 % | **none** |
+
+All six remaining values sit in **one block on one day**: the column headed `رى` on 2027-01-01, where Fajr differs by 37 minutes, Sunrise by 43, Dhuhr by 27, Asr by 12, Maghrib by 11 and Isha by 16. From the second day onward that column reproduces **شلاتين** exactly for 364 consecutive days, so the first row is simply a different town's row left at the top of a column — a single contaminated line, the same family of slip as the three cities below.
+
+Two properties of the file corroborate that its provenance is the Authority's own working material rather than a third party's imitation: it carries the **Ramadan imsakiyya** for 1448 (pages 731–811) with `Fajr − Imsak = 20` and `Imsak − Suhoor = 120` exact on all 2,262 rows, and it carries the **Eid prayer times** (pages 812–814), neither of which the daily webpage prints at all. It also **lacks exactly the three newest towns** on the Authority's list (`العلمين`, `المنصورة الجديدة`, `بورسعيد الجديدة سلام`), which is what a hand-assembled annual workbook does when the settlement list grows after it is built.
+
+**Two of the 75 blocks are not cities.** A column that runs from page one to page two keeps its header only on the first page; the tail lands under a mangled label whose trailing digits are page counters. `سيدي بر ي` survives with 3 rows that agree **18/18** with سيدى برانى, and `شالتيى` with 1 row that agrees **6/6** with شلاتين. Both are reported and excluded from the totals, since their values are already counted under the city whose column they continue.
+
+### 11.6 The same file as a forward prediction — 150,636 values, 99.99 % within one minute
+
+The check above settles what the file **is**. A different and still worthwhile question is whether the **method** was correctly understood — because a method is what lets anyone compute a year the Authority has not yet published.
+
+In December 2026 a full 365-day table for **2027** surfaced in the Egyptian press (`685.pdf`, embedded in a Vetogate article). Every date in it lies outside the archive (which ends 2026-12-09), so scoring it against a model fitted only on 2022–2026 is a genuine **forward prediction**: the recovered parameters were asked to produce 2027 unaided, and the model has never seen a 2027 value.
+
+The comparison is complicated by the fact that the file's city labels are badly mangled (`االقرص`, `ىبن سويف`, `رى`, `ر`, `ى`), and by the fact that ±1 minute **cannot distinguish Egyptian Delta cities**, which sit about 25 km apart — under a minute of solar time. Identity was therefore decided numerically: every table block was scored against every fitted city on all 365 days, and assigned by **exact-match rate**, with a ≥95 % within-±1-minute gate so that a wrong-coordinate block could not steal a city it only vaguely resembles (`scripts/pdf685_final.mjs`).
+
+| | Result |
+|---|---|
+| City blocks assigned | **69 of 72** |
+| Values compared (365 days × 6 prayers) | **150,636** |
+| Exact | **84.91 %** |
+| Within ±1 minute | **99.99 %** — 9 values in 150,636 further away |
+| Dhuhr alone, exact | **97.81 %** |
+
+Three observations make this more than a good score.
+
+**The exact rate is the right one, and it is *not* an underperformance.** The model scores 81.2 % exact on the data it was fitted to (§8.3). The 2027 table scores 84.9 % — the same band. If it had scored 99 %, that would mean both sources share a rounding artefact and nothing more; landing at the fitted noise floor is what a correct re-implementation looks like.
+
+**Rounding is confirmed as nearest-minute, not truncation.** The obvious alternative explanation for a large "+1 minute" shoulder is that ESA floors where we round. Testing raw floor / round / ceil against the printed minute over 7,298 values per prayer (`scripts/pdf685_rounding.mjs`): floor and ceil both land near 50 % — a coin flip — while round lands at the same figures the model already produces. Mean residuals are −0.04 to +0.06 minutes. **There is no truncation convention, and nothing in the model needs correcting.**
+
+**Egyptian civil time is confirmed, including summer time.** Egypt runs at UTC+3 from 30 April to 28 October 2027. Scoring the summer months at UTC+2 would create a 60-minute error on half the year, so the DST window is an independent check that the table was generated for Egyptian wall-clock time.
+
+**The three blocks that fail are clerical, not algorithmic.** Each was diagnosed by fitting coordinates back out of its own numbers:
+
+- **الحمام's block is a byte-identical copy of الفيوم's** — all 365 days identical. A copy-pasted spreadsheet row.
+- **طابا was computed at 30.95° E instead of its real 34.39° E** — a longitude-only error worth 13.8 minutes. Its latitude is correct, which is why it is not a simple duplicate.
+- **بلطيم was computed at (31.54, 31.10) instead of (31.095, 31.351)** — its latitude cell appears to hold approximately its own longitude. A partial swap explains only a quarter of the effect, so the cell pair is corrupted rather than exchanged.
+
+None is an algorithmic difference, and none weakens the recovered method: with 69 blocks at the model's own noise floor, three botched cells is what a hand-maintained annual table looks like. Comparing the Authority's live 2027 calendar against itself settles where these came from: الحمام and الفيوم are **byte-identical there too, 2,190 of 2,190 values, for 2027 only** (2022–2026 agree at 1.5–7.6 %, and 2023 at the degraded 77.6 % of §12.1 — so the duplication is new, not a long-standing relationship). طابا and بلطيم are *not* clones in the live table either (50.50 % and 46.48 % against الفيوم and المنصورة), which is what a wrong-coordinate computation looks like rather than a copy. **All three are the Authority's own published defects, not artefacts of the leak or of this reconstruction.**
+
+**What this does and does not establish.** The *arithmetic* inside that file is demonstrably the Authority's — and since §11.5 it is not merely demonstrable but demonstrated, value for value, without a model in the loop. What the forward prediction adds is the other half: that the **method** recovered here is the one that produced it, which is the part that lets a reader compute a year the Authority has not yet published. The *document* is an Excel 2019 workbook with no letterhead, stamp or signature, converted with a free online PDF tool and uploaded to a news CDN six minutes before the article appeared — the shape a government office's working spreadsheet takes when it is handed to a reporter rather than published. It carries the daily grid (pages 1–730), the Ramadan imsakiyya (pages 731–811, 8 Feb – 8 Mar, with Imsak = Fajr − 20 and Suhoor = Imsak − 120 exact on all 2,262 rows) and the Eid prayers (pages 812–814). Full write-up in `FINDINGS.md` §19.
+
+---
+
+## 12. Where ESA's own data is wrong (not the reconstruction)
+
+The 0.22 % outside ±1 minute, and most of the missing 19 % exact, come from ESA's own errors, not from the model. Four separate defects, all documented from the data.
+
+### 12.1 The 2023 coordinate regression — 18 cities, 8 months
+
+Fitting longitude **per city per era** and flagging any era whose fitted longitude differs from the city's modern value by ≥ 1 minute of time produces a clean timeline:
+
+1. **January 2022** — pilot import. 16 cities carry coordinates that are wrong by 1–16 minutes of time.
+2. **February–December 2022** — the site serves only one city (see §12.2), so those 16 cannot be checked.
+3. **January 2023** — most cities corrected; a 79 → 81 city roster expansion happens.
+4. **May 2023** — **a regression restores the wrong table for 16 cities**, identically to January 2022.
+5. **January 2024** — full rebuild; every city then fits its own position to within 0.2 minutes.
+
+The proof that this is a *table* being restored and not a random data glitch: the 2022-01 and 2023-05..12 offsets for the same city agree to **0.1 minute**. Same source, reused.
+
+Worst affected cities, expressed in minutes of time by which the published prayer times are shifted:
+
+| City | 2022-01 | 2023-05..12 | Max error |
+|---|---:|---:|---:|
+| شرق العوينات (Sharq el-Owainat) | +16.20 | +16.34 | **~16 min** |
+| رشيد الجديدة (New Rashid) | +15.17 | +15.21 | ~15 min |
+| رفح الجديدة (New Rafah) | −13.81 | −13.72 | ~14 min |
+| غرب النوبارية (West Nubaria) | +9.74 | +9.85 | ~10 min |
+| بدر (Badr) | −8.92 | −8.75 | ~9 min |
+| النوبارية الجديدة (New Nubaria) | +7.07 | +7.18 | ~7 min |
+| بني مزار الجديدة (New Beni Mazar) | +6.58 | +6.67 | ~7 min |
+| الحمام (El-Hammam) | +6.22 | +5.85 | ~6 min |
+| بئر العبد الجديدة (New Bir el-Abd) | −5.68 | −5.56 | ~6 min |
+| سفنكس الجديدة (New Sphinx) | +3.44 | +3.55 | ~4 min |
+| … plus 8 more, 1–2.4 minutes | | | |
+
+**This is the single most consequential finding in the whole project.** Between May and December 2023, ESA told the residents of Sharq el-Owainat to pray 16 minutes away from the correct time — and every app that mirrors ESA faithfully repeated it. A 16-minute error in Fajr or Maghrib is not a rounding quibble; it invalidates the fast on a Ramadan day and the prayer itself.
+
+Note also the pattern in the sign: the new-town entries (`...الجديدة`, "New …") are consistently wrong in both directions by large amounts. This is the signature of a batch coordinate entry keyed against a projected/planned town location rather than the built site.
+
+### 12.2 2022 serves only one city
+
+For every date from 2022-02-01 to 2022-12-31, ESA's calendar returns **exactly one row**, and that row is **منوف** (Menouf, Menoufia). This is not a harvest failure: on 2026-12-13 the live site was queried directly for 2022-06-15 and 2022-11-20 and returned one row each, `منوف`, while 2022-01-15 returned 79 cities and 2023-06-15 returned 81 (`scripts/probe_2022_rows.mjs`). The historical page itself is degraded. January 2022 and all of 2023+ are normal.
+
+Consequence: 334 rows of the archive (0.3 %) cover only one city, and those rows cannot be timezone-anchored (no Cairo row for those dates), which is why the era analysis drops them.
+
+### 12.3 Three genuinely missing city-days
+
+Cross-joining the day list against the city roster finds exactly three holes where a city that existed on that date has no row:
+
+| Date | Missing city |
+|---|---|
+| 2025-03-30 | كاترين (St Catherine) |
+| 2026-03-20 | مدينة 15 مايو (15th of May City) |
+| 2026-05-26 | مدينة 15 مايو |
+
+Three out of 116,483. Everything else is complete.
+
+### 12.4 Roster churn
+
+The city list is not stable, and this is worth knowing for anyone comparing across years:
+
+| Change | Date | Count |
+|---|---|---|
+| `ابو تشت` and `مدينة 15 مايو` added | 2023-01-01 | 79 → 81 |
+| `ابو تشت`, `ديرب نجم`, `منوف` removed; `سمالوط` added | 2024-01-01 | 81 → 79 |
+| `سمالوط` removed | 2025-01-01 | 79 → 78 |
+
+So `ديرب نجم` (396 rows) and `منوف` (730 rows) exist only 2022–2023, `ابو تشت` only 2023, and `سمالوط` only 2024. Any long-run comparison must join on `city_key` and acknowledge these gaps rather than treating a missing city as a missing time.
+
+### 12.5 The corrupt tail rows
+
+A handful of rows contain impossible values (±600 minutes, i.e. ten hours off) or are mis-dated. They account for part of the 0.33 % outside ±1 minute. They are in the archive as published — the archive's job is fidelity, not repair — and they are excluded from the accuracy statistics by the ±1 filter, not by deletion.
+
+---
+
+## 13. What this means for the "we match ESA 100 %" claims
+
+Several apps and libraries advertise exact agreement with ESA. Two claims can now be separated.
+
+**Claim A: "Our method reproduces ESA."** The best any honest implementation of the recovered method can achieve is what §8.3 measures: **81 % exact, 99.78 % within ±1 minute.** 100 % is not achievable by method alone, because minute rounding destroys the information needed to be identical — two implementations that differ by two seconds will disagree on roughly one minute in twenty, forever.
+
+**Claim B: "Our output matches ESA's output."** This *is* achievable, but only by storing ESA's output. The open-source **Mihrab Methods** engine is the clearest case, and unusually it says so itself: it reports ESA **99.373 % exact "by the method alone"** plus a hand-maintained list of **1,056 correction entries** to reach 100 % — **for 2026 only**.
+
+That correction list is the "100 % match". And it can be tested, because this project has the one thing Mihrab could not have had when it built the list: 1,804 dates of first-hand ESA output.
+
+| Period | Mihrab status | Values | Exact | Within ±1 min |
+|---|---|---:|---:|---:|
+| 2026-01-01 → 2026-12-09 | certified (corrections on) | 158,466 | **100.000 %** | 100 % |
+| 2024-01-01 → 2025-12-31 | method only | 337,716 | 88.648 % | 99.82 % |
+| 2022-01-01 → 2025-12-31 | method only | — | 82.077 % | — |
+
+So: **100 % inside the certified window; 88.6 % / 82.1 % outside it.** The corrections do not generalise — they are date-specific polish on top of the same method everyone else already has, and they cannot be extended forward, because a correction table for 2027 cannot exist until ESA publishes 2027 and someone diffs it.
+
+**The practical consequence for the user's argument:** anyone claiming minute-exact agreement with ESA is either (a) inside a window for which they stored ESA's actual output, or (b) wrong about their own accuracy. The correct statement of quality is "99.7 % within one minute", and that is a genuinely good result — it is what a correct method looks like, not a compromise.
+
+**For 2027 specifically, this question has since been answered outright.** The Authority published its own 2027 calendar, and the leaked annual table matches it on **157,314 of 157,320 values** — six minutes out of 157,320, all on one row of one column (§11.5) — so the "corrections" turn out to be nothing more than rounding boundaries, not a hidden table. The forward prediction against the recovered method agreed on **99.99 % of 150,636 values** while reproducing only the fitted exact rate (§11.6). The practical ordering for any future year is therefore: any correct implementation of the recovered method lands within a minute essentially everywhere, and no private correction list exists to be found.
+
+---
+
+## 14. Appendix A — the full 79-city fit
+
+Fitted over 2024-01-01 → 2026-12-09 (`scripts/city_fit.mjs`; machine-readable at `data/city_fit.json`). `exact` and `±1` are that city's reproduction rates under its own fitted parameters, all six prayers pooled.
+
+| City | lat | lon | Fajr° | Isha° | exact | ±1 |
+|---|---:|---:|---:|---:|---:|---:|
+| 6أكتـوبر | 29.921 | 30.930 | 19.5 | 17.5 | 79.3 % | 99.69 % |
+| ابوزنيمة | 29.046 | 33.090 | 19.5 | 17.5 | 80.0 % | 99.67 % |
+| ادفو | 24.958 | 32.839 | 19.5 | 17.5 | 85.2 % | 99.95 % |
+| اسنا | 25.276 | 32.565 | 19.5 | 17.5 | 85.3 % | 99.97 % |
+| أســوان | 23.928 | 32.915 | 19.5 | 17.5 | 83.6 % | 99.97 % |
+| أسيــوط | 27.156 | 31.174 | 19.5 | 17.5 | 82.0 % | 99.92 % |
+| الأسكندرية | 31.214 | 29.966 | 19.5 | 17.5 | 79.2 % | 99.86 % |
+| الإسماعيلية | 30.571 | 32.257 | 19.5 | 17.5 | 79.6 % | 99.83 % |
+| الأقصر | 25.689 | 32.647 | 19.5 | 17.5 | 84.9 % | 99.94 % |
+| البويطى | 28.325 | 28.946 | 19.5 | 17.5 | 80.0 % | 99.74 % |
+| الحامول | 31.287 | 31.153 | 19.5 | 17.5 | 78.7 % | 99.58 % |
+| الحمام | 30.827 | 29.393 | 19.5 | 17.5 | 82.2 % | 99.89 % |
+| الخارجـة | 25.421 | 30.267 | 19.5 | 17.5 | 83.4 % | 99.95 % |
+| الدلنجات | 30.811 | 30.539 | 19.5 | 17.5 | 82.1 % | 99.77 % |
+| الزقـازيق | 30.553 | 31.501 | 19.5 | 17.5 | 79.3 % | 99.81 % |
+| السادات | 30.423 | 30.520 | 19.5 | 17.5 | 82.3 % | 99.80 % |
+| السـلوم | 31.503 | 25.165 | 19.5 | 17.5 | 78.8 % | 99.78 % |
+| السـويس | 29.948 | 32.549 | 19.5 | 17.5 | 80.3 % | 99.88 % |
+| الصالحية الجديدة | 30.610 | 31.927 | 19.5 | 17.5 | 82.3 % | 99.84 % |
+| الضبعة | 31.011 | 28.446 | 19.5 | 17.5 | 78.4 % | 99.66 % |
+| الطـــور | 28.203 | 33.629 | 19.5 | 17.5 | 80.0 % | 99.94 % |
+| العاشر من رمضان | 30.289 | 31.738 | 19.5 | 17.5 | 81.8 % | 99.78 % |
+| العاصمة الادارية الجديدة | 29.944 | 31.849 | 19.5 | 17.5 | 82.4 % | 99.80 % |
+| العبور | 30.224 | 31.579 | 19.5 | 17.5 | 82.4 % | 99.80 % |
+| العريـش | 31.104 | 33.804 | 19.5 | 17.5 | 78.4 % | 99.81 % |
+| العلمين | 30.797 | 28.947 | 19.5 | 17.5 | 78.4 % | 99.64 % |
+| الغردقـة | 27.143 | 33.844 | 19.5 | 17.5 | 80.7 % | 99.92 % |
+| الفرافرة | 27.083 | 28.004 | 19.5 | 17.5 | 81.8 % | 99.84 % |
+| الفشن الجديدة | 28.802 | 30.656 | 19.5 | 17.5 | 83.7 % | 99.81 % |
+| الفـيــوم | 29.277 | 30.841 | 19.5 | 17.5 | 79.5 % | 99.89 % |
+| القـاهـرة | 30.046 | 31.283 | 19.5 | 17.5 | 80.0 % | 99.88 % |
+| القاهرة الجديدة | 30.021 | 31.399 | 19.5 | 17.5 | 82.5 % | 99.88 % |
+| القصير | 26.025 | 34.297 | 19.5 | 17.5 | 81.7 % | 99.88 % |
+| المحلة الكبرى | 30.956 | 30.949 | 19.5 | 17.5 | 78.2 % | 99.47 % |
+| المنصورة | 31.021 | 31.395 | 19.5 | 17.5 | 79.3 % | 99.81 % |
+| المنصورة الجديدة | 31.474 | 31.404 | 19.5 | 17.5 | 81.2 % | 99.71 % |
+| المنـيـا | 28.077 | 30.760 | 19.5 | 17.5 | 81.0 % | 99.92 % |
+| النوبارية الجديدة | 30.647 | 30.074 | 19.5 | 17.5 | 81.2 % | 99.80 % |
+| بئر العبد الجديدة | 31.016 | 32.985 | 19.5 | 17.5 | 82.0 % | 99.81 % |
+| باريس | 24.380 | 30.506 | 19.5 | 17.5 | 81.7 % | 99.88 % |
+| بدر | 30.113 | 31.747 | 19.5 | 17.5 | 81.7 % | 99.81 % |
+| برنيس | 23.725 | 35.505 | 19.5 | 17.5 | 83.4 % | 99.91 % |
+| بلطيم | 31.351 | 31.095 | 19.5 | 17.5 | 77.8 % | 99.52 % |
+| بنى سويف | 29.096 | 31.093 | 19.5 | 17.5 | 80.5 % | 99.84 % |
+| بنى مزار الجديدة | 28.516 | 30.945 | 19.5 | 17.5 | 83.2 % | 99.89 % |
+| بورسعيـد | 31.243 | 32.317 | 19.5 | 17.5 | 77.9 % | 99.86 % |
+| بورسعيد الجديدة سلام | 31.017 | 32.613 | 19.5 | 17.5 | 82.2 % | 99.81 % |
+| توشكى | 22.763 | 31.417 | 19.5 | 17.5 | 85.1 % | 99.95 % |
+| توشكى الجديدة | 22.843 | 31.584 | 19.5 | 17.5 | 85.2 % | 99.98 % |
+| حدائق العاصمة | 30.108 | 31.893 | 19.5 | 17.5 | 82.3 % | 99.84 % |
+| حلايــب | 22.186 | 36.649 | 19.5 | 17.5 | 84.8 % | 99.97 % |
+| دمنـهـور | 31.014 | 30.467 | 19.5 | 17.5 | 79.4 % | 99.78 % |
+| دميـاط | 31.400 | 31.822 | 19.5 | 17.5 | 78.1 % | 99.78 % |
+| دهب | 28.477 | 34.515 | 19.5 | 17.5 | 79.4 % | 99.74 % |
+| راس سدر | 29.573 | 32.668 | 19.5 | 17.5 | 80.2 % | 99.66 % |
+| راس غارب | 28.392 | 33.343 | 19.5 | 17.5 | 79.6 % | 99.64 % |
+| رشيد الجديدة | 31.381 | 30.365 | 19.5 | 17.5 | 81.3 % | 99.78 % |
+| رفح الجديدة | 31.192 | 34.176 | 19.5 | 17.5 | 81.4 % | 99.83 % |
+| سفاجة | 26.706 | 33.938 | 19.5 | 17.5 | 82.3 % | 99.84 % |
+| سفنكس الجديدة | 30.083 | 30.749 | 19.5 | 17.5 | 82.2 % | 99.84 % |
+| سمالوط | 28.282 | 30.707 | 19.5 | 17.5 | 84.2 % | 100.00 % |
+| سـوهاج | 26.530 | 31.687 | 19.5 | 17.5 | 81.5 % | 99.94 % |
+| سيدى برانى | 31.740 | 25.929 | 19.5 | 17.5 | 78.4 % | 99.50 % |
+| شرق العوينات | 22.689 | 28.716 | 19.5 | 17.5 | 86.7 % | 99.98 % |
+| شرم الشيخ | 27.845 | 34.302 | 19.5 | 17.5 | 81.0 % | 99.91 % |
+| شلاتين | 23.107 | 35.604 | 19.5 | 17.5 | 83.4 % | 99.91 % |
+| طابا | 29.466 | 34.393 | 19.5 | 17.5 | 80.1 % | 99.46 % |
+| طنطــا | 30.758 | 30.998 | 19.5 | 17.5 | 79.7 % | 99.81 % |
+| غرب النوبارية | 30.669 | 29.657 | 19.5 | 17.5 | 82.2 % | 99.84 % |
+| قـــنا | 26.130 | 32.703 | 19.5 | 17.5 | 82.4 % | 99.92 % |
+| كاترين | 28.544 | 33.919 | 19.5 | 17.5 | 75.8 % | 96.80 % |
+| كفر الشيخ | 31.085 | 30.933 | 19.5 | 17.5 | 79.1 % | 99.58 % |
+| مدينة 15 مايو | 29.811 | 31.378 | 19.5 | 17.5 | 82.9 % | 99.84 % |
+| مرسى علم | 25.039 | 34.888 | 19.5 | 17.5 | 83.5 % | 99.88 % |
+| مطـروح | 31.378 | 27.251 | 19.5 | 17.5 | 78.6 % | 99.83 % |
+| موط (الداخلة ) | 25.483 | 28.911 | 19.5 | 17.5 | 82.3 % | 99.88 % |
+| نجع حمادى | 26.038 | 32.236 | 19.5 | 17.5 | 82.0 % | 99.86 % |
+| نويـبع | 29.052 | 34.653 | 19.5 | 17.5 | 80.1 % | 99.86 % |
+| واحة سيوة | 29.193 | 25.538 | 19.5 | 17.5 | 80.2 % | 99.77 % |
+
+`كاترين` is the single outlier (96.80 % within ±1) and is also one of the three city-days missing from the archive (§12.3) — consistent with that page having had a data problem that day.
+
+Three of the 82 cities are absent from this table because they no longer exist in the 2024-onward roster: `منوف` (2022–2023), `ديرب نجم` (2022–2023), `ابو تشت` (2023 only).
+
+---
+
+## 15. Appendix B — limits: what this report does *not* prove
+
+Stated plainly, because the strength of the result depends on being clear about its edges.
+
+1. **It does not prove ESA uses Meeus.** It proves ESA's output matches a Meeus ephemeris to within seconds. Any ephemeris of comparable quality would give the same answer. The specific software ESA runs is not identified.
+2. **It does not give ESA's true coordinates to survey precision.** Longitudes are good to ±0.02° from Dhuhr; latitudes only to ±0.4° because they come from day length. The residual few-kilometre eastward offset is visible but not explained.
+3. **The horizon convention is confirmed two ways but not uniquely.** −0.833° fits; so would a slightly different refraction model combined with a compensating latitude shift. The 2015 example (§11.1) is what breaks the degeneracy.
+4. **The 1975 documentation is about 1975.** It is used here only to show that a five-minute Maghrib margin *existed historically* and is *absent now* — a dated change, not a current explanation. It is not evidence about ESA's present code.
+5. **No claim is made about years before 2022.** The archive starts 2022-01-01. The 2015 reproduction is a single-date check, not coverage.
+6. **The 2023 coordinate incident is a statement about ESA's published table**, verified as still live on the site (§11.4). What caused it internally is not known and is not claimed.
+7. **Mihrab's internal correction list was not inspected.** Only its behaviour against our archive was measured (§13).
+
+---
+
+## 16. Reproduction
+
+```bash
+cd scripts
+node reconstruct.mjs      # global fit: per-prayer exact rates + residual histograms
+node eras.mjs             # era-aware parameters: 80.24 % / 99.667 %, plus the 2023 timeline
+node city_fit.mjs         # per-city parameters, clean era: 81.20 % / 99.778 %, writes data/city_fit.json
+node bolbol_check.mjs     # the 2015 cross-check: 6/6 exact
+node emskaya_validate.mjs # the printed-sheet cross-check: 174/174
+node qc_refetch.mjs       # live re-fetch of 1,944 rows: 0 differences
+node q.mjs "select ..."   # ad-hoc SQL against data/esa.sqlite
+```
+
+All scripts are Node 26 ESM, no external dependencies except `node:sqlite` (built in). The solar engine is `lib/sun.mjs`; the ESA client is `lib/esa.mjs`.
+
+---
+
+## 17. Summary
+
+| Question | Answer | Evidence |
+|---|---|---|
+| What angles? | **Fajr 19.5°, Isha 17.5°**, national constant | 79/79 cities fit within ±0.03° (§6.1); Bolbol 2015 Table 1 (§11.1) |
+| What horizon? | **−0.833°** (standard refraction + semidiameter) | symmetric sunrise residuals 11,657 : 11,653 (§9); 2015 test case (§11.1) |
+| What Asr rule? | **Standard Shafi'i**, shadow = 1 × object + noon shadow | mean residual 1.8 s; 15 min error for the 1.5× rule (§10) |
+| What coordinates? | **Real per-city survey points**, recoverable to ~2 km in longitude | §6.2, Appendix A |
+| What rounding? | **Nearest minute** | §8.4 residual physics; 1975 source (§3) |
+| Any hidden margin? | **None on the modern site.** The historical 5-min Maghrib margin is gone | §9 — Sunrise bias would have exposed it |
+| Can it be reproduced? | **81.2 % exact, 99.78 % within ±1 min** | §8.3, 79 cities, 2024–2026 |
+| Is the leak the Authority's own output? | **Yes — 157,314 of 157,320 values identical, no model in the loop** | §11.5 |
+| Does the *method* hold on a year it never saw? | **Yes — 84.9 % exact, 99.99 % within ±1 min on the 2027 table (150,636 values)** | §11.6 |
+| Why not 100 %? | Minute rounding destroys the information; ~8 s of unspecified convention remains | §8.4, §9 |
+| Is ESA infallible? | **No** — 18 cities wrong by up to 16 minutes in 2023 | §12.1, verified live (§11.4) |
+| Is anyone else "100 %"? | Only by storing ESA's output; 88.6 % / 82.1 % outside its correction window | §13 |

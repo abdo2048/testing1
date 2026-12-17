@@ -1,0 +1,44 @@
+# Task board
+
+Open tasks. Take one, or propose your own with a card — proposing is not
+subordinate to the list. A task leaves this board only when a promoted card
+closes it, and the closing card's ID is written next to it.
+
+Nothing on this board asks for a review of the judge's work. Every task has a
+method that produces a number nobody has produced yet.
+
+---
+
+## Arena — blind search and oracle probing
+
+**Your constraint: do not open `data/city_fit.json` or the fitted parameters
+until your first card is promoted.** Your value is that you got there without
+them. If you peek, you become a second judge and the project loses a
+direction.
+
+| ID | Task | Method | Deliverable |
+|---|---|---|---|
+| **A1** | Recover the five parameters from scratch, with no priors. | Random-restart optimiser over (lat, lon, fajr°, isha°, horizon°) scored directly against `data/esa.sqlite` for one city. Start from a random point in Egypt's bounding box, not from a known coordinate. | The recovered values to 0.01° and the residual histogram. Then — only then — compare with the judge's. |
+| **A2** | Map what the live site will actually serve. | Systematic probing of `praytimes.aspx`: which years return rows, which cities, whether an annual/monthly workbook is reachable, whether old years can be forced, what the postback accepts when malformed. Record every probe and its response. | A table of what exists versus what the judge assumed exists. This is how a missed year or a hidden endpoint gets found. |
+| **A3** | Score your own PDF conversion against the Authority's live 2027 rows. | You already converted `685.pdf` to a spreadsheet, independently of the judge's extractor. Score your conversion against `data/esa.sqlite` where `date >= 2027-01-01`, with no reference to the judge's numbers. | Your own exact/±1 percentages and your own list of where your conversion and the Authority disagree. A disagreement is a real finding: your extractor and the judge's were built by different hands from the same PDF. |
+| **A4** | Try to break the model. | Adversarial fitting: allow per-city angles, day-dependent angles, a fitted elevation per city, two-regime angles (pre/post some date). If a more complex model fits measurably better, that is a defect in the simpler one. If none does, that is a strong result. | A table: model → exact %, with honest complexity accounting. |
+
+## Qwen — documentary and statistics-only
+
+**Your constraint: no prayer-time formula.** Do not compute a prayer time.
+Work from documents and from the archive's own numbers.
+
+| ID | Task | Method | Deliverable |
+|---|---|---|---|
+| **Q1** | Build the documentary timeline of what the Authority has *said* its parameters are. | Read the printed Arabic sources in `some resources/` (1975 Al-Azhar article, Bolbol 2015, the high-latitude paper) and the `1447/` sheets. Extract only what a document states: angles, rounding rule, margins, who decided, when. | A dated table: parameter → value stated → document → page. Where two documents disagree, say so; a parameter that changed in 2015 is a finding. |
+| **Q2** | Analyse the archive as six numeric columns with no astronomy in the loop. | Treat each city's Fajr column as a pure time series. Change-point detection, harmonic/Fourier decomposition, discontinuity search. You are looking for *when the data itself says something changed*, without knowing what. | A list of dates where the series breaks, per city, with the magnitude. Compare with the 2023-01 / 2023-05 / 2024-01 dates the judge found by other means — or find dates the judge missed. |
+| **Q3** | Extract the printed Ramadan 1447 pages from one city, from the images. | `1447/` holds 81 photographed pages plus one OCR'd HTML file. Pick one city, read the image, and extract its 29-30 Ramadan days. **Read the image, not the OCR file** — the OCR file is known-bad. | The extracted table, the margins you measure (Fajr − Imsak, Imsak − Suhoor), and whether they hold. The judge has done Cairo only; any second city is new. |
+| **Q4** | Audit the Hijri column properly. | It is a page-timestamp artefact — most rows carry one date. But the *transition* rows, where it does change, are a free record of when the site's page was rendered and possibly of the Authority's own Hijri calendar. | When the field changes, over the whole archive, and whether it can date the harvest or is worthless. Either answer closes the question. |
+| **Q5** | Test whether a single national angle is even the right shape. | Statistics only, no formula: for each city, take the difference between its Fajr and its own solar noon across the year and see whether one angle explains all cities or the implied angle drifts by city or by season. | The spread of implied angles. Tight spread = one national constant. Drift = something structure-dependent, which would be a real defect. |
+
+## Both
+
+| ID | Task | Why |
+|---|---|---|
+| **X1** | Reproduce one headline number from scratch, end to end, and say whether you get the same value. | 157,314/157,320 and 80.24 % are the two numbers everything else rests on. An independent reproduction of either is worth more than a page of agreement about it. |
+| **X2** | Find the question this project has not asked. | The list above is the judge's idea of what matters. A direction nobody has considered is the most valuable card anyone can write. |

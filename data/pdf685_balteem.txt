@@ -1,0 +1,16 @@
+بلطيم: WHICH COORDINATE PAIR WAS ACTUALLY ENTERED?
+
+بلطيم fitted site: lon 31.095   lat 31.351
+
+hypothesis                                              lon      lat    exact%     w1%   mean
+own site (correct)                                        31.09   31.35      2.0    31.5  -1.79
+full transposition: lat<->lon                             31.35   31.09     25.2    99.1  -0.76
+latitude cell got its longitude (31.10); lon as solved    31.54   31.09     83.6   100.0  -0.00
+latitude 31.10, longitude = own latitude 31.35            31.35   31.09     25.2    99.1  -0.76
+2-D free solution                                         31.54   31.10     83.5   100.0  -0.00
+المنصورة                                                  31.39   31.02     40.4    99.7  -0.60
+الحامول                                                   31.15   31.29      2.1    44.5  -1.56
+دمياط                                                     31.82   31.40     17.9    71.8   1.12
+
+Interpretation rule: 83-88% exact / 100% within 1 min = a healthy computation at that
+location. Below 60% exact = the block was NOT computed there.

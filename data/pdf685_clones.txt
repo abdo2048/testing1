@@ -1,0 +1,45 @@
+=== طابا vs every other block (365 dates) ===
+     6.3% identical    23/365  اكتوبر ‪6
+     0.5% identical     2/365  الف ــيوم
+     0.5% identical     2/365  الحمام
+     0.5% identical     2/365  ىبن مزارالجديدة
+     0.3% identical     1/365  ىبن سويف
+  >>> no full clone
+
+=== الحمام vs every other block (365 dates) ===
+   100.0% identical   365/365  الف ــيوم
+     1.1% identical     4/365  سفنكس
+     0.5% identical     2/365  طابا
+     0.3% identical     1/365  ىبن سويف
+     0.0% identical     0/365  القاهرة
+  >>> FULL CLONE OF: الف ــيوم
+
+=== بلطيم vs every other block (365 dates) ===
+     1.6% identical     6/365  الزقازيق
+     1.6% identical     6/365  المنصورة
+     0.3% identical     1/365  العبور
+     0.0% identical     0/365  القاهرة
+     0.0% identical     0/365  االسكندرية
+  >>> no full clone
+
+=== القاهرة vs every other block (365 dates) ===
+     1.4% identical     5/365  القاهرة الجديدة
+     0.0% identical     0/365  االسكندرية
+     0.0% identical     0/365  بورسعيد
+     0.0% identical     0/365  األسماعيلية
+     0.0% identical     0/365  العريش
+  >>> no full clone
+
+=== الإسكندرية vs every other block (MISSING dates) ===
+  MISSING
+=== اسوان vs every other block (365 dates) ===
+     1.4% identical     5/365  إدفو
+     0.0% identical     0/365  القاهرة
+     0.0% identical     0/365  االسكندرية
+     0.0% identical     0/365  بورسعيد
+     0.0% identical     0/365  األسماعيلية
+  >>> no full clone
+
+FULL CLONE: الف ــيوم == الحمام (365 dates)
+
+total full-clone pairs among all 75 blocks: 1
