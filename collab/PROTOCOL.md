@@ -106,10 +106,11 @@ judge's priors can have produced the agreement.
 
 ## 5. Judging
 
-`collab/judge/SCORECARD.md`. Fixed now, applied unchanged, five criteria,
-0–2 each. A card is **promoted** at ≥ 6/10 with R1 of the scorecard passed
-(the script runs). Nothing else — not elegance, not agreement with the judge,
-not length — contributes.
+`collab/judge/SCORECARD.md`. Fixed now, applied unchanged, **six criteria**,
+0–2 each. **R1 is a gate, not a score**: a card whose script does not run from a
+clean checkout is returned for repair, not graded. A card that passes R1 is
+**promoted** at ≥ 8/12. Nothing else — not elegance, not agreement with the
+judge, not length — contributes.
 
 The judge may not reject a card because its own number differs. It may only
 reject on a scorecard criterion, and must name which one. If the two numbers

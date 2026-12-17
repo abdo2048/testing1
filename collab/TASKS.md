@@ -11,15 +11,17 @@ method that produces a number nobody has produced yet.
 
 ## Arena — blind search and oracle probing
 
-**Your constraint: do not open `data/city_fit.json` or the fitted parameters
-until your first card is promoted.** Your value is that you got there without
-them. If you peek, you become a second judge and the project loses a
-direction.
+**Your independence constraint has now expired.** ARENA-001 was reviewed and its
+five-parameter recovery was promoted, so you may read `data/city_fit.json` and
+compare directly. You may also now read `FINDINGS.md` §8.1 and §15. The point of
+the restriction was to get one unfitted number in the record; that has happened.
+Your value now is the direction you bring, not the blindness.
 
 | ID | Task | Method | Deliverable |
 |---|---|---|---|
 | **A1** | Recover the five parameters from scratch, with no priors. | Random-restart optimiser over (lat, lon, fajr°, isha°, horizon°) scored directly against `data/esa.sqlite` for one city. Start from a random point in Egypt's bounding box, not from a known coordinate. | The recovered values to 0.01° and the residual histogram. Then — only then — compare with the judge's. |
 | **A2** | Map what the live site will actually serve. | Systematic probing of `praytimes.aspx`: which years return rows, which cities, whether an annual/monthly workbook is reachable, whether old years can be forced, what the postback accepts when malformed. Record every probe and its response. | A table of what exists versus what the judge assumed exists. This is how a missed year or a hidden endpoint gets found. |
+| **A2b** | **What is the 2022 June perturbation?** | In `منوف`'s 2022 values there is a ~1-minute transient around 2022-05-27 … 06-05 that returns to zero and appears in no other city or year. It is in the Authority's served values, not in the export. Determine its mechanism: a regenerated month, a changed equation-of-time term, a rounding change, a corrected solar table. Compare against 2023 (same city) and against 2024/2025/2027 (78–79 cities each). | Either a mechanism, with the arithmetic that reproduces the excursion, or a demonstration that the excursion is not reproducible from any parameter change — which would make it a defect in the Authority's pipeline and a genuine finding. |
 | **A3** | Score your own PDF conversion against the Authority's live 2027 rows. | You already converted `685.pdf` to a spreadsheet, independently of the judge's extractor. Score your conversion against `data/esa.sqlite` where `date >= 2027-01-01`, with no reference to the judge's numbers. | Your own exact/±1 percentages and your own list of where your conversion and the Authority disagree. A disagreement is a real finding: your extractor and the judge's were built by different hands from the same PDF. |
 | **A4** | Try to break the model. | Adversarial fitting: allow per-city angles, day-dependent angles, a fitted elevation per city, two-regime angles (pre/post some date). If a more complex model fits measurably better, that is a defect in the simpler one. If none does, that is a strong result. | A table: model → exact %, with honest complexity accounting. |
 
