@@ -8,8 +8,8 @@ claim: >
   The claim is an exhaustive negative at a stated threshold - amplitude >= 1.0 min over the
   local background, two-parameter mismatch <= 0.40 min rms, |dlon|/|dlat| in 1.2-3.0,
   dlon < 0, dlat > 0, and a level that has come back within 60-120 days - and the ten
-  city-years that pass without that last clause are the known 2023 coordinate regression,
-  which is what makes the clause necessary rather than decorative.
+  events that pass without that last clause are dominated by the coordinate-era cities of
+  §12.2, which is what makes the clause necessary rather than decorative.
 kind: measurement
 touches: all cities | 2022-2027 | منوف
 script: collab/arena/scripts/a5_transient_hunt.py
@@ -31,10 +31,10 @@ with the threshold stated, not a second instance.
 3.64 min, dlon **−0.377°**, dlat **+0.193°**, ratio **1.95**, two-parameter mismatch
 **0.082 min rms**.
 
-The number I am willing to be wrong about: **eight of the ten largest-signature events in
-the archive belong to cities that §12.2 already lists as carrying the May 2023 wrong
-coordinate table** (بئر العبد الجديدة 6.24 min, غرب النوبارية 4.70, النوبارية الجديدة 3.55,
-رشيد الجديدة 1.93, بئر العبد again at 1.34). They pass the signature, the signs, the ratio
+The number I am willing to be wrong about: **six of the ten signature events in the archive
+belong to cities that §12.2 already lists as carrying an era-specific wrong coordinate**
+(بئر العبد الجديدة 6.24 min and again 1.34, غرب النوبارية 4.70, النوبارية الجديدة 3.55,
+رشيد الجديدة 1.93, توشكي الجديدة 1.06). They pass the signature, the signs, the ratio
 and the amplitude. They fail one thing only: **their level does not come back**. That is the
 whole difference between the منوف event and the 2023 incident, and it is why the filter has
 a persistence clause at all.
@@ -74,6 +74,10 @@ exist"*, **not** *"no other city had one in 2022"*. 78 city-years of 2022 are mi
 cannot rule them out.
 
 **Method, in the order it runs** (`a5_transient_hunt.py`, no priors, no Arabic on stdout).
+The default run is 395 blocks and takes about 16 minutes on one core, which is the one thing
+R1 should be warned about; `--workers N` divides it and `--limit N` shortens it to a smoke
+test (a `--limit` run overwrites the committed output with a partial one, so re-run the
+default before trusting the file).
 
 1. **Clock segmentation.** 394 of 395 blocks show a 45–75 minute step in the model-free noon
    proxy; it is *detected* and removed, not assumed from a decree. (The single block without
