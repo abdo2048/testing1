@@ -17,6 +17,7 @@
 5. **Asr is the only genuinely different prayer**: its error changes sign with the seasons (official earlier in winter/spring, later in early autumn), the signature of a non-iterative Asr formula. This matches the real-world observation that Asr is where ESA, radio and apps disagree.
 6. **No hidden endpoint exists** that serves 2027 (or anything unpublished). Probed `.asmx`, `/api/*`, `.ashx`, alternate pages, subdomains — all negative. The only public channels are the two `.aspx` pages and a daily JPEG archive, all fed by the same monthly database.
 7. **The method is confirmed outside the website.** A leaked 2027 annual spreadsheet, built in Excel by someone else, matches our archive-derived model on **99.99 % of 150,636 values** (±1 min) and 84.91 % exactly — i.e. at the model's own noise floor. It also contains the **Ramadan imsakiyya** (pp. 731–811, 8 Feb – 8 Mar, with `fajr − 20` and `imsak − 120` exact in all 2,262 rows) and the **Eid prayers** (pp. 812–814). Three of its 72 cities are clerical errors (one copy-paste, one wrong longitude, one corrupted coordinate pair). See §19. Its arithmetic is the Authority's; the file is the Authority's working spreadsheet in the untidy form such files actually take.
+8. **The leak question is closed twice over, and the one unexplained anomaly now has a mechanism.** A second, separately built conversion of the same PDF — different extractor, different author, different code — scores **170,820 of 170,820 values identical** to the live 2027 harvest (78 cities × 365 days, all six prayers, zero differences of any size), so the 100 % is no longer one comparison but two independent routes to the same document. And the single unexplained event in six years of data — a five-day transient in `منوف`, June 2022 — is reproduced to **0.108 min rms** by a coordinate pair displaced (Δlon −0.423°, Δlat +0.261°), while no single parameter gets inside 0.78 min (§12.6). It reads as a temporary coordinate state in the source, not a republication or an export artefact.
 
 ---
 
@@ -529,6 +530,61 @@ Over **696 894 published values**. The 0.33 % outside ±1 minute are the corrupt
 The wrong 2023 coordinates are **served by the live site today**, so the archive is a faithful record and the incident can be published as an ESA data error rather than a harvesting bug.
 
 (Known cosmetic bug in the script: its optional "flagged cities" printout re-posts a December day index after the session has walked back to May, which returns HTTP 500. The comparison loop itself is unaffected.)
+
+### 12.6 The one unexplained transient — 2022 June in `منوف` (2026-12-18)
+
+The 2023 coordinate incident is large and identifiable. There is a second, much
+smaller anomaly in the same archive, and it took a card to characterise it: in
+**`منوف`, June 2022**, the Authority's served values depart from the fitted model
+by one to two minutes for about five days, then return to zero.
+
+It first looked like a table splice — two different parameter sets joined at a
+date. That reading is wrong, and the test that kills it is the control: over **325
+candidate split dates**, splitting at 2022-06-01 ranks **194th** on the knot-proof
+segment offset (13.64 % against a 15.82 % median) and **215th** on a model-free
+local step measured from the printed noon (0.93 min against a 1.36 min median).
+A date that is ordinary among splits carries no evidence. Only a *free refit* ranks
+it first, and a free refit buys itself a knot wherever it is placed.
+
+**The shape of the excursion is the finding.** Fitting five parameters on clean
+days only (323 days, 1.467 min rms) and removing the smooth annual misfit with
+three harmonics leaves a residual that is not a uniform shift but a gradient:
+
+| prayer | Fajr | Sunrise | Dhuhr | Maghrib | Isha |
+|---|---|---|---|---|---|
+| baseline 05-01…05-26 | +0.59 | +0.47 | −0.12 | −0.26 | −0.58 |
+| **perturbed 06-01…06-05** | **+1.19** | **+1.41** | **+1.75** | **+2.07** | **+2.05** |
+| late 07-16…09-30 | +0.02 | +0.01 | −0.01 | −0.00 | −0.01 |
+| **transient** | **+0.60** | **+0.94** | **+1.86** | **+2.33** | **+2.63** |
+
+That rising Fajr→Isha gradient rules out every single-parameter explanation. The
+closest is a longitude change, and it still misses by **0.784 min rms**; latitude
+alone misses by 1.694, the horizon by 1.795, each angle by more than 1.4. **Two
+parameters reproduce it**: Δlon **−0.423°** with Δlat **+0.261°** gives **0.108 min
+rms**, and adding both angles to that buys only 0.082. The excursion behaves as
+though the city were computed for a point **29 km north and 40 km east** of the
+station for five days, and then moved back.
+
+**What it is not.** Not a republication — a published coordinate change persists,
+and this reverts inside a week. Not an export artefact — it is in the Authority's
+served values, and the row is identical on refetch. Not a station swap: the
+translated point (30.730 N, 30.330 E) sits 21.8 km from الدلنجات and 26.0 km from
+النوبارية الجديدة, which is two sigma and not a match. **What it is**, the data
+cannot say: an entry corrected and reverted, a lookup falling back to a
+neighbouring row, and a manual override all fit equally well.
+
+**Two consistency checks, both passed.** The same model-free noon step, measured
+at the same calendar date one year later in the same city, is **+1.00 min in 2023**
+against **−0.93 min in 2022** — so the series is not carrying a seasonal shape at
+that date, and the 2022 value really is an excursion. And the co-fitted parameters
+carry a latitude/horizon degeneracy cosine of −0.494, which is why a *single*
+parameter cannot be pinned to the transient while a *pair* can.
+
+**The test this leaves in the record:** if the mechanism is a temporary coordinate
+state, then any other city-year carrying a transient must show the *same*
+two-parameter signature, with longitude moving negative, latitude positive, in
+roughly 3:1 ratio. None has been found in 2022–2027 yet — but nothing has been
+searched with that signature as the filter.
 
 ---
 
@@ -1154,11 +1210,12 @@ This changes what these three blocks mean. They are not evidence that a spreadsh
 
 **Settled:**
 
-1. **The leaked table is the Authority's 2027 calendar.** 157,314 of 157,320 values identical to the Authority's own live publication, at exact-minute resolution, across 73 cities and all 365 days, with the six exceptions confined to a single polluted row (§19.4).
+1. **The leaked table is the Authority's 2027 calendar.** 157,314 of 157,320 values identical to the Authority's own live publication, at exact-minute resolution, across 73 cities and all 365 days, with the six exceptions confined to a single polluted row (§19.4). **Confirmed a second time by an independent route:** a separate conversion of the PDF, built by different hands from the same workbook, scores **170,820 of 170,820 values identical against the live 2027 harvest** — 78 of 78 cities, 365 days each, all six prayers at 100.00 %, zero disagreements of any size. The judge re-scored that comparison from the committed artefacts in an independent implementation and reproduced it exactly. Two conversions, two harvests, one answer.
 2. **The method in §6 and §12 is the Authority's method, not an artefact of its website.** A model fitted only to 2022–2026 reproduces the same calendar at **84.91 % exact and 99.99 % within one minute** across 150,636 values (§19.7) — and since the calendar is now known to be authoritative, that figure is a measurement of our reconstruction's precision, not of the table's quality.
 3. **The Authority rounds to the nearest minute.** Floor and ceil are both coin-flips (§19.7).
 4. **Egyptian civil time is used, with DST**, on the window implied independently by the data (§19.3).
 5. **The Authority's annual table contains clerical defects that reach the public.** الحمام is a duplicate of الفيوم, طابا is computed on Fayoum's meridian, and بلطيم carries a corrupted coordinate pair — all three confirmed present in the Authority's own published 2027 output (§19.8).
+6. **The daily grid and the Ramadan grid contradict each other inside the same document, and the contradiction is the Authority's.** For طابا, الحمام and مرسى مطروح the daily block and the Ramadan 1448 block differ on **174 of 174 values** (max 16, 8 and 12 minutes). The PDF is not at fault here: all three daily blocks are exactly what the live site serves today, 0 rows differing of 365 each. So the Authority publishes two different answers for the same city, and which one is right is not decidable from anything we hold — the live site carries no Ramadan table. This is the defect of §19.8 in a sharper form: not just that a value is wrong, but that the Authority contradicts itself and neither page defers to the other.
 
 **Not settled, and must not be claimed:**
 
@@ -1166,7 +1223,9 @@ This changes what these three blocks mean. They are not evidence that a spreadsh
 2. **That the PDF adds anything to the Authority's published calendar.** It does not: the daily grid, the city list and every value are already on the website. What it adds is the **Ramadan imsakiyya** (pp. 731–811) and the **Eid times** (pp. 812–814), which the daily page does not carry — and those are the parts worth archiving.
 3. **Anything about 2028 and beyond.** This is one year, and it says nothing about whether the parameters drift.
 
-**One test remains worth running when it becomes possible:** whether the Authority's *printed* calendar differs from its website in the same three defective cities. If the printed book uses correct coordinates while the website does not, then the defect is in the web pipeline rather than in the underlying computation — and that would be worth telling them.
+**One test remains worth running when it becomes possible:** whether the Authority's *printed* calendar differs from its website in the same three defective cities. If the printed book uses correct coordinates while the website does not, then the defect is in the web pipeline rather than in the underlying computation — and that would be worth telling them. The 1448 imsakiyya would settle the daily-versus-Ramadan contradiction at the same time.
+
+**A note on why two routes were worth the trouble.** A single 100 % is a claim about a comparison. Two independent conversions agreeing to 170,820 values is a claim about the document. It also leaves the archive holding two separately built copies of 2027, which makes staleness detectable: if the live site ever moves away from that pair, both copies disagree with it at once.
 
 ### 19.10 The same calendar, rebuilt and shipped
 
@@ -1203,7 +1262,7 @@ Per prayer: Fajr 78.63 %, Sunrise 86.58 %, Dhuhr **97.81 %**, Asr 86.30 %, Maghr
 
 Everything above rests on one archive of one website. A fair reader is entitled to ask a different question: *is the Egyptian General Authority of Survey doing something unusual, or is it just one of many bodies computing the same prayers the same way, and everybody else is simply sloppy?*
 
-There are four public sources that are routinely cited as the answer to that question. This section reads each one, states what it actually says, and states what it cannot support. They are: the International Astronomical Center's article on prayer-time calculation (`astronomycenter.net`), the PrayTimes.org method table (`praytimes.org`), a 2017 peer-reviewed-format paper (`some resources/mohamoud_2017.pdf`), and the IAC's own public calculator (`salatcalendar.com`).
+There are four public sources that are routinely cited as the answer to that question. This section reads each one, states what it actually says, and states what it cannot support. They are: the International Astronomical Center's article on prayer-time calculation (`astronomycenter.net`), the PrayTimes.org method table (`praytimes.org`), a 2017 peer-reviewed-format paper (`some resources/mohamoud_2017.pdf`), and the IAC's own public calculator (`salatcalendar.com`). A fifth, the IAC's own Windows program, is measured value-for-value in §20.6.
 
 The short answer, stated up front, is that **all four agree on the number 19.5° / 17.5°, and none of them reproduces the Authority's output.** The angle is not a secret and never was. What is not published anywhere is the per-city coordinate table and the rounding — and those are what actually determine the minute.
 
@@ -1321,9 +1380,39 @@ That is the decisive result of this section. **The entire difference between IAC
 
 It also disposes of another assumption. IAC's 2001 article recommends **18° / 18°**; IAC's own calculator in 2026 runs **19.5° / 17.5°**. The institution that argued publicly that 18° is the only defensible angle does not itself use 18° in its product. Had it done so, the numbers would have moved much further: switching Cairo from 19.5° to 18° moves Fajr **+7.1 minutes later** on an ordinary day and **+9.5 minutes later** at the June solstice, and Isha **+2.4 to +3.1 minutes later**. That is the size of the disagreement the angle debate is actually about — it is seasonal, one-directional, and smaller than the elevation term.
 
-### 20.6 What the four sources collectively prove
+### 20.6 Accurate Times 5.7 — the one source we reproduced value for value
 
-Read together, the four sources settle one question and leave the other open.
+The IAC also ships a Windows program, **المواقيت الدقيقة (Accurate Times) 5.7**, by م. محمد عودة — the same author as the §20.2 article. Its calculator logic is exposed in `salatcalendar.com`, which §20.5 measured statistically. This subsection is different: it measures one day of the program's own output against this project's own solar code, from the program's documented settings, and it comes out exact.
+
+**The settings, as printed by the program.** Cairo on **18/12/2026**, lat `30:03:25.0`, lon `31:13:22.0`, elevation **50 m**, zone 2.00, summer time 24/04→29/10, Fajr **19.5°**, Isha **17.5°**, refraction 34′ at 10 °C / 1010 mb, madhhab Standard, city diameter 0 km, all five per-prayer adjustment fields **0 min**, ΔT **75.7 s**.
+
+That block of settings is itself a result. It is the first time this project has read the program's angle fields directly rather than inferring them, and it closes the `تلقائي` gap §20.5 had to work around: the program is not computing Egypt at 18°, it is computing Egypt at 19.5/17.5 with an **elevation term**, which is precisely the difference §20.5 found between the IAC's numbers and the Authority's.
+
+**The reproduction.** `scripts/at_reproduce.mjs` reimplements only the documented arithmetic — Meeus solar position, ΔT applied as specified, Asr at shadow factor 1, horizon `−0.8333° + 0.0293·√(elevation)`. With a flat horizon it gets **4 of 6 minutes**. With the 50 m dip (**horizon −1.0405°**) it gets **6 of 6**:
+
+| prayer | Accurate Times | this project | residual (min) |
+|---|---|---|---|
+| Fajr | 05:12 | 05:12 | +0.38 |
+| Sunrise | 06:44 | 06:44 | +0.12 |
+| Dhuhr | 11:52 | 11:52 | −0.34 |
+| Asr | 14:40 | 14:40 | −0.38 |
+| Maghrib | 16:59 | 16:59 | +0.16 |
+| Isha | 18:21 | 18:21 | +0.24 |
+
+Every residual is inside half a minute. **The elevation term is worth 1.07 min on each horizontal and exactly 0.00 on all four angular prayers** — it moves only sunrise and maghrib, which is the signature §20.5 predicted from the statistics alone and can now be demonstrated from the arithmetic.
+
+**Against the Authority on the same day, and why they differ.** The Authority's Cairo times for 2026-12-18 are `05:12 06:45 11:51 14:39 16:58 18:21`. So Fajr and Isha **agree exactly**; sunrise differs by −1 min, maghrib by +1 min, Dhuhr and Asr by +1 min each. Two different causes, both attributable:
+
+- **Sunrise and maghrib** — the 50 m elevation dip: 1.07 min earlier and later respectively, each crossing a rounding boundary. The Authority applies no elevation term.
+- **Dhuhr and Asr** — the coordinate. Switching only the longitude to this project's fitted Cairo point (31.283° against the program's 31.2228°) and re-running identical code moves both by exactly the observed minute. At the fitted point the residuals against the Authority become Fajr +0.12, Sunrise −1.14, Dhuhr +0.42, Asr +0.40, Maghrib +0.94, Isha +0.02 — the four angular prayers close and only the horizontals still disagree, by the elevation term.
+
+That is the same two-cause decomposition §20.5 reached by scoring 343 days of `salatcalendar.com`. Here it is reached a second way, from one day and from first principles, and the two agree. **The angle is public; the two things that decide the minute are the elevation term and the city point, and no method table publishes either.**
+
+**A note on currency.** The program is version 5.7, released 2022-07-11, and is distributed as a Windows download with no bulk export — the single-day report above was produced by hand. Its *interface and distribution* are old. Its *ephemeris* is not: the ΔT it prints, 75.7 s for 2026-12-18, matches the Espenak–Meeus polynomial to 0.03 s (`t = y − 2000`, `62.92 + 0.32217t + 0.005589t²` gives 75.67 s). It computes with a current solar theory; it simply has no modern way out.
+
+### 20.7 What the sources collectively prove
+
+Read together, the sources settle one question and leave the other open.
 
 **Settled — the numbers are public and unanimous.** PrayTimes, the IAC article, the IAC calculator, Mohamoud (2017), Bolbol (2015), and the IAC's signed 2015 statement all name **19.5° for Fajr and 17.5° for Isha** as the Egyptian convention. Our inversion recovered exactly those numbers from ESA's times alone, with no document in hand. Any claim that the Authority's method is secret or unknown is false. It has been in a software table since the 2000s.
 
@@ -1333,7 +1422,7 @@ Read together, the four sources settle one question and leave the other open.
 
 **Still open — whether 19.5/17.5 is justified.** The IAC's own position is that it is not, and that 18° is the only angle with a scientific study behind it. This report takes no position on the religious question; what it can say is that the Authority computes consistently at 19.5/17.5, that this is a deliberate institutional choice rather than an accident, and that the choice predates the software that copied it — the 1975 Al-Azhar article in §16 records the then-convention as 19°/17.5°, so the modern values are the end of a documented evolution, not a modern invention.
 
-**And what none of the four provides** is the only thing that would actually settle the minute: the Authority's own per-city coordinate table. It exists inside ESA's arithmetic — we recovered 79 cities' worth by inversion (§8.7) — but it is not published by PrayTimes, not published by the IAC, not tabulated in the 2017 paper, and hidden behind `تلقائي` on salatcalendar.com. **The angle is public; the coordinates are not.** That single sentence is the answer to "does anyone match Egypt", and it is why this report had to be built by inversion from the Authority's own output rather than by reading a specification.
+**And what none of them provides** is the only thing that would actually settle the minute: the Authority's own per-city coordinate table. It exists inside ESA's arithmetic — we recovered 79 cities' worth by inversion (§8.7) — but it is not published by PrayTimes, not published by the IAC, not tabulated in the 2017 paper, and hidden behind `تلقائي` on salatcalendar.com. **The angle is public; the coordinates are not.** That single sentence is the answer to "does anyone match Egypt", and it is why this report had to be built by inversion from the Authority's own output rather than by reading a specification.
 
 ---
 
@@ -1359,3 +1448,5 @@ Read together, the four sources settle one question and leave the other open.
 - **2026-12-17** — **The decisive test became possible, and the answer is that the leaked table is the Authority's own 2027 calendar.** ESA opened 2027 for public browsing, so a full-year harvest was run (`--from=2027-01 --to=2027-12`: 365 dates, 28,470 values, zero empty days, 78 cities each; 2028-01-01 still returns nothing). The leaked table was then scored against those rows **with no model anywhere in between** (`scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt`): **157,314 of 157,320 values identical = 100.00 % exact**, 157,320/157,320 within ±1 min, across **73 city blocks × 365 days**, with **every one of the six prayers at 100.00 %**. All six non-zero differences are **2027-01-01 in the column labelled `رى`** (+37 Fajr, +43 Sunrise, +27 Dhuhr, +12 Asr, +11 Maghrib, +16 Isha) — a single foreign row at the head of the شلاتين column; the remaining 364 days of that column are exact. This required defeating four independent traps, all now documented in §19.3: a meridian-less 12-hour clock whose half-day is implied by the prayer; **Dhuhr printing `01:xx` for `13:xx` under summer time**, which alone is worth 14 percentage points; OCR-mangled Arabic headers resolved by score under a global assignment rather than by string equality; and page-continuation debris blocks that must be recognised as debris rather than scored as cities. Two of the 75 blocks are that debris (`سيدي بر ي` with 3 surviving rows agreeing 18/18 with سيدى برانى, `شالتيى` with 1 row agreeing 6/6 with شلاتين) and are reported but excluded from the totals. Three ESA cities are absent from the PDF (`العلمين`, `المنصورة الجديدة`, `بورسعيد الجديدة سلام`) — the newest on the list, which dates the workbook. **Consequence for framing:** the **84.91 %** model figure is now a statement about *our reconstruction's* precision, not about the table's quality; the table is the Authority's own output. Restructured §19 into §19.1–§19.10 with the direct comparison as the headline and the model test demoted to the independent corroboration it is; corrected the §18.6 sentence that still described Egyptra as a useful future-date predictor, and the §19.4 histogram, which had been accumulated over a slightly different block set than the totals it shared a page with.
 - **2026-12-17** — **Checked whether the three clerical defects are upstream or introduced in transit.** Scored the Authority's own live 2027 blocks against each other: **الحمام and الفيوم are byte-identical across all 2,190 values of 2027**, while agreeing on under 8 % of values in 2022, 2024, 2025 and 2026 — so the duplication happened while the 2027 annual workbook was assembled, not in the PDF conversion. طابا (50.50 % against الفيوم) and بلطيم (46.48 % against المنصورة) are **not** clones but wrong-coordinate computations, matching §19.8. The conclusion sharpens §19.8: these defects are **in the Authority's published 2027 output**, so anyone scheduling from that table inherits them. `الجيزة` has no 2027 rows in the harvest, so Cairo-versus-Giza could not be included.
 - **2026-12-17** — **Separated the fitted angles from the documented ones, and demoted the "independent confirmation" claim.** `FINDINGS.md` §8.1 now states plainly that 19.5°/17.5° are *current* values and not constants of the method: the 1975 Al-Azhar article (§16) gives Fajr as **19°** with Isha already 17.5°, so the pair did not arrive together and the Fajr angle was revised at some unrecorded point between 1975 and 2015. It further records that the six sources which print 19.5/17.5 — PrayTimes, Bolbol 2015, Mohamoud 2017, the IAC article, the IAC calculator, and the IAC's signed statement of 2015-07-05 — are a **convention census, not six measurements**: none cites an ESA document or an ESA page, and a regex sweep of the Authority's own saved pages returns zero parameter statements. §15 gained two additions: Bolbol's sunset row is wrong in **magnitude and sign** (`18:25:00 − 18:20:42.13` is **+4 m 17.87 s**; the paper prints 5 m 42.13 s), and the worked example that produces the paper's numbers states its own input as **18°**, so the paper validating ESA at 19.5° computed at 18°. §20.6 was rewritten from "the parameters are public and uncontested" to "the numbers are public and unanimous; that is not the same as corroborated". **No reconstruction number changed** — only what may be claimed about where the angles come from. Ledger entries D-005 and D-006 in `collab/judge/DECISIONS.md`; card `collab/qwen/findings/QWEN-001-documentary-parameter-timeline.md`, scored 11/12.
+
+- **2026-12-18** — **Two agent cards promoted, and the record grew accordingly. No reconstruction number changed.** (a) A second, independently built conversion of the leaked 2027 PDF scores **170,820 of 170,820 values identical** to the live 2027 harvest — 78 cities × 365 days, all six prayers at 100.00 %, **zero differences of any size**. The judge did not re-run the author's Python; it re-scored the two committed artefacts in an independent implementation and reproduced the claim exactly. The leak question is now answered by **two conversions and two harvests**, which is a claim about the document rather than about one comparison (§19.9). A by-product: the archive holds two separately built copies of 2027, so staleness in either is detectable. (b) The **2022 June transient in `منوف`** — previously carried only in the collaboration state and absent from this report altogether — is written up as **§12.6**: the 325-split control kills the "two tables" reading (the split ranks 194th on segment offset and 215th on the model-free step), the full gradient table is given (+0.60 / +0.94 / +1.86 / +2.33 / +2.63 min across Fajr→Isha), and the anomaly is reproduced to **0.108 min rms** by **Δlon −0.423° / Δlat +0.261°**, where the best single parameter cannot get inside 0.784 min. The displaced point is 21.8 km from الدلنجات and 26.0 km from النوبارية الجديدة, which is consistent with a temporary coordinate state but does not establish a station swap. It is **not** a republication (a published change persists; this reverts inside a week) and **not** an export artefact. The section ends with the test it leaves behind: any other city-year showing a transient must show the same two-parameter signature, and nothing has been searched with that filter yet. (c) The daily grid and the Ramadan grid **contradict each other inside the Authority's own document** for طابا, الحمام and مرسى مطروح (174/174 values differ, up to 16 min), and the contradiction is the Authority's because all three daily blocks match the live site exactly — so the question is not "which extraction is wrong" but "which of the Authority's two pages is right" (§19.9, settled item 6). (d) **§20.6** records that the IAC's own Windows program, **Accurate Times 5.7**, was run for one day with its settings read directly off the interface — the first time the angle fields were read rather than inferred — and is reproduced **6 of 6 minutes** by this project's solar code once a 50 m horizon dip is applied; the elevation term is worth **1.07 min on each horizontal and exactly 0.00 on all four angular prayers**, which reaches by first principles the same two-cause decomposition §20.5 reached by scoring 343 days. Its printed ΔT of 75.7 s matches Espenak–Meeus to 0.03 s, so a 2022 interface is not a 2022 ephemeris.

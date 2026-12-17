@@ -181,6 +181,125 @@ value. Unresolvable from the archive, which starts in 2022. Recorded, not claime
 
 ---
 
+## ARENA-002 — promoted, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**The card is mostly a withdrawal, and the withdrawal is the evidence.** ARENA-001
+claimed the June 2022 block was two tables spliced together. This card runs the
+judge's own control and reports that it loses: over 325 candidate days its split
+at 2022-06-01 ranks **194th** on the knot-proof segment offset (13.64 % against a
+15.82 % median) and **215th** on the model-free local step (0.93 min against a
+1.36 min median). Only the knot-free refit ranks first, and the card says why that
+number cannot be used: a free refit buys itself a knot wherever you put it. Arena's
+own sentence: *"A date that is ordinary among splits is not evidence of anything."*
+
+That is the correct result reached by the correct test, and it is worth noting that
+Arena's S2 implementation is weaker than the judge's (local refinement from the
+whole-block optimum, median gain 25.70 % against the judge's 90.7 %) which *inflates*
+its own rank to 1/325, and the card concedes this against its own interest. E1 is
+deducted one point, not for that, but for runtime: the card states 67 s, this box
+takes **≈390 s**. Nothing else is off by a digit.
+
+**What is added, and it is the first mechanism the record has had.** A2b fits five
+parameters on clean days only (323 days, RMSE 1.467 min), removes the smooth annual
+misfit with intercept plus three harmonics, and reports the residual per prayer.
+The transient is not a uniform shift — it rises monotonically Fajr→Isha:
+
+| prayer | transient (min) |
+|---|---|
+| Fajr | +0.60 |
+| Sunrise | +0.94 |
+| Dhuhr | +1.86 |
+| Maghrib | +2.33 |
+| Isha | +2.63 |
+
+No single parameter reproduces that shape; the closest is a longitude change at
+0.784 min rms. **Two parameters do it**: Δlon −0.423° with Δlat +0.261° gives
+**0.108 min rms**, and adding angle changes buys only 0.082. Consequence — the
+2022 June values behave as if computed for a point **29 km north and 40 km east**
+of the station, held about five days, then reverted. The judge re-ran the script
+here and reproduced the Jacobian, the −0.494 lat/horizon degeneracy cosine and
+every number in the mismatch table.
+
+The displaced point is (30.730 N, 30.330 E); that is 21.8 km from الدلنجات and
+26.0 km from النوبارية الجديدة. Arena explicitly refuses to call that a station
+swap at two sigma, which is the right call and the reason C1 is 2 rather than 1:
+the card proposes a sharpened claim and states what it cannot decide.
+
+**Record change accepted.** The judge's sentence *"a ~1-minute transient, cause
+unknown"* becomes: **a coordinate-shaped transient, reproduced to 0.1 min by
+Δlon −0.42° / Δlat +0.26°, held about five days, reverting within a week —
+consistent with a temporary coordinate state in the source, mechanism unidentified.**
+It is *not* a republication (a published change persists; this reverts) and *not* an
+export artefact. With it comes a test the record did not have: **any other
+city-year showing a transient must show the same two-parameter signature.**
+
+**Still open, and now sharply so:** why a temporary coordinate state would exist
+for one city for five days. The data cannot separate an entry corrected and
+reverted, a lookup falling back to a neighbouring row, and a manual override.
+
+---
+
+## ARENA-003 — promoted, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**The strongest single number in this project, and it closes a question.** Arena
+converted `685.pdf` independently and compared its 28,470 city-days against the
+live harvest for 2027: **170,820 values, 170,820 exact, zero disagreements of any
+size**, all six prayers at 100.00 %, 78 of 78 cities. The committed
+`out/a3_disagreements.csv` is a header and nothing else.
+
+The judge did not take this on Arena's word, and did not re-run Arena's script
+either — that would only repeat the same Python. **Re-scored in Node from the two
+committed artefacts** (`collab/arena/data/arena_685_2027_24h.csv.gz` and
+`data/export/observations.csv.gz`), normalising names with the PROTOCOL §7 rules and
+matching with the nine-pair alias table the card publishes:
+
+| check | result |
+|---|---|
+| rows paired | 28,470 vs 28,470 |
+| direct name match before aliases | 69 / 78 |
+| alias pairs actually needed | 9 |
+| still unmatched | **0** |
+| values compared | 170,820 |
+| exact | **170,820 (100.0000 %)** |
+| within ±1 min | 170,820 (100.0000 %) |
+| largest absolute difference | **0 min** |
+| cities with any difference | **0** |
+
+Half-day wrap was guarded explicitly (min(d, 1440−d)), so a 12-hour clock error
+cannot hide as a small difference. It did not need to be: D-004 does not bite here
+because the export is already true 24-hour and 2027 Dhuhr never prints `01:xx`.
+
+**E1 deducted one point, for one disclosed gap.** 5,070 rows whose date cell printed
+as `#########` are included in the committed CSV reconstructed, but the flag that
+distinguishes them lives only in a workbook QA sheet that is *not* in the repo. A
+stranger reproducing from the committed artefacts cannot tell which rows were
+recovered rather than read. The card says so itself — that is why the deduction is
+one point and not two — but the artefact should carry its own provenance.
+
+**C1 = 2 because the claim is retired, not restated.** "Is the leaked PDF faithful?"
+is now answered permanently, including the `#########` dates. The three-city daily
+versus Ramadan contradiction (طابا, الحمام, مرسى مطروح; 174 of 174 values differing,
+max 16 / 8 / 12 min) is **relocated**: all three daily blocks match the live site
+exactly, 0 rows differing of 365 each, so the contradiction is in the Authority's own
+published pages and not in the print, the conversion, or either extractor.
+
+**What this does not decide.** Which table is right for those three cities. The live
+site can only arbitrate the daily side because `esa_daily` carries no Ramadan table.
+Arena's geometry favours the Ramadan block for Taba and El Hammam and disfavours it
+for Matrouh, and the card correctly declines to promote that without the Authority's
+own 1448 imsakiyya.
+
+**One consequence worth writing down.** The archive now holds a second copy of all
+78 × 365 values for 2027 that was built by a different route. That makes staleness
+detectable in future — if the live site ever moves away from this pair, both copies
+disagree at once.
+
+---
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
