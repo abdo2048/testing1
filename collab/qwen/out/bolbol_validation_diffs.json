@@ -1,0 +1,56 @@
+[
+ {
+  "prayer": "Dhuhr",
+  "esa": "11:54:00",
+  "computed": "11:54:04.49",
+  "claimed_diff": "0:00:04.49",
+  "recomputed_diff_s": 4.49,
+  "claimed_diff_s": 4.49,
+  "consistent": true
+ },
+ {
+  "prayer": "Sunrise",
+  "esa": "05:23:00",
+  "computed": "05:27:26.85",
+  "claimed_diff": "0:04:26.85",
+  "recomputed_diff_s": 266.85,
+  "claimed_diff_s": 266.85,
+  "consistent": true
+ },
+ {
+  "prayer": "Sunset",
+  "esa": "18:25:00",
+  "computed": "18:20:42.13",
+  "claimed_diff": "0:05:42.13",
+  "recomputed_diff_s": -257.87,
+  "claimed_diff_s": 342.13,
+  "consistent": false
+ },
+ {
+  "prayer": "Asr",
+  "esa": "15:30:00",
+  "computed": "15:46:46.68",
+  "claimed_diff": "0:16:46.68",
+  "recomputed_diff_s": 1006.68,
+  "claimed_diff_s": 1006.68,
+  "consistent": true
+ },
+ {
+  "prayer": "Fajr",
+  "esa": "03:51:00",
+  "computed": "03:59:19.66",
+  "claimed_diff": "0:08:19.66",
+  "recomputed_diff_s": 499.66,
+  "claimed_diff_s": 499.66,
+  "consistent": true
+ },
+ {
+  "prayer": "Isha",
+  "esa": "19:47:00",
+  "computed": "19:48:49.32",
+  "claimed_diff": "0:01:49.32",
+  "recomputed_diff_s": 109.32,
+  "claimed_diff_s": 109.32,
+  "consistent": true
+ }
+]

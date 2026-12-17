@@ -1,0 +1,211 @@
+[p1]
+Islamic Prayer Times Determined from Geodetic Astronomic 
+Principles 
+
+Eng. Doha Amr 
+
+Prof. Dr. Saad Bolbol 
+
+Demonstrator, Faculty of Engineering, 
+Shoubra 
+
+Benha University 
+
+Professor, Faculty of Engineering, Shoubra 
+
+Benha University  
+
+Dr. Karim S. Rashwan 
+
+Eng. R. Fekry 
+
+Lecturer, Faculty of Engineering, Shoubra 
+
+Benha University 
+
+Demonstrator, Faculty of Engineering, 
+Shoubra 
+
+Benha University 
+
+Abstract 
+
+Technological  advancements  witnessed  in  the  past  decade  have  facilitated  the  computation  of 
+many previously complex calculations. As a result, it is now convenient to calculate prayer times 
+at any given location. In every Islamic country, there is an organization which calculates prayer 
+times for every single day of the year and publishes it in its calendar. Nowadays, it is easy for an 
+ordinary  person  to  locate  their  position  via  GPS  on  their  mobile  phones,  this  facilitates  the 
+calculation of prayer times according to the location of the indicated person. This paper introduces 
+new methods of calculations that can be carried out in order to determine prayer times at any given 
+location. 
+
+1-  Introduction 
+
+According to the Islamic faith, Muslims are required to perform five prayers per day. Each prayer 
+time is defined in accordance with the sun’s movement. The sun’s movements change every day 
+according  to  its  ecliptic  which  is  differently  measured  according  to  the  perspective  of  prayer’s 
+location on earth (latitude and longitude of the prayer). Calculation of prayer times in any given 
+city is calculated based on the city’s mean latitude and longitude and is measured to the nearest 
+minute of times. 
+
+ 
+ 
+ 
+ 
+
+[p2]
+Many attempts have been published calculating prayer times, however such calculations are not 
+simple and some may not even on the basis of the science of geodetic astronomy. This paper gives 
+simple and logical equations that depend on the principles of spherical astronomical triangle and 
+the time taken for the movements of the sun. 
+
+The calculations depend on three factors, namely; 1) the mean latitude and longitude of the city or 
+area of interest, 2) the declination of the sun on the day of calculation (as prayer times are different 
+each day due to the change in the declination of the sun everyday (Ecliptic)), and 3) the Equation 
+of Time which is the difference between the apparent sun and the fictitious sun. 
+
+The following table defines prayer times describing the phases of sun’s light for each prayer time:          
+
+Prayer 
+
+Fajr 
+
+Defined Time 
+
+Dawn, when the first appearance of light becomes visible in the sky before 
+sunrise 
+
+Sunrise 
+
+The time at which the sun first touches the horizon 
+
+Dhuhr 
+
+Asr 
+
+Sunset, 
+Maghrib 
+
+Isha 
+
+The highest position of the sun in the sky during its journey from sunrise to 
+sunset. This is when the shadow of a vertically erected stick is at its shortest all 
+day. In other words, this is the time when the sun is on the meridian of the prayer. 
+
+The calculation of this prayer is debatable. Some calculate it as the time at which 
+the shadow of a vertically erected stick is equal to the length of the shadow at 
+Dhuhr prayer plus the length of the stick itself, while others calculate it as the 
+time at which the shadow of a vertically erected stick is equal to the length of the 
+shadow at Dhuhr prayer plus twice the length of the stick itself. 
+
+The time at which the last apparent part of the sun disappears below the horizon. 
+
+The time at which darkness falls and there is no scattered light in the sky, i.e. 
+time taken by the sun’s movement by a defined angle under the sunset.  
+
+2-  Methodology 
+
+The  calculations  of  prayer  times  mostly  depend  on  the  position  of  the  prayer  and  the  sun’s 
+movements. The data required for such calculations are as follows: 
+
+- Mean latitude and longitude of the area of interest. 
+- Declination of the sun on the day of calculation (δsun). 
+- Equation of Time on the day of calculations (EoT). 
+
+ 
+ 
+ 
+
+[p3]
+The calculations start with the determination of the Dhuhr prayer first then sunrise and sunset that 
+lead to calculations of Fajr and Isha. For the Asr prayer, the calculation mentioned in the table 
+above  are  not  accurate  relative  to  the  calculations  of  the  Egyptian  Surveying  Authority  (ESA) 
+published every year in the calendar. 
+
+With respect to Fajr and Isha prayers calculations, the angle achieved by the sun below the horizon 
+(the time which the sun’s light is believed to be completely disappearing) differs from a place to 
+another.  The  following  table  shows  these  angles  in  different  areas  changed  according  to  the 
+clearance of the weather in that area. 
+
+Table (1)  
+
+Several conventions for calculating Fajr and Isha currently in use in various countries: 
+
+Convention  
+
+Fajr Angle 
+
+Isha Angle 
+
+Leva Research Institute, Qom, Iran*  
+
+University of Islamic Sciences, Karachi  
+
+Islamic Society of North America (ISNA), USA  
+
+Muslim World League (MWL)  
+
+Umm al-Qura, Makkah, Saudi Arabia  
+
+16 
+
+18 
+
+15 
+
+18 
+
+19 
+
+14 
+
+18 
+
+15 
+
+17 
+
+90 mins after Maghrib 
+
+Egyptian General Authority of Survey  
+
+19.5 
+
+17.5 
+
+3-  Calculations 
+
+3-1-  Dhuhr 
+
+Dhuhr = 12h + Time Zone –Long/15 – EOT 
+
+The two terms representing the time zone and the longitude of city of interest are presented here 
+because the EOT is obtained for 0 hrs UTC. 
+
+3-2-  Sunrise and Sunset 
+
+At sunrise the sun passes through the horizon of the observer which means that the zenith of the 
+Sun equals 90◦, by solving the astronomical triangle at this case by Nabir’s rule, the hour angle of 
+the sun (the time elapsed from/ before transit to sunset/sunrise) can be calculated as follow: 
+
+cos 𝑡 = − tan 𝛿 tan 𝜑 
+
+ 
+ 
+ 
+ 
+
+[p4]
+Sunrise = noon corrected by equation of time (Dhuhr) – t (in hours) 
+Sunset = noon corrected by equation of time (Dhuhr) + t (in hours) 
+
+3-3- 
+
+ Fajr and Isha 
+
+The angle of Sun under the horizon used for calculating Fajr and Isha differs from country to 
+another according to the institution responsible for determining the prayer times. From this 
+angle, the zenith of sun can be obtained and the sun hour angle (t) from the solution of 
+astronomical triangle. 
+
+

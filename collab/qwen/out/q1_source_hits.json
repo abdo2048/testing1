@@ -1,0 +1,939 @@
+{
+ "bolbol_docx": [
+  {
+   "pat": "19\\.5",
+   "at": 4925,
+   "ctx": "A  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the longitude of city of inte"
+  },
+  {
+   "pat": "17\\.5",
+   "at": 4930,
+   "ctx": " 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the longitude of city of interest "
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 4862,
+   "ctx": "ces, Karachi  18 18 Islamic Society of North America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two t"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 4925,
+   "ctx": "A  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the longitude of city of in"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 6236,
+   "ctx": "tick shadow equals the stick length plus its shadow length at Duhr prayer    Application   For Cairo 20th April 2015 Φ = 30◦ 03̍ N, δ = 11◦ 19̍ 51.1̎ ʎ = 31◦ 14̍ E, EOT = 55.51̎  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT Dhuhr = 12 + 2h – 2h 5m – 55.51̎ /3600 = 11h 54m 4.49s Sun"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 6425,
+   "ctx": "r = 12h + Time Zone –Long/15 – EOT Dhuhr = 12 + 2h – 2h 5m – 55.51̎ /3600 = 11h 54m 4.49s Sunrise and Sunset  cost=-tanδtanφ  t = - tan 11◦ 19̍ 51.1̎ tan 30◦ 3̍ t = 96◦ 39̍ 24.65̎ ……… ( */ 15) t = 6h 26m 37.64s Sunrise = corrected noon – t Sunrise = 11h 54m 4.49s – 6h 26m 37.64s Su"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 7314,
+   "ctx": " the same previous astronomical triangle, we get: Cos z = cos (90-δ) * cos (90-φ) + sin (90- δ)* sin(90-φ) * cos t Cos 108◦ = cos (90 - 11◦ 19̍ 51.1̎) * cos (90-30◦ 03̍)+ sin (90 - 11◦ 19̍ 51.1̎) *         sin (90-30◦ 03̍) * cos t t = 118◦ 41̍ 12.48̎ …….. ( * / 15) t = 7h 54m 44.83"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 7359,
+   "ctx": "get: Cos z = cos (90-δ) * cos (90-φ) + sin (90- δ)* sin(90-φ) * cos t Cos 108◦ = cos (90 - 11◦ 19̍ 51.1̎) * cos (90-30◦ 03̍)+ sin (90 - 11◦ 19̍ 51.1̎) *         sin (90-30◦ 03̍) * cos t t = 118◦ 41̍ 12.48̎ …….. ( * / 15) t = 7h 54m 44.83s Fajr = Dhuhr – t = 3h 59m 19.66s Isha = Dhu"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 7484,
+   "ctx": " sin (90 - 11◦ 19̍ 51.1̎) *         sin (90-30◦ 03̍) * cos t t = 118◦ 41̍ 12.48̎ …….. ( * / 15) t = 7h 54m 44.83s Fajr = Dhuhr – t = 3h 59m 19.66s Isha = Dhuhr + t = 19h 48m 49.32s  Conclusion and Results Validation  The following table represents the difference between the compute"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 7936,
+   "ctx": "Sunrise 5h 23m 5 h 27 m 26.85s 4m 26.85s Sunset 6h 25m 6 h 20 m 42.13s 5m 42.13s Asr 3 h 30m 3h 46 m 46.68s 16m 46.68s Fajr 3 h 51m 3h 59 m 19.66s 8m 19.66s Isha 7 h 47m 7h 48 m 49.32s 1m 49.32s For Asr: If the difference is subtracted from the computed hour angle, the result will "
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 7946,
+   "ctx": " 23m 5 h 27 m 26.85s 4m 26.85s Sunset 6h 25m 6 h 20 m 42.13s 5m 42.13s Asr 3 h 30m 3h 46 m 46.68s 16m 46.68s Fajr 3 h 51m 3h 59 m 19.66s 8m 19.66s Isha 7 h 47m 7h 48 m 49.32s 1m 49.32s For Asr: If the difference is subtracted from the computed hour angle, the result will be: t = 3h"
+  },
+  {
+   "pat": "\\b19\\b",
+   "at": 8156,
+   "ctx": "e is subtracted from the computed hour angle, the result will be: t = 3h 35m 55.51s By solving the astronomical triangle for Z  z = 53◦ 57̍ 19.98̎ And thus Tan Z = length of stick shadow / length of stick Then, the length of shadow = 1.374 meters References Prayer times for many co"
+  },
+  {
+   "pat": "\\b18\\b",
+   "at": 4736,
+   "ctx": "in various countries: Convention  Fajr Angle Isha Angle Leva Research Institute, Qom, Iran*  16 14 University of Islamic Sciences, Karachi  18 18 Islamic Society of North America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after"
+  },
+  {
+   "pat": "\\b18\\b",
+   "at": 4739,
+   "ctx": "various countries: Convention  Fajr Angle Isha Angle Leva Research Institute, Qom, Iran*  16 14 University of Islamic Sciences, Karachi  18 18 Islamic Society of North America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Ma"
+  },
+  {
+   "pat": "\\b18\\b",
+   "at": 4821,
+   "ctx": " Iran*  16 14 University of Islamic Sciences, Karachi  18 18 Islamic Society of North America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr ="
+  },
+  {
+   "pat": "\\b18\\b",
+   "at": 6847,
+   "ctx": "en is 1 meter and length of its shadow equals 1.50 meters.  Tan z = (length of stick’s shadow / length of stick) Tan z = 1.50 / 1 m Z = 56◦ 18̍ 35.76̎ By solving the astronomical triangle:  cost=cos z-cos90-δcos(90- φ)sin90-δsin(90- φ)  t = 58◦ 10̍ 32.87̎ …….( * / 15)  t = 3h 52m 4"
+  },
+  {
+   "pat": "\\b18\\b",
+   "at": 7119,
+   "ctx": "= 3h 52m 42.19s Asr = Dhuhr + t         = Dhuhr + 3h 52m 42.19s  = 15h 46m 46.68s  Fajr and Isha When the sun under the horizon is taken at 18◦, and the zenith angle is equals to 108◦, by solving the same previous astronomical triangle, we get: Cos z = cos (90-δ) * cos (90-φ) + sin"
+  },
+  {
+   "pat": "\\b17\\b",
+   "at": 4824,
+   "ctx": "an*  16 14 University of Islamic Sciences, Karachi  18 18 Islamic Society of North America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12"
+  },
+  {
+   "pat": "\\b17\\b",
+   "at": 4930,
+   "ctx": " 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the longitude of city of interes"
+  },
+  {
+   "pat": "angle",
+   "at": 1887,
+   "ctx": "the science of geodetic astronomy. This paper gives simple and logical equations that depend on the principles of spherical astronomical triangle and the time taken for the movements of the sun. The calculations depend on three factors, namely; 1) the mean latitude and longitude of th"
+  },
+  {
+   "pat": "angle",
+   "at": 3492,
+   "ctx": "rizon. Isha The time at which darkness falls and there is no scattered light in the sky, i.e. time taken by the sun’s movement by a defined angle under the sunset.    Methodology  The calculations of prayer times mostly depend on the position of the prayer and the sun’s movements. The"
+  },
+  {
+   "pat": "angle",
+   "at": 4244,
+   "ctx": "ons of the Egyptian Surveying Authority (ESA) published every year in the calendar. With respect to Fajr and Isha prayers calculations, the angle achieved by the sun below the horizon (the time which the sun’s light is believed to be completely disappearing) differs from a place to an"
+  },
+  {
+   "pat": "angle",
+   "at": 4428,
+   "ctx": "(the time which the sun’s light is believed to be completely disappearing) differs from a place to another. The following table shows these angles in different areas changed according to the clearance of the weather in that area. Table (1)  Several conventions for calculating Fajr and"
+  },
+  {
+   "pat": "angle",
+   "at": 4635,
+   "ctx": " weather in that area. Table (1)  Several conventions for calculating Fajr and Isha currently in use in various countries: Convention  Fajr Angle Isha Angle Leva Research Institute, Qom, Iran*  16 14 University of Islamic Sciences, Karachi  18 18 Islamic Society of North America (ISNA"
+  },
+  {
+   "pat": "angle",
+   "at": 4646,
+   "ctx": " that area. Table (1)  Several conventions for calculating Fajr and Isha currently in use in various countries: Convention  Fajr Angle Isha Angle Leva Research Institute, Qom, Iran*  16 14 University of Islamic Sciences, Karachi  18 18 Islamic Society of North America (ISNA), USA  15 "
+  },
+  {
+   "pat": "angle",
+   "at": 5299,
+   "ctx": "unrise the sun passes through the horizon of the observer which means that the zenith of the Sun equals 90◦, by solving the astronomical triangle at this case by Nabir’s rule, the hour angle of the sun (the time elapsed from/ before transit to sunset/sunrise) can be calculated as foll"
+  },
+  {
+   "pat": "angle",
+   "at": 5344,
+   "ctx": "the observer which means that the zenith of the Sun equals 90◦, by solving the astronomical triangle at this case by Nabir’s rule, the hour angle of the sun (the time elapsed from/ before transit to sunset/sunrise) can be calculated as follow:  cost=-tanδtanφ  Sunrise = noon corrected"
+  },
+  {
+   "pat": "angle",
+   "at": 5619,
+   "ctx": " corrected by equation of time (Dhuhr) – t (in hours) Sunset = noon corrected by equation of time (Dhuhr) + t (in hours)  Fajr and Isha The angle of Sun under the horizon used for calculating Fajr and Isha differs from country to another according to the institution responsible for de"
+  },
+  {
+   "pat": "angle",
+   "at": 5802,
+   "ctx": "culating Fajr and Isha differs from country to another according to the institution responsible for determining the prayer times. From this angle, the zenith of sun can be obtained and the sun hour angle (t) from the solution of astronomical triangle.  Fajr  =  noon corrected by equat"
+  },
+  {
+   "pat": "angle",
+   "at": 5860,
+   "ctx": "ording to the institution responsible for determining the prayer times. From this angle, the zenith of sun can be obtained and the sun hour angle (t) from the solution of astronomical triangle.  Fajr  =  noon corrected by equation of time (Dhuhr) – t (in hours) Isha  =  noon corrected"
+  },
+  {
+   "pat": "angle",
+   "at": 5907,
+   "ctx": "mining the prayer times. From this angle, the zenith of sun can be obtained and the sun hour angle (t) from the solution of astronomical triangle.  Fajr  =  noon corrected by equation of time (Dhuhr) – t (in hours) Isha  =  noon corrected by equation of time (Dhuhr) + t (in hours) ASR"
+  },
+  {
+   "pat": "angle",
+   "at": 6889,
+   "ctx": "als 1.50 meters.  Tan z = (length of stick’s shadow / length of stick) Tan z = 1.50 / 1 m Z = 56◦ 18̍ 35.76̎ By solving the astronomical triangle:  cost=cos z-cos90-δcos(90- φ)sin90-δsin(90- φ)  t = 58◦ 10̍ 32.87̎ …….( * / 15)  t = 3h 52m 42.19s Asr = Dhuhr + t         = Dhuhr + 3h 52"
+  },
+  {
+   "pat": "angle",
+   "at": 7139,
+   "ctx": "= Dhuhr + t         = Dhuhr + 3h 52m 42.19s  = 15h 46m 46.68s  Fajr and Isha When the sun under the horizon is taken at 18◦, and the zenith angle is equals to 108◦, by solving the same previous astronomical triangle, we get: Cos z = cos (90-δ) * cos (90-φ) + sin (90- δ)* sin(90-φ) * c"
+  },
+  {
+   "pat": "angle",
+   "at": 7209,
+   "ctx": "d Isha When the sun under the horizon is taken at 18◦, and the zenith angle is equals to 108◦, by solving the same previous astronomical triangle, we get: Cos z = cos (90-δ) * cos (90-φ) + sin (90- δ)* sin(90-φ) * cos t Cos 108◦ = cos (90 - 11◦ 19̍ 51.1̎) * cos (90-30◦ 03̍)+ sin (90 -"
+  },
+  {
+   "pat": "angle",
+   "at": 8055,
+   "ctx": "Fajr 3 h 51m 3h 59 m 19.66s 8m 19.66s Isha 7 h 47m 7h 48 m 49.32s 1m 49.32s For Asr: If the difference is subtracted from the computed hour angle, the result will be: t = 3h 35m 55.51s By solving the astronomical triangle for Z  z = 53◦ 57̍ 19.98̎ And thus Tan Z = length of stick shad"
+  },
+  {
+   "pat": "angle",
+   "at": 8131,
+   "ctx": "For Asr: If the difference is subtracted from the computed hour angle, the result will be: t = 3h 35m 55.51s By solving the astronomical triangle for Z  z = 53◦ 57̍ 19.98̎ And thus Tan Z = length of stick shadow / length of stick Then, the length of shadow = 1.374 meters References Pr"
+  },
+  {
+   "pat": "Asr",
+   "at": 2858,
+   "ctx": "w of a vertically erected stick is at its shortest all day. In other words, this is the time when the sun is on the meridian of the prayer. Asr The calculation of this prayer is debatable. Some calculate it as the time at which the shadow of a vertically erected stick is equal to th"
+  },
+  {
+   "pat": "Asr",
+   "at": 4005,
+   "ctx": "ulations start with the determination of the Dhuhr prayer first then sunrise and sunset that lead to calculations of Fajr and Isha. For the Asr prayer, the calculation mentioned in the table above are not accurate relative to the calculations of the Egyptian Surveying Authority (ESA"
+  },
+  {
+   "pat": "Asr",
+   "at": 6049,
+   "ctx": "gle.  Fajr  =  noon corrected by equation of time (Dhuhr) – t (in hours) Isha  =  noon corrected by equation of time (Dhuhr) + t (in hours) ASR Asr time is when the length of a vertical stick shadow equals the stick length plus its shadow length at Duhr prayer    Application   For C"
+  },
+  {
+   "pat": "Asr",
+   "at": 6053,
+   "ctx": "  Fajr  =  noon corrected by equation of time (Dhuhr) – t (in hours) Isha  =  noon corrected by equation of time (Dhuhr) + t (in hours) ASR Asr time is when the length of a vertical stick shadow equals the stick length plus its shadow length at Duhr prayer    Application   For Cairo"
+  },
+  {
+   "pat": "Asr",
+   "at": 6680,
+   "ctx": "4m 4.49s – 6h 26m 37.64s Sunrise = 5h 27m 26.85s Sunset = corrected noon + t Sunset = 11h 54m 4.49s + 6h 26m 37.64s Sunset = 18h 20m 42.13s Asr The length of stick taken is 1 meter and length of its shadow equals 1.50 meters.  Tan z = (length of stick’s shadow / length of stick) Tan"
+  },
+  {
+   "pat": "Asr",
+   "at": 6995,
+   "ctx": "6̎ By solving the astronomical triangle:  cost=cos z-cos90-δcos(90- φ)sin90-δsin(90- φ)  t = 58◦ 10̍ 32.87̎ …….( * / 15)  t = 3h 52m 42.19s Asr = Dhuhr + t         = Dhuhr + 3h 52m 42.19s  = 15h 46m 46.68s  Fajr and Isha When the sun under the horizon is taken at 18◦, and the zenith"
+  },
+  {
+   "pat": "Asr",
+   "at": 7877,
+   "ctx": "Computed Time Difference Dhuhr 11h 54m 1 h 54m 4.49s 4.49s Sunrise 5h 23m 5 h 27 m 26.85s 4m 26.85s Sunset 6h 25m 6 h 20 m 42.13s 5m 42.13s Asr 3 h 30m 3h 46 m 46.68s 16m 46.68s Fajr 3 h 51m 3h 59 m 19.66s 8m 19.66s Isha 7 h 47m 7h 48 m 49.32s 1m 49.32s For Asr: If the difference is"
+  },
+  {
+   "pat": "Asr",
+   "at": 7995,
+   "ctx": "20 m 42.13s 5m 42.13s Asr 3 h 30m 3h 46 m 46.68s 16m 46.68s Fajr 3 h 51m 3h 59 m 19.66s 8m 19.66s Isha 7 h 47m 7h 48 m 49.32s 1m 49.32s For Asr: If the difference is subtracted from the computed hour angle, the result will be: t = 3h 35m 55.51s By solving the astronomical triangle f"
+  },
+  {
+   "pat": "shadow",
+   "at": 2713,
+   "ctx": " sun first touches the horizon Dhuhr The highest position of the sun in the sky during its journey from sunrise to sunset. This is when the shadow of a vertically erected stick is at its shortest all day. In other words, this is the time when the sun is on the meridian of the prayer. A"
+  },
+  {
+   "pat": "shadow",
+   "at": 2950,
+   "ctx": " when the sun is on the meridian of the prayer. Asr The calculation of this prayer is debatable. Some calculate it as the time at which the shadow of a vertically erected stick is equal to the length of the shadow at Dhuhr prayer plus the length of the stick itself, while others calcul"
+  },
+  {
+   "pat": "shadow",
+   "at": 3017,
+   "ctx": " of this prayer is debatable. Some calculate it as the time at which the shadow of a vertically erected stick is equal to the length of the shadow at Dhuhr prayer plus the length of the stick itself, while others calculate it as the time at which the shadow of a vertically erected stic"
+  },
+  {
+   "pat": "shadow",
+   "at": 3128,
+   "ctx": "s equal to the length of the shadow at Dhuhr prayer plus the length of the stick itself, while others calculate it as the time at which the shadow of a vertically erected stick is equal to the length of the shadow at Dhuhr prayer plus twice the length of the stick itself. Sunset, Maghr"
+  },
+  {
+   "pat": "shadow",
+   "at": 3195,
+   "ctx": " of the stick itself, while others calculate it as the time at which the shadow of a vertically erected stick is equal to the length of the shadow at Dhuhr prayer plus twice the length of the stick itself. Sunset, Maghrib The time at which the last apparent part of the sun disappears b"
+  },
+  {
+   "pat": "shadow",
+   "at": 6101,
+   "ctx": "huhr) – t (in hours) Isha  =  noon corrected by equation of time (Dhuhr) + t (in hours) ASR Asr time is when the length of a vertical stick shadow equals the stick length plus its shadow length at Duhr prayer    Application   For Cairo 20th April 2015 Φ = 30◦ 03̍ N, δ = 11◦ 19̍ 51.1̎ ʎ"
+  },
+  {
+   "pat": "shadow",
+   "at": 6141,
+   "ctx": "cted by equation of time (Dhuhr) + t (in hours) ASR Asr time is when the length of a vertical stick shadow equals the stick length plus its shadow length at Duhr prayer    Application   For Cairo 20th April 2015 Φ = 30◦ 03̍ N, δ = 11◦ 19̍ 51.1̎ ʎ = 31◦ 14̍ E, EOT = 55.51̎  Dhuhr Dhuhr "
+  },
+  {
+   "pat": "shadow",
+   "at": 6739,
+   "ctx": "orrected noon + t Sunset = 11h 54m 4.49s + 6h 26m 37.64s Sunset = 18h 20m 42.13s Asr The length of stick taken is 1 meter and length of its shadow equals 1.50 meters.  Tan z = (length of stick’s shadow / length of stick) Tan z = 1.50 / 1 m Z = 56◦ 18̍ 35.76̎ By solving the astronomical"
+  },
+  {
+   "pat": "shadow",
+   "at": 6794,
+   "ctx": "s Sunset = 18h 20m 42.13s Asr The length of stick taken is 1 meter and length of its shadow equals 1.50 meters.  Tan z = (length of stick’s shadow / length of stick) Tan z = 1.50 / 1 m Z = 56◦ 18̍ 35.76̎ By solving the astronomical triangle:  cost=cos z-cos90-δcos(90- φ)sin90-δsin(90- "
+  },
+  {
+   "pat": "shadow",
+   "at": 8196,
+   "ctx": "ngle, the result will be: t = 3h 35m 55.51s By solving the astronomical triangle for Z  z = 53◦ 57̍ 19.98̎ And thus Tan Z = length of stick shadow / length of stick Then, the length of shadow = 1.374 meters References Prayer times for many countries Prayer Times Prayer times are calcul"
+  },
+  {
+   "pat": "shadow",
+   "at": 8241,
+   "ctx": "y solving the astronomical triangle for Z  z = 53◦ 57̍ 19.98̎ And thus Tan Z = length of stick shadow / length of stick Then, the length of shadow = 1.374 meters References Prayer times for many countries Prayer Times Prayer times are calculated based location of the IP address. Prayer"
+  },
+  {
+   "pat": "Survey",
+   "at": 4124,
+   "ctx": "jr and Isha. For the Asr prayer, the calculation mentioned in the table above are not accurate relative to the calculations of the Egyptian Surveying Authority (ESA) published every year in the calendar. With respect to Fajr and Isha prayers calculations, the angle achieved by the sun "
+  },
+  {
+   "pat": "Survey",
+   "at": 4917,
+   "ctx": "SNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the longitude of city o"
+  },
+  {
+   "pat": "Survey",
+   "at": 7683,
+   "ctx": "sults Validation  The following table represents the difference between the computed values from the aforementioned method and the Egyptian Surveying Authority (ESA) prayer times  Time ESA time Computed Time Difference Dhuhr 11h 54m 1 h 54m 4.49s 4.49s Sunrise 5h 23m 5 h 27 m 26.85s 4m"
+  },
+  {
+   "pat": "Authority",
+   "at": 4134,
+   "ctx": "a. For the Asr prayer, the calculation mentioned in the table above are not accurate relative to the calculations of the Egyptian Surveying Authority (ESA) published every year in the calendar. With respect to Fajr and Isha prayers calculations, the angle achieved by the sun below the hor"
+  },
+  {
+   "pat": "Authority",
+   "at": 4904,
+   "ctx": "th America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the longitude"
+  },
+  {
+   "pat": "Authority",
+   "at": 7693,
+   "ctx": "dation  The following table represents the difference between the computed values from the aforementioned method and the Egyptian Surveying Authority (ESA) prayer times  Time ESA time Computed Time Difference Dhuhr 11h 54m 1 h 54m 4.49s 4.49s Sunrise 5h 23m 5 h 27 m 26.85s 4m 26.85s Sunse"
+  },
+  {
+   "pat": "Egyptian General",
+   "at": 4887,
+   "ctx": "ic Society of North America (ISNA), USA  15 15 Muslim World League (MWL)  18 17 Umm al-Qura, Makkah, Saudi Arabia  19 90 mins after Maghrib Egyptian General Authority of Survey  19.5 17.5  Calculations  Dhuhr Dhuhr = 12h + Time Zone –Long/15 – EOT The two terms representing the time zone and the"
+  }
+ ],
+ "bolbol_pdf_pages": 4,
+ "mohamoud_2017": [
+  {
+   "pat": "Egypt",
+   "at": 260,
+   "ctx": "lamic World  Middle-East J. Sci. Res., 25 (8): 1662-1663, 2017  Institution  Muslim World League Islamic Society of Northern America (ISNA) Egyptian General Authority of Survey Umm Al-Qura University, Mecca University of Islamic Science, Karachi Institute of Geophysics, University of ",
+   "page": 8
+  },
+  {
+   "pat": "19\\.5",
+   "at": 615,
+   "ctx": "ngle (decrees) -------------------------------------------------------------------------------------------------------- Fajr  Isha’a  18 15 19.5 18.5 18 17.5 16  17 15 17.5 90 min after Maghrib or 120 min after Maghrib for Ramadan 18 Not explicitly defined 14  Finally,  the  beginnin",
+   "page": 8
+  },
+  {
+   "pat": "17\\.5",
+   "at": 628,
+   "ctx": ") -------------------------------------------------------------------------------------------------------- Fajr  Isha’a  18 15 19.5 18.5 18 17.5 16  17 15 17.5 90 min after Maghrib or 120 min after Maghrib for Ramadan 18 Not explicitly defined 14  Finally,  the  beginning  of  Asr  p",
+   "page": 8
+  },
+  {
+   "pat": "17\\.5",
+   "at": 643,
+   "ctx": "------------------------------------------------------------------------------------------- Fajr  Isha’a  18 15 19.5 18.5 18 17.5 16  17 15 17.5 90 min after Maghrib or 120 min after Maghrib for Ramadan 18 Not explicitly defined 14  Finally,  the  beginning  of  Asr  prayer  time  ca",
+   "page": 8
+  },
+  {
+   "pat": "Table\\s*1",
+   "at": 0,
+   "ctx": "Table 1.0: Shows the various depression angles used by different institutions for Isha'a and Fajr prayer items in the Islamic World  Middle-East J.",
+   "page": 8
+  },
+  {
+   "pat": "Table\\s*1",
+   "at": 3355,
+   "ctx": "ross  the  board  and  different  views  exist  for  the best and the practical angle depending on the observer’s region  and/or  country.  Table  1.0  shows  the  different depression  angles  adopted  by  various  institutions  [19]. The  higher  the  angle,  the  earlier  the  Fajr  a",
+   "page": 8
+  },
+  {
+   "pat": "praytimes",
+   "at": 3401,
+   "ctx": "roc.  12   International Conference on Statistical Sciences.  th  18. Zarrabi-Zadeh,  H.,  2011.  Pray  Times.org.  [Online] A v : b http://praytimes.org/wiki/Prayer_Times_Calculation [Accessed 5 August 2017].  a  a  e  a  i  l  l  t  1663  \f",
+   "page": 14
+  },
+  {
+   "pat": "PrayTimes",
+   "at": 3401,
+   "ctx": "roc.  12   International Conference on Statistical Sciences.  th  18. Zarrabi-Zadeh,  H.,  2011.  Pray  Times.org.  [Online] A v : b http://praytimes.org/wiki/Prayer_Times_Calculation [Accessed 5 August 2017].  a  a  e  a  i  l  l  t  1663  \f",
+   "page": 14
+  },
+  {
+   "pat": "References",
+   "at": 234,
+   "ctx": "ed  depending  on the  Sun  declination  angle,  elevation  angle  and corresponding  geographical  coordinates  of  particular locations.  REFERENCES  2. Winterburn, E.,  2005.  Using  an  Astrolabe  1. King, D.A., 1996. Islamic Astronomy. In: Astronomy before th Telescope. London: Britis",
+   "page": 14
+  }
+ ],
+ "mohamoud_pages": 14,
+ "esa_html": {
+  "الهيئة المصرية العامة للمساحة.html": {
+   "len": 4323,
+   "n_hits": 0,
+   "hits": []
+  },
+  "الهيئة المصرية العامة للمساحة2.html": {
+   "len": 2284,
+   "n_hits": 0,
+   "hits": []
+  },
+  "الهيئة المصرية العامة للمساحة3.html": {
+   "len": 2060,
+   "n_hits": 0,
+   "hits": []
+  }
+ },
+ "ocr_companions": {
+  "الاعتماد على التقويم اليومي في تحديد مواقيت الصلوات_أحمد عبد الباسط فهمي مهدي_كلية الآداب جامعة جنوب الوادي مصر.pdf_by_PaddleOCR-VL-1.8_text.md": {
+   "len": 18474,
+   "n_hits": 22,
+   "hits": [
+    {
+     "pat": "١٩",
+     "at": 4760,
+     "ctx": " ٧٩/١، المبسوط ١٤١/١.  (٢) التفريع لابن الجلاب، ٥٦/١، ط: دار الكتب العلمية، بيروت - لبنان، الطبعة الأولى- ١٤٢٨هـ، الكافي في فقه أهل المدينة ١٩٠/١، المعونة للقاضي عبد الوهاب، ١٩٥/١، ط: المكتبة التجارية، مصطفى أحمد الباز - مكة المكرمة، طبعة بدون رقم، وبدون تاريخ.  (٣) البيان في فقه ا"
+    },
+    {
+     "pat": "١٩",
+     "at": 4794,
+     "ctx": " لابن الجلاب، ٥٦/١، ط: دار الكتب العلمية، بيروت - لبنان، الطبعة الأولى- ١٤٢٨هـ، الكافي في فقه أهل المدينة ١٩٠/١، المعونة للقاضي عبد الوهاب، ١٩٥/١، ط: المكتبة التجارية، مصطفى أحمد الباز - مكة المكرمة، طبعة بدون رقم، وبدون تاريخ.  (٣) البيان في فقه الإمام الشافعي ٢٠/٢، الحاوي الكبير "
+    },
+    {
+     "pat": "١٩",
+     "at": 5053,
+     "ctx": "عي ٢٠/٢، الحاوي الكبير ٥/٢، نهاية الطلب ٧/٢.  (٤) شرح الزركشي ٤٦٢/١، ٤٦٣، المغني ٤٦٤/١، الهداية على مذهب أحمد ٧١/١، ٧٢.  (٥) المحلى بالآثار ١٩٧/٢، ١٩٨.  (٦) التاج المذهب ٨١/١، ٨٢، السيل الجرار ص١١.  (٧) المبسوط في فقه الإمامية ٧٢/١، المختصر النافع ص ٤٥، ٤٦.  (٨) شرح كتاب النيل ١٢/٢"
+    },
+    {
+     "pat": "١٩",
+     "at": 5060,
+     "ctx": "، الحاوي الكبير ٥/٢، نهاية الطلب ٧/٢.  (٤) شرح الزركشي ٤٦٢/١، ٤٦٣، المغني ٤٦٤/١، الهداية على مذهب أحمد ٧١/١، ٧٢.  (٥) المحلى بالآثار ١٩٧/٢، ١٩٨.  (٦) التاج المذهب ٨١/١، ٨٢، السيل الجرار ص١١.  (٧) المبسوط في فقه الإمامية ٧٢/١، المختصر النافع ص ٤٥، ٤٦.  (٨) شرح كتاب النيل ١٢/٢، المعت"
+    },
+    {
+     "pat": "١٩",
+     "at": 5288,
+     "ctx": "مختصر النافع ص ٤٥، ٤٦.  (٨) شرح كتاب النيل ١٢/٢، المعتبر لأبي سعيد الكدمي، ١٨٤/٤، ط: وزارة التراث القومي - عمان، طبعة بدون رقم، تاريخ النشر ١٩٨٥م.  (١) تعيين مواقيت الصلاة في أي زمان ومكان على سطح الأرض للدكتور/حسن كمال الدين، صـ ٣٠٤ وما بعدها، بحث بمجلة البحوث الاسلامية - السعودية"
+    },
+    {
+     "pat": "١٩",
+     "at": 11950,
+     "ctx": "رض) صـ ١٣٨٠، وما بعدها، التوقيت والتقويم للدكتور علي حسين موسى، صـ ٧٧، صـ ٨٩-٩٥، ط: دار الفكر المعاصر، بيروت، لبنان، الطبعة الأولى- ١٤١٠هـ، ١٩٩٠م.  (٢) العلم المنشور في إثبات الشهر، لتقي الدين السبكي الدمشقي، ص ٧، ط: مكتبة الإمام الشافعي بالرياض، الطبعة الثانية- ١٤١٠هـ.  (٣) العلم "
+    },
+    {
+     "pat": "١٩",
+     "at": 14477,
+     "ctx": "ع الصنائع في ترتيب الشرائع، علاء الدين أبو بكر بن مسعود الكاساني الحنفي، المتوفي(٥٨٧هـ)، ط: دار الكتب العلمية-بيروت، الطبعة الثانية، ١٤٠٦هـ-١٩٨٦م، تحقيق: علي معوض.  ٤. البيان في مذهب الإمام الشافعي، المؤلف: أبو الحسين يحيى بن أبي الخير بن سالم العمراني اليمني الشافعي (ت ٥٥٨هـ)، الن"
+    },
+    {
+     "pat": "١٩",
+     "at": 15024,
+     "ctx": "وت - لبنان، الطبعة الأولى - ١٤٢٨هـ،  ٧. التوقيت والتقويم للدكتور علي حسين موسى، ط: دار الفكر المعاصر، بيروت، لبنان، الطبعة الأولى - ١٤١٠هـ، ١٩٩٠م.  ٨. الجامع لأحكام القرآن، المؤلف: أبو عبد الله، محمد بن أحمد الأنصاري القرطبي، المتوفى(٦٧١هـ)، ط: دار الكتب المصرية- القاهرة، الطبعة ال"
+    },
+    {
+     "pat": "١٩",
+     "at": 15182,
+     "ctx": "لأحكام القرآن، المؤلف: أبو عبد الله، محمد بن أحمد الأنصاري القرطبي، المتوفى(٦٧١هـ)، ط: دار الكتب المصرية- القاهرة، الطبعة الثانية، ١٣٨٤هـ - ١٩٦٤ م، تحقيق: أحمد البردوني، وابراهيم أطفيش.  9. الحاوي الكبير في فقه مذهب الإمام الشافعي وهو شرح مختصر  المزني، المؤلف: أبو الحسن علي بن محم"
+    },
+    {
+     "pat": "١٩",
+     "at": 15439,
+     "ctx": "ؤلف: أبو الحسن علي بن محمد بن حبيب البصري  البغدادي، الشهير بالماوردي (ت ٤٥٠هـ)، الناشر: دار الكتب العلمية، بيروت - لبنان، الطبعة الأولى، ١٤١٩ هـ - ١٩٩٩ م  ١٠. سير أعلام النبلاء، للذهبي، ط: مؤسسة الرسالة، بيروت - لبنان، الطبعة الثالثة ١٤٠٥هـ-١٩٨٥م، تحقيق: مجموعة من المحققين، بإشراف"
+    },
+    {
+     "pat": "١٩",
+     "at": 15447,
+     "ctx": " الحسن علي بن محمد بن حبيب البصري  البغدادي، الشهير بالماوردي (ت ٤٥٠هـ)، الناشر: دار الكتب العلمية، بيروت - لبنان، الطبعة الأولى، ١٤١٩ هـ - ١٩٩٩ م  ١٠. سير أعلام النبلاء، للذهبي، ط: مؤسسة الرسالة، بيروت - لبنان، الطبعة الثالثة ١٤٠٥هـ-١٩٨٥م، تحقيق: مجموعة من المحققين، بإشراف الشيخ: "
+    },
+    {
+     "pat": "١٩",
+     "at": 15541,
+     "ctx": "لمية، بيروت - لبنان، الطبعة الأولى، ١٤١٩ هـ - ١٩٩٩ م  ١٠. سير أعلام النبلاء، للذهبي، ط: مؤسسة الرسالة، بيروت - لبنان، الطبعة الثالثة ١٤٠٥هـ-١٩٨٥م، تحقيق: مجموعة من المحققين، بإشراف الشيخ: شعيب الأرناؤوط. الطبعة: بدون تاريخ طبع.  ١١. صحيح البخاري، ط: دار طوق النجاة، الطبعة الأولى - "
+    },
+    {
+     "pat": "١٩",
+     "at": 16274,
+     "ctx": "ن محمد بن عبد البر بن عاصم النمري القرطبي (ت ٤٦٣هـ، الناشر: مكتبة الرياض الحديثة، الرياض، المملكة العربية السعودية، الطبعة: الثانية، ١٤٠٠هـ-١٩٨٠م.  ١٦. كشاف القناع عن متن الإقناع، المؤلف: منصور بن يونس بن إدريس البهوتي، الناشر: مكتبة النصر الحديثة بالرياض،  ١٧. المسوط، محمد بن أحمد"
+    },
+    {
+     "pat": "١٩",
+     "at": 16606,
+     "ctx": " مطبعة السعادة- مصر، بدون رقم الطبعة، وبلا تاريخ.  ١٨. المعتبر، لأبي سعيد الكدمي، ط: وزارة التراث القومي - عمان، طبعة بدون رقم، تاريخ النشر ١٩٨٥م.  ١٩. معرفة الصحابة: المؤلف أبو نعيم أحمد بن عبد الله بن أحمد بن إسحاق بن موسى بن مهران الأصبهاني (المتوفى: ٤٣٠هـ)، الناشر: دار الوطن لل"
+    },
+    {
+     "pat": "١٩",
+     "at": 16614,
+     "ctx": "لسعادة- مصر، بدون رقم الطبعة، وبلا تاريخ.  ١٨. المعتبر، لأبي سعيد الكدمي، ط: وزارة التراث القومي - عمان، طبعة بدون رقم، تاريخ النشر ١٩٨٥م.  ١٩. معرفة الصحابة: المؤلف أبو نعيم أحمد بن عبد الله بن أحمد بن إسحاق بن موسى بن مهران الأصبهاني (المتوفى: ٤٣٠هـ)، الناشر: دار الوطن للنشر، الر"
+    },
+    {
+     "pat": "١٩",
+     "at": 16777,
+     "ctx": "لف أبو نعيم أحمد بن عبد الله بن أحمد بن إسحاق بن موسى بن مهران الأصبهاني (المتوفى: ٤٣٠هـ)، الناشر: دار الوطن للنشر، الرياض، الطبعة الأولى ١٤١٩ هـ - ١٩٩٨ م.  ٢٠. المعونة للقاضي عبد الوهاب، ط: المكتبة التجارية، مصطفى أحمد الدان - مكة المكرمة، طرعة (دون رقم) بدون تاريخ  أحمد الباز - م"
+    },
+    {
+     "pat": "١٩",
+     "at": 16785,
+     "ctx": "عيم أحمد بن عبد الله بن أحمد بن إسحاق بن موسى بن مهران الأصبهاني (المتوفى: ٤٣٠هـ)، الناشر: دار الوطن للنشر، الرياض، الطبعة الأولى ١٤١٩ هـ - ١٩٩٨ م.  ٢٠. المعونة للقاضي عبد الوهاب، ط: المكتبة التجارية، مصطفى أحمد الدان - مكة المكرمة، طرعة (دون رقم) بدون تاريخ  أحمد الباز - مكة المكر"
+    },
+    {
+     "pat": "١٧",
+     "at": 16392,
+     "ctx": "طبعة: الثانية، ١٤٠٠هـ-١٩٨٠م.  ١٦. كشاف القناع عن متن الإقناع، المؤلف: منصور بن يونس بن إدريس البهوتي، الناشر: مكتبة النصر الحديثة بالرياض،  ١٧. المسوط، محمد بن أحمد بن أبي سهل شمس الأئمة  السرخسي، المتوفى(٤٨٣ه)، ط: مطبعة السعادة- مصر، بدون رقم الطبعة، وبلا تاريخ.  ١٨. المعتبر، لأبي"
+    },
+    {
+     "pat": "١٨",
+     "at": 2937,
+     "ctx": "الله عنهما - باب من يرد الله به خيرًا يفقهه في الدين، حديث رقم: ٧١، ط: دار طوق النجاة، الطبعة الأولى- ١٤٢٢هـ، ومسلم في صحيحه (واللفظ لهما) ٧١٨/٢، كتاب الكسوف، باب النهي عن المسألة، حديث رقم: ١٠٣٧، ط: دار إحياء التراث العربي- بيروت، طبعة بدون رقم، وبدون تاريخ.  تحرير محل النزاع:  مِ"
+    },
+    {
+     "pat": "١٨",
+     "at": 5223,
+     "ctx": "٨١/١، ٨٢، السيل الجرار ص١١.  (٧) المبسوط في فقه الإمامية ٧٢/١، المختصر النافع ص ٤٥، ٤٦.  (٨) شرح كتاب النيل ١٢/٢، المعتبر لأبي سعيد الكدمي، ١٨٤/٤، ط: وزارة التراث القومي - عمان، طبعة بدون رقم، تاريخ النشر ١٩٨٥م.  (١) تعيين مواقيت الصلاة في أي زمان ومكان على سطح الأرض للدكتور/حسن كم"
+    },
+    {
+     "pat": "١٨",
+     "at": 9001,
+     "ctx": "بد الله وسليمان، والشعبي وغيرهم، وكان من ساكني المدينة ثم انتقل إلى البصرة ثم إلى مرو فتوفي بها - رضي الله عنه - (سنة ٦٢هـ). (  الاستيعاب ١/١٨٥، سير أعلام النبلاء ٤٦٩/٢ ، ٤٧٠، معرفة الصحابة ٤٣٠/١).  (٢) أخرجه مسلم في صحيحه ٤٢٩/١، كتاب المساجد ومواضع الصلاة، باب أوقات الصلوات الخمس،"
+    },
+    {
+     "pat": "١٨",
+     "at": 16517,
+     "ctx": "ديثة بالرياض،  ١٧. المسوط، محمد بن أحمد بن أبي سهل شمس الأئمة  السرخسي، المتوفى(٤٨٣ه)، ط: مطبعة السعادة- مصر، بدون رقم الطبعة، وبلا تاريخ.  ١٨. المعتبر، لأبي سعيد الكدمي، ط: وزارة التراث القومي - عمان، طبعة بدون رقم، تاريخ النشر ١٩٨٥م.  ١٩. معرفة الصحابة: المؤلف أبو نعيم أحمد بن عب"
+    }
+   ]
+  },
+  "المعتمد في المذهب الشافعي في ضبط الوقت الأخير لصلاتي الفجر والمغرب (دراسة مقارنة)_زينب صالح سليم_كلية الشريعة الأردن.pdf_by_PaddleOCR-VL-1.8_text.md": {
+   "len": 42844,
+   "n_hits": 4,
+   "hits": [
+    {
+     "pat": "١٩",
+     "at": 30391,
+     "ctx": "ي، محمد عبد الكبير البكري. المغرب: وزارة عموم الأوقاف والشؤون الإسلامية.  ابن قدامة، موفق الدين أبو محمد عبد الله بن أحمد بن محمد (١٤١٧هـ - ١٩٩٧م). المغني، تحقيق: عبد الله بن عبد المحسن التركي، عبد الفتاح محمد الحلو. (ط3). الرياض: دار عالم الكتب للطباعة والنشر والتوزيع.  ابن ماجة: "
+    },
+    {
+     "pat": "١٧",
+     "at": 30384,
+     "ctx": "د العلوي، محمد عبد الكبير البكري. المغرب: وزارة عموم الأوقاف والشؤون الإسلامية.  ابن قدامة، موفق الدين أبو محمد عبد الله بن أحمد بن محمد (١٤١٧هـ - ١٩٩٧م). المغني، تحقيق: عبد الله بن عبد المحسن التركي، عبد الفتاح محمد الحلو. (ط3). الرياض: دار عالم الكتب للطباعة والنشر والتوزيع.  ابن"
+    },
+    {
+     "pat": "تقريب",
+     "at": 31160,
+     "ctx": "ة الأولياء وطبقات الأصفياء. (د.ط).  الأصفهاني، أحمد بن الحسين بن أحمد، أبو شجاع، شهاب الدين أبو الطيب  (د.ت). متن أبي شجاع المسمى الغاية والتقريب. (د.ط). بيروت: عالم الكتب.  الألباني: محمد ناصر الدين الألباني (د.ت). صحيح وضعيف سنن الترمذي.  (د.ط). برنامج منظومة التحقيقات الحديثة، الاس"
+    },
+    {
+     "pat": "تقريب",
+     "at": 40592,
+     "ctx": "فقهاء (19/1).  (62) بدائع لصنائع في ترتيب الشرائع (123/1)، حاشية العدوي على شرح كفاية الطالب الرباني (248/1)، متن أبي شجاع المسمى الغاية والتقريب (8/1)، المحرر في الفقه على مذهب الإمام أحمد بن حنبل (28/1).  (63) الكافي في فقه أهل المدينة (191/1)، مغني المحتاج إلى معرفة معاني ألفاظ الم"
+    }
+   ]
+  },
+  "تعيين مواقيت الصلاة في أي زمان و مكان على سطح الأرض_مجلة البحوث الإسلامية_حسين كمال الدين_مصر.pdf_by_PaddleOCR-VL-1.8_text.md": {
+   "len": 116004,
+   "n_hits": 116,
+   "hits": [
+    {
+     "pat": "١٩",
+     "at": 39236,
+     "ctx": "ة للميل الإستوائي للشمس تنعكس في هذه الحالة .  ■ ومثال ذلك لو أننا رغبنا في تعيين مواقيت الصلاة في مدينة الرياض في يوم الخميس ١٣ فبراير عام ١٩٧٥ مثلاً ،  فإننا نبحث عن إحداثيات مدينة الرياض فنجد أنها تساوي :  خط طول الرياض = + ٤٦,٧ درجات  خط عرض الرياض = + ٤٤,٦ درجات  ■ ويكفي معرفة"
+    },
+    {
+     "pat": "١٩",
+     "at": 41874,
+     "ctx": "جر والشفق ، نأخذ الثابت ك يساوي ( جـ ١٨ ) ، ولكن المعتاد في حساب النتائج المصرية ، إعتبار أن ك = ( جـ ١٧,٥ ) لحساب وقت الشفق ، وأن ك = ( جـ ١٩ ) عند حساب وقت الفجر ، ويلاحظ أن كلا من هذين الوقتين ليس ثابتاً على مدار السنة ، ولكنه يطول ويقصر بين الصيف والشتاء ، وأما الحساب السعودي ف"
+    },
+    {
+     "pat": "١٩",
+     "at": 49714,
+     "ctx": "p: break-word;'>٤</td><td style='text-align: center; word-wrap: break-word;'>+ ١</td><td style='text-align: center; word-wrap: break-word;'>١٩</td><td style='text-align: center; word-wrap: break-word;'>١٤,٣</td><td style='text-align: center; word-wrap: break-word;'>١٢</td></tr><tr>"
+    },
+    {
+     "pat": "١٩",
+     "at": 50347,
+     "ctx": "p: break-word;'>٢٤</td><td style='text-align: center; word-wrap: break-word;'>١٤</td><td style='text-align: center; word-wrap: break-word;'>١٩</td></tr><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'></td><td st"
+    },
+    {
+     "pat": "١٩",
+     "at": 60199,
+     "ctx": "ak-word;'>٢,٥ -</td><td style='text-align: center; word-wrap: break-word;'>٢,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-wo"
+    },
+    {
+     "pat": "١٩",
+     "at": 60268,
+     "ctx": "ord;'>٢,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٦ +</td><td style='text-align: center; word-wrap: break-word;'>"
+    },
+    {
+     "pat": "١٩",
+     "at": 61417,
+     "ctx": "word;'>٧,٥ -</td><td style='text-align: center; word-wrap: break-word;'>٢ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩,٥ -</td><td style='text-align: center; word-wrap: break-word;'>٢٤ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢٤ &quo"
+    },
+    {
+     "pat": "١٩",
+     "at": 62093,
+     "ctx": "k-word;'>٧ -</td><td style='text-align: center; word-wrap: break-word;'>٣ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ -</td><td style='text-align: center; word-wrap: break-word;'>٢٦ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢٦ &quot;"
+    },
+    {
+     "pat": "١٩",
+     "at": 64411,
+     "ctx": "اير</td><td style='text-align: center; word-wrap: break-word;'>١ فبراير</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٩ +</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٧ +</td><"
+    },
+    {
+     "pat": "١٩",
+     "at": 65083,
+     "ctx": "ot;</td><td style='text-align: center; word-wrap: break-word;'>٢ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٩,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٧,٥ +</"
+    },
+    {
+     "pat": "١٩",
+     "at": 65149,
+     "ctx": "quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٩,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٧,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٠ &quot"
+    },
+    {
+     "pat": "١٩",
+     "at": 70037,
+     "ctx": "word;'>١١ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١١ +</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;<"
+    },
+    {
+     "pat": "١٩",
+     "at": 70169,
+     "ctx": "-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٣ -</td><td style='text-align: center; word-wrap: break-word;'>١٥ &quot;"
+    },
+    {
+     "pat": "١٩",
+     "at": 72347,
+     "ctx": "rd;'>٢٣ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١١,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &"
+    },
+    {
+     "pat": "١٩",
+     "at": 72416,
+     "ctx": "rd;'>١١,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td></tr></table>  <div style=\"text-align: center;\"><div style="
+    },
+    {
+     "pat": "١٩",
+     "at": 72485,
+     "ctx": "'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td></tr></table>  <div style=\"text-align: center;\"><div style=\"text-align: center;\">الميل الاستوائي للشمس = م</div> </div>     <tab"
+    },
+    {
+     "pat": "١٩",
+     "at": 75881,
+     "ctx": "word;'>٣١ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢١ +</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٥,٥ -</td><td style='text-align: center; word-wrap: break-word;"
+    },
+    {
+     "pat": "١٩",
+     "at": 77438,
+     "ctx": "word;'>٧,٥ +</td><td style='text-align: center; word-wrap: break-word;'>٤ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩,٥ +</td><td style='text-align: center; word-wrap: break-word;'>٢٧ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;"
+    },
+    {
+     "pat": "١٩",
+     "at": 77977,
+     "ctx": "k-word;'>٧ +</td><td style='text-align: center; word-wrap: break-word;'>٥ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٩ +</td><td style='text-align: center; word-wrap: break-word;'>٢٩ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>"
+    },
+    {
+     "pat": "١٩",
+     "at": 79743,
+     "ctx": "٥ +</td><td style='text-align: center; word-wrap: break-word;'>٤ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٩ -</td><td style='text-align: center; word-wrap: break-word;'>١٨ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٧ -</td><"
+    },
+    {
+     "pat": "١٩",
+     "at": 80281,
+     "ctx": "٧ +</td><td style='text-align: center; word-wrap: break-word;'>٦ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٩,٥ -</td><td style='text-align: center; word-wrap: break-word;'>٢٠ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٧,٥ -</"
+    },
+    {
+     "pat": "١٩",
+     "at": 82651,
+     "ctx": "ord;'>٣. &quot;</td><td style='text-align: center; word-wrap: break-word;'>٩,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot"
+    },
+    {
+     "pat": "١٩",
+     "at": 83324,
+     "ctx": "-word;'>٢٠ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢ +</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٤ +</td><td style='text-align: center; word-wrap: break-word;'>١٦ &quot;"
+    },
+    {
+     "pat": "١٩",
+     "at": 84543,
+     "ctx": "word;'>٢١ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٣ +</td><td style='text-align: center; word-wrap: break-word;'>١٩ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>٢٣,٥ -</td><td style='text-align: center; word-wrap: break-word;"
+    },
+    {
+     "pat": "١٩",
+     "at": 111241,
+     "ctx": "، ولنفرض مثلاً أننا نريد معرفة مواقيت الصلاة في مدينة الرياض في اليوم الأول من جمادى الثاني عام ١٣٩٥ الموافق العاشر من يونيه ( حزيران ) عام ١٩٧٥ ، علماً بأن خط عرض الرياض يساوي ٢٤,٦ درجة شمالاً .  لذلك نبحث في الورقة الخاصة بخط عرض ٢٥ درجة عن يوم العاشر من يونيه ، ونرسم خطأ رأسياً "
+    },
+    {
+     "pat": "١٩",
+     "at": 111711,
+     "ctx": " وبذلك س ق س ق س  نحصل على الوقت المحلي لهذه المواقيت الثلاثة وهي على التوالي : ٢٢ ، ٨ ، ٥٠ ، ٦ ، ٢٢ ٣  بعد الظهر ، كما هو مبين بالشكل رقم (١٩) الذي يعتبر نموذجاً لهذا النوع من المنحنيات ، ثم نرسم من نقطتي تقاطع الخط الرأسي السابق تعيينه مع كل من منحنى الشروق والفجر ، خطين أفقين إل"
+    },
+    {
+     "pat": "١٧",
+     "at": 41836,
+     "ctx": "تمكين للوقت.  - عند حساب كل من وقت الفجر والشفق ، نأخذ الثابت ك يساوي ( جـ ١٨ ) ، ولكن المعتاد في حساب النتائج المصرية ، إعتبار أن ك = ( جـ ١٧,٥ ) لحساب وقت الشفق ، وأن ك = ( جـ ١٩ ) عند حساب وقت الفجر ، ويلاحظ أن كلا من هذين الوقتين ليس ثابتاً على مدار السنة ، ولكنه يطول ويقصر بين"
+    },
+    {
+     "pat": "١٧",
+     "at": 46519,
+     "ctx": ": break-word;'>١٦</td><td style='text-align: center; word-wrap: break-word;'>- ٥</td><td style='text-align: center; word-wrap: break-word;'>١٧</td><td style='text-align: center; word-wrap: break-word;'>- ٣</td><td style='text-align: center; word-wrap: break-word;'>٣ مايو</td><td st"
+    },
+    {
+     "pat": "١٧",
+     "at": 59520,
+     "ctx": "word;'>٢١ -</td><td style='text-align: center; word-wrap: break-word;'>٢١ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-wo"
+    },
+    {
+     "pat": "١٧",
+     "at": 59589,
+     "ctx": "'>٢١ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٥,٥ +</td><td style='text-align: center; word-wrap: break-word;"
+    },
+    {
+     "pat": "١٧",
+     "at": 61699,
+     "ctx": "t;</td><td style='text-align: center; word-wrap: break-word;'>٢٤ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٧ +</td><td style='text-align: center; word-wrap: break-word;'>٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٥ +</td><t"
+    },
+    {
+     "pat": "١٧",
+     "at": 62373,
+     "ctx": "t;</td><td style='text-align: center; word-wrap: break-word;'>٢٦ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٧,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٠ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٥,٥ +</"
+    },
+    {
+     "pat": "١٧",
+     "at": 64132,
+     "ctx": "word;'>٥,٥ -</td><td style='text-align: center; word-wrap: break-word;'>٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١ فبراير</td><td style='text-align: center; word-wrap: break-word;'>١ فبراير"
+    },
+    {
+     "pat": "١٧",
+     "at": 64475,
+     "ctx": " فبراير</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٩ +</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٧ +</td><td style='text-align: center; word-wrap: break-word;'>٨ &quot;</"
+    },
+    {
+     "pat": "١٧",
+     "at": 64806,
+     "ctx": "k-word;'>٥ -</td><td style='text-align: center; word-wrap: break-word;'>٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧ -</td><td style='text-align: center; word-wrap: break-word;'>٢ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢ &quot;</"
+    },
+    {
+     "pat": "١٧",
+     "at": 68675,
+     "ctx": "k-word;'>٢ يونيه</td><td style='text-align: center; word-wrap: break-word;'>١٠ +</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢ -</td><td style='text-align: center; word-wrap: break-word;'>١٦ &quot;<"
+    },
+    {
+     "pat": "١٧",
+     "at": 77582,
+     "ctx": " +</td><td style='text-align: center; word-wrap: break-word;'>٢٧ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٧ -</td><td style='text-align: center; word-wrap: break-word;'>١٠ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٥ -</td><"
+    },
+    {
+     "pat": "١٧",
+     "at": 78119,
+     "ctx": " +</td><td style='text-align: center; word-wrap: break-word;'>٢٩ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١٧,٥ -</td><td style='text-align: center; word-wrap: break-word;'>١٢ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٥,٥ -</"
+    },
+    {
+     "pat": "١٧",
+     "at": 79600,
+     "ctx": "word;'>٥,٥ +</td><td style='text-align: center; word-wrap: break-word;'>٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧,٥ +</td><td style='text-align: center; word-wrap: break-word;'>٤ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'"
+    },
+    {
+     "pat": "١٧",
+     "at": 80140,
+     "ctx": "-word;'>٥ +</td><td style='text-align: center; word-wrap: break-word;'>١١ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٧ +</td><td style='text-align: center; word-wrap: break-word;'>٦ &quot;</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>١"
+    },
+    {
+     "pat": "١٧",
+     "at": 82108,
+     "ctx": "-word;'>٢٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٩ -</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٣ +</td><td style='text-align: center; word-wrap: break-word;'>١٦ &quot;<"
+    },
+    {
+     "pat": "١٧",
+     "at": 82785,
+     "ctx": "ord;'>١٩ &quot;</td><td style='text-align: center; word-wrap: break-word;'>٢,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٧ &quot;</td><td style='text-align: center; word-wrap: break-word;'>١٤,٥ +</td><td style='text-align: center; word-wrap: break-word;'>١٥ &quo"
+    },
+    {
+     "pat": "١٧",
+     "at": 107516,
+     "ctx": " والمنحنى الأول في الشكل رقم ( ١٥ ) خاص بوقت المغرب ، كما أن المنحنى الثاني في الشكل رقم (١٦) خاص بوقت العشاء والمنحنى الثالث في الشكل رقم (١٧) خاص بوقت العصر .  وهذه المنحنيات تُعتبر نموذجاً لهذا النوع الجديد من المنحنيات ، ونظراً للعدد الكثير المطلوب منها ، فإننا إكتفينا في هذا ا"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 11258,
+     "ctx": "لواحد تقريباً ، وأنهما يرتبطان بحركة الشمس تحت الأفق ، وأن ضوء الشمس الغير مباشر والمنعكس على الغلاف الهوائي الأرضي ينتهي أو يبدأ عندما تصل درجة ميل الشمس تحت الأفق ١٨ كما هو مبين بالشكل رقم (١) ، ويظهر من الشكل أن الشعاع الضوئي عندما يقابل الغلاف الجوي الأرضي بزاوية أكبر من ه ، وهي "
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 12006,
+     "ctx": "صر.pdf_by_PaddleOCR-VL-1.8_text/img_in_image_box_145_241_1038_653.jpg\" alt=\"Image\" width=\"78%\" /></div>   شكل رقم ١-١  الزاوية ه أكبر من ١٨ درجة  <div style=\"text-align: center;\"><img src=\"تعيين مواقيت الصلاة في أي زمان و مكان على سطح الأرض_مجلة البحوث الإسلامية_حسين كمال الدين_مصر.p"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 24564,
+     "ctx": " النقطة غّ تُمثل غروب الشمس ـ أي بداية وقت المغرب . وأما وقت العشاء وكذلك بداية وقت الفجر فإن الشمس في هذه الآونة تكون تحت الأفق  بمقدار ١٨ درجة . وعلى ذلك فإنه لحساب مواقيت الصلاة بالساعات المستعملة الآن علينا أن نربط بين الزمن الفلكي (١) وبين مواضع وجود الشمس في مدارها التي تُعَيِّ"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 38776,
+     "ctx": "ف أو تطرح من وقت الظهر المدني .  ٦ - المقادير المتغيرة في جميع المعادلات بعد ذلك هي :  أ - مقدار خط عرض المكان (ض) وهو يتراوح من صفر إلى ٩٠ درجة شمالاً أو جنوباً .  ب - مقدار الميل الإستوائي للشمس (م) وهو يتراوح بين ± ٢٣,٥ درجة .  ٧ - إذا كان المكان في نصف الكرة الجنوبي ، فإن المعادل"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 38859,
+     "ctx": " :  أ - مقدار خط عرض المكان (ض) وهو يتراوح من صفر إلى ٩٠ درجة شمالاً أو جنوباً .  ب - مقدار الميل الإستوائي للشمس (م) وهو يتراوح بين ± ٢٣,٥ درجة .  ٧ - إذا كان المكان في نصف الكرة الجنوبي ، فإن المعادلات السابقة تصلح كما هي ، نظراً لوجود التماثل بين نصفي الكرة الأرضية الشمالي والجنوب"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 40224,
+     "ctx": "4.jpg\" alt=\"Image\" width=\"9%\" /></div>   برقم عشري واحد من الدرجات .  ولما كان أساس الوقت الإقليمي في المملكة العربية السعودية هو خط طول ٤٥ درجة شرقاً ، إذاً يكون فرق الطول ( فط ) .  = ٤٥ - ٤٦,٧ = -١,٧ درجة .  ولما كانت كل درجة تساوي أربع دقائق ، إذاً :  فط = -١,٧ × ٤ = -٦,٨ دقائق . "
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 40286,
+     "ctx": "رجات .  ولما كان أساس الوقت الإقليمي في المملكة العربية السعودية هو خط طول ٤٥ درجة شرقاً ، إذاً يكون فرق الطول ( فط ) .  = ٤٥ - ٤٦,٧ = -١,٧ درجة .  ولما كانت كل درجة تساوي أربع دقائق ، إذاً :  فط = -١,٧ × ٤ = -٦,٨ دقائق .  وبالتعويض في المعادلات السابقة نجد أن :  ١ - وقت الظهر = ١٢ +"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 40307,
+     "ctx": " الوقت الإقليمي في المملكة العربية السعودية هو خط طول ٤٥ درجة شرقاً ، إذاً يكون فرق الطول ( فط ) .  = ٤٥ - ٤٦,٧ = -١,٧ درجة .  ولما كانت كل درجة تساوي أربع دقائق ، إذاً :  فط = -١,٧ × ٤ = -٦,٨ دقائق .  وبالتعويض في المعادلات السابقة نجد أن :  ١ - وقت الظهر = ١٢ + مز + فط  = ١٢س+١٤,٣ق"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 42419,
+     "ctx": "ام السنة المقابلة لذلك .  ■ وأما في الصحيفتين اللتين بعدها نجد جدولاً لبيان مقدار الميل الاستوائي للشمس مع إشارته الجبرية لكل تغير قدره نصف درجة ، مع أيام السنة المقابلة لذلك .  ##### × × ×  <div style=\"text-align: center;\"><div style=\"text-align: center;\">معادلة الزمن = مز = الوقت ا"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 86850,
+     "ctx": "شياً مع التصميم الخاص به ، ولسهولة تتبع البرنامج سنأخذ المثال السابق ذكره عند حساب مواقيت الصلاة في يوم ١٣ فبراير في مدينة الرياض .  = ٤٦,٧ درجة شرقاً  = ٢٤,٦ درجة شمالاً  = - ١٣,٦ درجة  ١ - خط طول الرياض  ٢ - خط عرض الرياض  ٣ - الميل الاستوائي للشمس  ٤ - معادلة الزمن   $$ \\text{ساعة"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 86869,
+     "ctx": "اص به ، ولسهولة تتبع البرنامج سنأخذ المثال السابق ذكره عند حساب مواقيت الصلاة في يوم ١٣ فبراير في مدينة الرياض .  = ٤٦,٧ درجة شرقاً  = ٢٤,٦ درجة شمالاً  = - ١٣,٦ درجة  ١ - خط طول الرياض  ٢ - خط عرض الرياض  ٣ - الميل الاستوائي للشمس  ٤ - معادلة الزمن   $$ \\text{ساعة } ٠,٢٣٨٣ = \\text{د"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 86891,
+     "ctx": "لبرنامج سنأخذ المثال السابق ذكره عند حساب مواقيت الصلاة في يوم ١٣ فبراير في مدينة الرياض .  = ٤٦,٧ درجة شرقاً  = ٢٤,٦ درجة شمالاً  = - ١٣,٦ درجة  ١ - خط طول الرياض  ٢ - خط عرض الرياض  ٣ - الميل الاستوائي للشمس  ٤ - معادلة الزمن   $$ \\text{ساعة } ٠,٢٣٨٣ = \\text{دقيقة ١٤,٣} + \\text{مز}"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 111096,
+     "ctx": " استعمال المنحنى لتغيين  الوقت المطلوب  أولا عن الورقة الخاصة بخط عرض البلد المطلوب تعيين مواقيت الصلاة فيه وخطوط العرض هذه مأخوذة إلى أقرب درجة ، ولنفرض مثلاً أننا نريد معرفة مواقيت الصلاة في مدينة الرياض في اليوم الأول من جمادى الثاني عام ١٣٩٥ الموافق العاشر من يونيه ( حزيران ) عام"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 111283,
+     "ctx": "اة في مدينة الرياض في اليوم الأول من جمادى الثاني عام ١٣٩٥ الموافق العاشر من يونيه ( حزيران ) عام ١٩٧٥ ، علماً بأن خط عرض الرياض يساوي ٢٤,٦ درجة شمالاً .  لذلك نبحث في الورقة الخاصة بخط عرض ٢٥ درجة عن يوم العاشر من يونيه ، ونرسم خطأ رأسياً يقطع جميع المنحنيات الخاصة بمواقيت الصلاة . "
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 111336,
+     "ctx": " ١٣٩٥ الموافق العاشر من يونيه ( حزيران ) عام ١٩٧٥ ، علماً بأن خط عرض الرياض يساوي ٢٤,٦ درجة شمالاً .  لذلك نبحث في الورقة الخاصة بخط عرض ٢٥ درجة عن يوم العاشر من يونيه ، ونرسم خطأ رأسياً يقطع جميع المنحنيات الخاصة بمواقيت الصلاة . وعند تقاطع هذا الخط الرأسي مع كل من منحنيات العشاء وا"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 112127,
+     "ctx": " في المثال السابق ١٢ق ٥ س للشروق ٤٠ق ٣ س للفجر .  ومما يجدر ذكره هنا أن جميع المواقيت الخمسة ، على مدى أيام السنة الشمسية ، كلها لحظ عرض ٢٥ درجة شمالاً ، موجودة على هذه الورقة .  أما فيما يتعلق بوقت الظهر ، فإن المنحنى الخاص به رُسم في ورقة خاصة ، وذلك لأن هذا المنحنى لا يتغير مع اخت"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 112471,
+     "ctx": "ذه المنحنيات يمكن تحويلها إلى أوقات مدنية ( إقليمية ) بإضافة فرق خط الطول ( فط ) إليها . وفي المثال المذكور نجد أن خط طول مدينة الرياض ٤٦,٧ درجة شرقاً ، وأن أساس الوقت الاقليمي ( المدني ) للمملكة السعودية هو خط طول ٤٥ درجة شرقاً .  وعلى ذلك يكون الفرق الزمني المطلوب إضافته للحصول على"
+    },
+    {
+     "pat": "درج[ةه]",
+     "at": 112549,
+     "ctx": " ) إليها . وفي المثال المذكور نجد أن خط طول مدينة الرياض ٤٦,٧ درجة شرقاً ، وأن أساس الوقت الاقليمي ( المدني ) للمملكة السعودية هو خط طول ٤٥ درجة شرقاً .  وعلى ذلك يكون الفرق الزمني المطلوب إضافته للحصول على الوقت الاقليمي من الوقت المحلي هو :  ( ٤٦,٧ - ٤٥ ) × ٤ = ٦,٨ دقيقة .  وهذا ال"
+    },
+    {
+     "pat": "خمس دقائق",
+     "at": 41614,
+     "ctx": " قطر الشمس يستغرق من دقيقة إلى ثلاثة دقائق تقريباً لإتمام هبوطه تحت الأفق ، ولذلك جرت العادة في بعض النتائج عند حساب هذين الوقتين إلى إضافة خمس دقائق عند حساب وقت المغرب ، وطرح خمس دقائق من حساب وقت الشروق ، ويُعتبر ذلك للتمكين للوقت.  - عند حساب كل من وقت الفجر والشفق ، نأخذ الثابت ك يسا"
+    },
+    {
+     "pat": "خمس دقائق",
+     "at": 41651,
+     "ctx": "دقائق تقريباً لإتمام هبوطه تحت الأفق ، ولذلك جرت العادة في بعض النتائج عند حساب هذين الوقتين إلى إضافة خمس دقائق عند حساب وقت المغرب ، وطرح خمس دقائق من حساب وقت الشروق ، ويُعتبر ذلك للتمكين للوقت.  - عند حساب كل من وقت الفجر والشفق ، نأخذ الثابت ك يساوي ( جـ ١٨ ) ، ولكن المعتاد في حساب ا"
+    },
+    {
+     "pat": "خمس دقائق",
+     "at": 101262,
+     "ctx": " الدقة من الحساب الرياضي ، ونظراً لأن الحصول على مواقيت الصلاة يكون مُقرّباً إلى أقرب دقيقة ، وأنه من المستحسن كذلك تمكين وقت الصلاة بمقدار خمس دقائق ، لذلك نرى أنه لا مانع إطلاقاً من إستعمال المنحنيات البيانية في تعيين هذه المواقيت .  وفي هذا الباب سنبين مجموعة من الرسومات البيانية ونشرح"
+    },
+    {
+     "pat": "تقريب",
+     "at": 11124,
+     "ctx": "الشمس الغير مباشر مع طبقات الغلاف الجوي المحيط بالكرة الأرضية ، ولقد وُجُد بالاستقراء أن وقت الشفق ووقت الفجر (١) يتساويان في المكان الواحد تقريباً ، وأنهما يرتبطان بحركة الشمس تحت الأفق ، وأن ضوء الشمس الغير مباشر والمنعكس على الغلاف الهوائي الأرضي ينتهي أو يبدأ عندما تصل درجة ميل ال"
+    },
+    {
+     "pat": "تقريب",
+     "at": 30485,
+     "ctx": "لشمس في كلتى الوقتين تكون حافتها العليا على دائرة الأفق ، أي أن إرتفاعها  تحت الأفق يساوي نصف قطر الشمس الظاهري ، وهذا يكافىء ستة عشر دقيقة تقريباً .  <div style=\"text-align: center;\"><img src=\"تعيين مواقيت الصلاة في أي زمان و مكان على سطح الأرض_مجلة البحوث الإسلامية_حسين كمال الدين_م"
+    },
+    {
+     "pat": "تقريب",
+     "at": 38598,
+     "ctx": "أن أساس الوقت الاقليمي المستعمل الآن هو وقت خطوط الطول التي تقبل القسمة على ١٥ . أي أنه يمكن إعتبار أن المقدار ( فط ) يتراوح بين ± ١٠ درجات تقريباً .  ٥ - باقي الأوقات إما أن تضاف أو تطرح من وقت الظهر المدني .  ٦ - المقادير المتغيرة في جميع المعادلات بعد ذلك هي :  أ - مقدار خط عرض الم"
+    },
+    {
+     "pat": "تقريب",
+     "at": 41517,
+     "ctx": "من وقت المغرب والشروق ، قد حسب على أساس وصول مركز قرص الشمس إلى دائرة الأفق، وسبق أن علمنا أن نصف قطر الشمس يستغرق من دقيقة إلى ثلاثة دقائق تقريباً لإتمام هبوطه تحت الأفق ، ولذلك جرت العادة في بعض النتائج عند حساب هذين الوقتين إلى إضافة خمس دقائق عند حساب وقت المغرب ، وطرح خمس دقائق م"
+    },
+    {
+     "pat": "أقرب دقيق",
+     "at": 101203,
+     "ctx": "تعليم استعمالها ، ولكن هذه النتائج في نفس الوقت تكون أقل في الدقة من الحساب الرياضي ، ونظراً لأن الحصول على مواقيت الصلاة يكون مُقرّباً إلى أقرب دقيقة ، وأنه من المستحسن كذلك تمكين وقت الصلاة بمقدار خمس دقائق ، لذلك نرى أنه لا مانع إطلاقاً من إستعمال المنحنيات البيانية في تعيين هذه المواق"
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 6726,
+     "ctx": "OCR-VL-1.8_text/img_in_image_box_898_632_1013_747.jpg\" alt=\"Image\" width=\"10%\" /></div>   وقت العشاء من مغيب الشفق الأحمر ، ويستمر حتى طلوع الفجر الصادق . وقال الحنابلة : إن للعشاء وقتين ، الأول الوقت الإختياري ، وهو من مغيب الشفق إلى مضى ثلث الليل الأول . والثاني وهو وقت الضرورة يبتدئ من أو"
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 6918,
+     "ctx": "ول الوقت الإختياري ، وهو من مغيب الشفق إلى مضى ثلث الليل الأول . والثاني وهو وقت الضرورة يبتدئ من أول الثلث الثاني من الليل ويستمر إلى طلوع الفجر الصادق . وقال المالكية مثل ذلك .  × × ×  وقت الصبح  <div style=\"text-align: center;\"><img src=\"تعيين مواقيت الصلاة في أي زمان و مكان على سطح الأرض"
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 7235,
+     "ctx": "ين كمال الدين_مصر.pdf_by_PaddleOCR-VL-1.8_text/img_in_image_box_902_1073_1015_1183.jpg\" alt=\"Image\" width=\"9%\" /></div>   وقت الصبح من طلوع الفجر الصادق ، وهو اول ظهور ضوء الشمس - الغير مباشر - السابق عليها والذي يظهر من جهة المشرق ، ثم ينتشر حتى يعم الأفق جميعه ، ويصعد إلى السماء منتشراً . "
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 7606,
+     "ctx": "ً يتجه إلى السماء وعلى جانبيه ظلمة .  ويمتد وقت الصبح ( الفجر ) إلى طلوع الشمس . وقال المالكية : إن للصبح وقتين ، الأول إختياري وهو من طلوع الفجر الصادق ويستمر حتى الإسفار المبين - أي ظهور الضوء الذي تبدو به الوجوه بالبصر المتوسط  في المكان المكشوف ظهوراً بَيِّنًا ، وكذلك تختفي فيه النجوم ، "
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 8215,
+     "ctx": "اً تحت الأفق ، ويبدأ دخول وقت العشاء بعد زوال الشفق الأبيض ودخول ظلمة الليل ، كما يبدأ وقت الصبح ( الفجر ) عند بداية ظهور الضوء الأبيض - أي الفجر الصادق .  وإذا جمعنا بين الوقت الإختياري والوقت الضروري على رأي بعض الأئمة الفقهاء فإن النهايات الشرعية لمواقيت الصلاة تكون كالآتي :  ينتهي وقت صل"
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 8655,
+     "ctx": " العصر بإختفاء قرص الشمس تحت الأفق ، ثم ينتهي وقت المغرب بإنتهاء الشفق الأبيض ، كما ينتهي وقت العشاء بظهور الضوء الأبيض في المشرق – أي طلوع الفجر الصادق .  ومن ذلك نجد أنه يمكن الوصل بين بدايات الصلوات المفروضة وبين نهايات البعض الآخر منها . فإن إبتداء دخول وقت العصر يعني إنتهاء وقت الظهر ، "
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 9184,
+     "ctx": "ينها لتحديد البدايات والنهايات لمواقيت الصلوات الخمسة هي ستة أوقات في كل يوم من الأيام وهي أوقات الشروق والزوال والغروب وإنتهاء الشفق وطلوع الفجر الصادق ، وعندما يبلغ ظل الجسم الرأسي مثل طوله مع إضافة ظل الزوال إليه .  × × ×  # الربط بين تحديد الشعر والفلك والحساب لتبين مواقيت الصلاة  <div s"
+    },
+    {
+     "pat": "الفجر الصادق",
+     "at": 12330,
+     "ctx": "_box_85_860_1021_1189.jpg\" alt=\"Image\" width=\"82%\" /></div>   شكل رقم ١-ب  الزاوية ه تساوي أو أصغر من ١٨  ويتجه إلى سطح الأرض حيث يبدأ ظهور الفجر الصادق ، ومثل ذلك يحدث عند إنتهاء وقت الشفق ، أي أنه من الممكن اعتبار وجود الشمس تحت الأفق الشرقي بمقدار ١٨ بداية لوقت الفجر ، كما يمكن كذلك إعتبا"
+    },
+    {
+     "pat": "١٨",
+     "at": 11283,
+     "ctx": "تبطان بحركة الشمس تحت الأفق ، وأن ضوء الشمس الغير مباشر والمنعكس على الغلاف الهوائي الأرضي ينتهي أو يبدأ عندما تصل درجة ميل الشمس تحت الأفق ١٨ كما هو مبين بالشكل رقم (١) ، ويظهر من الشكل أن الشعاع الضوئي عندما يقابل الغلاف الجوي الأرضي بزاوية أكبر من ه ، وهي الزاوية الحرجة فإنه يسي"
+    },
+    {
+     "pat": "١٨",
+     "at": 11516,
+     "ctx": "ضي بزاوية أكبر من ه ، وهي الزاوية الحرجة فإنه يسير إلى الفضاء الحارجي ولا يصل إلى سطح الأرض ويستمر هكذا حتى تصل هذه الزاوية إلى المقدار ه = ١٨ ، عند ذلك ينعكس الشعاع الشمسي على الطبقة الهوائية  (١) يعبر عن وقت الشفق بالزمن من غروب الشمس حتى إختفاء الضوء الأبيض تماما كما يعبر عن وقت"
+    },
+    {
+     "pat": "١٨",
+     "at": 12003,
+     "ctx": "ن_مصر.pdf_by_PaddleOCR-VL-1.8_text/img_in_image_box_145_241_1038_653.jpg\" alt=\"Image\" width=\"78%\" /></div>   شكل رقم ١-١  الزاوية ه أكبر من ١٨ درجة  <div style=\"text-align: center;\"><img src=\"تعيين مواقيت الصلاة في أي زمان و مكان على سطح الأرض_مجلة البحوث الإسلامية_حسين كمال الدين_"
+    }
+   ]
+  }
+ }
+}
