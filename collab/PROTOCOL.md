@@ -66,9 +66,9 @@ that cannot answer it is a card that changes nothing, and the judge will say so.
 
 ## 3. Three rules that keep work from vanishing
 
-**R1 — Own folder.** A claimant writes inside its own folder. A push that
+**R1 — Own folder.** A claimant writes inside its own folder. An edit that
 touches anything else is reverted without discussion. This is the only rule
-enforced mechanically (§6).
+that is enforced by something the owner cannot talk himself out of — see §6.
 
 **R2 — Every number has a script.** A percentage, a residual, a coordinate, a
 count — all of it must come from a file in `collab/<agent>/scripts/` that the
@@ -127,13 +127,30 @@ being the judge.
 
 ## 6. Git
 
-- **One branch per agent**: `arena/*`, `qwen/*`. The judge works on `main`.
-- Every branch lands on `main` as a pull request, even when trivially clean.
-  The PR is the permanent record of what one agent did and when.
-- `.github/CODEOWNERS` grants each agent its folder. Fill in the GitHub
-  usernames before inviting anyone — until then the file does nothing.
-- **Do not commit `data/esa.sqlite` from a branch.** Only the judge updates the
-  dataset. If you need new rows, write a card that says which rows and why.
+The repository is **https://github.com/abdo2048/testing1** (public).
+
+**There is one committer: the owner.** Arena and Qwen do not have GitHub
+accounts and will not have any. They work in a checkout on the owner's machine
+and write files; the owner reviews the diff and makes the commit. This is not a
+limitation to be engineered around — it is the control. A change that nobody
+reviewed does not enter history, and there is exactly one person who can decide
+that it has.
+
+The consequence is that **R1 is enforced by the machinery that already exists**:
+write access to the folder, granted and withheld by the owner. `CODEOWNERS` was
+removed deliberately. It does not restrict who may push; it only requires a
+review on a pull request, and with a single account every review would be the
+owner approving himself. A rule that cannot fail is not a rule.
+
+- **One folder per agent**: `collab/arena/` and `collab/qwen/`. Everything else
+  is read-only to them. An edit outside the folder is reverted without
+  discussion.
+- **No branches, no pull requests.** Work commits straight to `main`, in small
+  commits whose message names the agent: `arena: ARENA-004 dhuhr sweep`. The
+  claim card is the record of what was done and why; git only needs to say what
+  changed on disk and when.
+- **Do not commit `data/esa.sqlite`.** It is not in the repository at all — see
+  §7. Only the owner rebuilds it.
 - Binary outputs go in `collab/<agent>/out/`. Keep them small; if a file would
   exceed a few MB, commit the script and the summary instead.
 
