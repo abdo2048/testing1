@@ -1,0 +1,79 @@
+{
+ "card": "ARENA-003",
+ "generated_by": "collab/arena/scripts/a3_score_my_extraction.py",
+ "mine": {
+  "file": "collab/arena/data/arena_685_2027_24h.csv.gz",
+  "rows": 28470,
+  "cities": 78
+ },
+ "live": {
+  "file": "data/export/observations.csv.gz",
+  "provider": "esa_daily",
+  "year": 2027,
+  "rows": 28470,
+  "cities": 78
+ },
+ "aliases": {
+  "15مايو": "مدينة15مايو",
+  "العاصمةالادارية": "العاصمةالاداريةالجديدة",
+  "بورسعيدالجديدة": "بورسعيدالجديدةسلام",
+  "سانتكاترين": "كاترين",
+  "سفاجا": "سفاجة",
+  "سفنكس": "سفنكسالجديدة",
+  "سيوة": "واحةسيوة",
+  "مرسيمطروح": "مطروح",
+  "موط": "موط(الداخلة)"
+ },
+ "unmatched": {
+  "mine": [],
+  "live": []
+ },
+ "comparable_city_days": 28470,
+ "overall": {
+  "values": 170820,
+  "exact_pct": 100.0,
+  "pm1_pct": 100.0,
+  "mean_abs_diff_min": 0.0
+ },
+ "per_prayer": {
+  "fajr": {
+   "n": 28470,
+   "exact_pct": 100.0,
+   "pm1_pct": 100.0,
+   "mean_abs_diff_min": 0.0
+  },
+  "sunrise": {
+   "n": 28470,
+   "exact_pct": 100.0,
+   "pm1_pct": 100.0,
+   "mean_abs_diff_min": 0.0
+  },
+  "dhuhr": {
+   "n": 28470,
+   "exact_pct": 100.0,
+   "pm1_pct": 100.0,
+   "mean_abs_diff_min": 0.0
+  },
+  "asr": {
+   "n": 28470,
+   "exact_pct": 100.0,
+   "pm1_pct": 100.0,
+   "mean_abs_diff_min": 0.0
+  },
+  "maghrib": {
+   "n": 28470,
+   "exact_pct": 100.0,
+   "pm1_pct": 100.0,
+   "mean_abs_diff_min": 0.0
+  },
+  "isha": {
+   "n": 28470,
+   "exact_pct": 100.0,
+   "pm1_pct": 100.0,
+   "mean_abs_diff_min": 0.0
+  }
+ },
+ "disagreements": 0,
+ "cities_with_gt1_min": 0,
+ "worst": []
+}
