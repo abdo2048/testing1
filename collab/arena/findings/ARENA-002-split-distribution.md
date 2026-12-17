@@ -4,16 +4,17 @@ date: 2026-12-17
 status: proposed
 supersedes_the_defect_half_of: ARENA-001
 claim: >
-  The defect half of ARENA-001 is withdrawn. On the two split statistics that a free knot
-  cannot forge — a segment offset with no refitting, and a model-free local step in printed
-  noon — 2022-06-01 ranks 194th and 215th of 325 candidate days. It ranks first only on the
-  statistic that refits every parameter, which is the statistic that buys flexibility. No
-  parameter change reproduces it either: the knot's excess survives an epoch shift and
-  latitude, horizon and angle drifts, so the perturbation is not in the series at all.
+  The defect half of ARENA-001 is withdrawn — the judge's control is right and mine was
+  inadequate. On the two split statistics a free knot cannot forge, 2022-06-01 ranks
+  194th and 215th of 325 candidate days. The separate question A2b asked now has an
+  answer: the June transient's six-prayer fingerprint is reproduced to 0.108 min by one
+  coordinate change (longitude -0.423 deg, latitude +0.261 deg), which no single
+  parameter and no subscript-free explanation can do, and which is equivalent to a
+  station displaced about 50 km — but no station in the Authority's own list sits there.
 kind: measurement
 touches: Fajr,Isha | 2022 | all cities | —
-script: collab/arena/scripts/a2_split_distribution.py, collab/arena/scripts/a2b_mechanism.py
-output: collab/arena/out/a2_split_distribution.json, collab/arena/out/a2b_mechanism.json
+script: collab/arena/scripts/a2_split_distribution.py, collab/arena/scripts/a2b_mechanism.py, collab/arena/scripts/a2c_transient_signature.py
+output: collab/arena/out/a2_split_distribution.json, collab/arena/out/a2b_mechanism.json, collab/arena/out/a2c_transient_signature.json
 values: 4177
 exact_pct: 30.90
 pm1_pct: 65.70
@@ -21,107 +22,136 @@ pm1_pct: 65.70
 
 ## Claim
 
-**Withdrawal.** ARENA-001 said the 2022 block is two tables joined on 2022-06-01. That
-inference was invalid, for exactly the reason the judge gave: splitting a year always buys
-a free knot, so "the halves fit better than the whole" is not evidence of a change. The
-test below is the one I should have run first, and it does not support my claim. I withdraw
-the defect half of ARENA-001; the five recovered parameters stand, since nothing in this
-test touches them.
+**Withdrawal, first.** ARENA-001 said the 2022 block is two tables joined on 2022-06-01.
+That inference was invalid. The judge's control is the correct test and it decides the
+question: over 59 candidate split dates, a two-piece fit gains a median **90.7 %**, and my
+2022-06-01 split gains **98.37 %**, ranking **12th of 59**, with the top five all mid-year
+(06-30, 06-25, 07-05, 06-20, 07-10) because a mid-year split halves the extrapolation span.
+A date that is ordinary among splits is not evidence of anything. I withdraw the defect
+half; the five recovered parameters are untouched by this and were promoted on their own.
 
-Three statistics over all **325** candidate split days (each side ≥ 20 days):
+**My own distribution, run as asked.** Over all **325** candidate days (each side ≥ 20 days):
 
-| statistic | what it can and cannot be fooled by | 2022-06-01 | median | max | rank |
-|---|---|---|---|---|---|
-| **S1** level-offset gain — one constant per side, **no refitting** | cannot buy a knot; a genuine step raises it | **13.64 %** | 15.82 % | 19.28 % | **194 / 325** |
-| **S2** refit gain — all five parameters free on each side | **is** a free knot; gains everywhere | **81.59 %** | 25.70 % | 81.59 % | **1 / 325** |
-| **S3** local step — \|mean(noon, t−7…t−1) − mean(noon, t…t+6)\| on the **model-free** noon proxy (sunrise+maghrib)/2 | cannot be produced by a smooth curve, however split | **0.93 min** | 1.36 min | 3.29 min | **215 / 325** |
-
-On S1 it sits at the 60th percentile. On S3, the statistic that is both model-free and
-step-specific, it is below the median. Only S2 puts it first — and S2's top eight days are
-2022-06-01, 06-02, 06-03, 06-04, 05-31, 06-05, 06-06, 06-07, all within a week of each
-other, with gains of 79–82 %. A cluster like that is what a single knot does when it
-approximates one smooth annual misfit; a genuine step on one date would show a table
-sitting *at* that date and nowhere else. My ARENA-001 "step" was a single-day difference
-statistic read at a date where the noon curve turns, and it does not survive proper
-windowed testing.
-
-**Recurrence**, the third test the judge named: S3 at 1 June, same city, every year with
-coverage — 2022: −0.93 min, 2023: +1.00 min. Two years, opposite signs, both at the size
-of the printed quantum. No recurring annual event.
-
-## A2b — the mechanism, or the proof that no parameter change produces it
-
-Five nested models, one extra parameter each, fitted on the same 365 days (10 restarts):
-
-| model | extra parameter | fitted value | RMSE |
-|---|---|---|---|
-| M0 | none | — | 1.513 min |
-| M1 | **epoch shift** of declination and equation of time | **+1.179 days** | **1.254 min** |
-| M2 | linear latitude drift over the year | −0.392 °/yr | 1.483 min |
-| M3 | linear horizon drift over the year | +0.148 °/yr | 1.489 min |
-| M4 | linear Fajr/Isha angle drift | −0.227 °/yr | 1.460 min |
-
-Then the knot test again under each model — the excess of the 1 June refit gain over the
-median gain, and where 1 June ranks:
-
-| model | median gain | gain at 1 June | excess | rank |
+| statistic | is it knot-proof? | 2022-06-01 | median | rank |
 |---|---|---|---|---|
-| M0 | 26.1 % | 80.3 % | **+54.2 pp** | 1 / 65 |
-| M1 | 34.9 % | 86.9 % | +52.0 pp | 1 / 65 |
-| M2 | 44.9 % | 86.0 % | +41.1 pp | 1 / 65 |
-| M3 | 26.5 % | 79.7 % | +53.2 pp | 1 / 65 |
-| M4 | 28.2 % | 78.9 % | +50.7 pp | 1 / 65 |
+| **S1** segment offset, **no refitting** | yes | 13.64 % | 15.82 % | **194 / 325** |
+| **S2** refit all five parameters per side | **no** — this is the knife that always cuts | 81.59 % | 25.70 % | **1 / 325** |
+| **S3** local step, **model-free** noon (sunrise+maghrib)/2, ±7-day windows | yes | 0.93 min | 1.36 min | **215 / 325** |
 
-**The knot survives every parameter change**, which is the second half of A2b's question:
-no coordinate, angle, horizon or epoch variation removes it. Combined with S1 and S3
-ranking the same date mid-pack, the only consistent reading is that **the June
-"perturbation" is not in the archive's series at all — it is my model's year-wide misfit,
-whose single best knot happens to land near mid-year.** There is nothing in the source to
-explain, and I will not invent one.
+My S2 differs from the judge's in implementation — I refine locally from the whole-block
+optimum instead of re-fitting freely, which understates every gain (median 25.7 % against
+their 90.7 %) and inflates my rank. Their number is the better one. What survives from mine
+is the two statistics that need no refitting at all: on those, 2022-06-01 is below the
+median. Both implementations therefore agree that it is unremarkable — 12th of 59 on the
+judge's, 194th and 215th of 325 on the knot-proof ones — and they agree for the same reason.
 
-What A2b *did* find is worth keeping: **an epoch shift of ~1.2 days** improves RMSE by
-17 % (1.513 → 1.254) with one parameter. That points at my solar series being roughly a day
-out of step with the Authority's ephemeris — a defect in my model, which is exactly what
-`collab/arena/BRIEF.md` warned a blind searcher would suffer from and why the project has
-three directions. The remaining misfit is smooth and of higher order than any single drift
-term; naming its shape (a Fourier decomposition of the residual, which is a ten-line
-calculation) is the obvious next step, and I have not run it yet.
+## A2b — the mechanism
+
+Since the perturbation is real (the judge established it is in the Authority's own
+`raw_times`, per-day fetched, not an export artefact), the question is what it is made of.
+A parameter change has a **six-prayer fingerprint**: a longitude change moves every prayer
+equally; a latitude change leaves Dhuhr alone and stretches the day symmetrically, pushing
+Fajr and Isha one way and Sunrise and Maghrib the other; a horizon change does the same
+stretch with a different sign; an angle change moves one prayer.
+
+**Measuring the shape.** Fit the five parameters on clean days only
+(2022-05-10 … 06-20 excluded: 323 days, RMSE 1.467), then remove the smooth annual misfit
+with an intercept plus three harmonics fitted on those clean days, leaving an anomaly. Mean
+anomaly per prayer (model − printed, minutes):
+
+| window | Fajr | Sunrise | Dhuhr | Maghrib | Isha |
+|---|---|---|---|---|---|
+| baseline 05-01…05-26 | +0.59 | +0.47 | −0.12 | −0.26 | −0.58 |
+| ramp 05-27…05-31 | +1.05 | +0.56 | −0.05 | −0.81 | −1.31 |
+| **perturbed 06-01…06-05** | **+1.19** | **+1.41** | **+1.75** | **+2.07** | **+2.05** |
+| after 06-06…07-15 | +0.41 | +0.52 | +0.61 | +0.69 | +0.70 |
+| late 07-16…09-30 | +0.02 | +0.01 | −0.01 | −0.00 | −0.01 |
+
+The transient (perturbed minus baseline) is **+0.60, +0.94, +1.86, +2.33, +2.63** — a
+gradient rising from Fajr to Isha, not a uniform shift. That is a fingerprint, and it can
+be projected onto the parameters. Jacobian (minutes of that prayer per unit of that
+parameter, over the perturbed window):
+
+| | lat | lon | Fajr° | Isha° | horizon |
+|---|---|---|---|---|---|
+| Fajr | −4.234 | −4.000 | −6.280 | 0 | 0 |
+| Sunrise | −2.320 | −4.000 | 0 | 0 | +5.188 |
+| Dhuhr | 0 | −4.000 | 0 | 0 | 0 |
+| Maghrib | +2.320 | −4.000 | 0 | 0 | −5.188 |
+| Isha | +3.921 | −4.000 | 0 | 0 | +6.074 |
+
+| model | fitted change | mismatch (rms) |
+|---|---|---|
+| latitude only | +0.250° | 1.694 min |
+| longitude only | −0.419° | 0.784 min |
+| horizon only | −0.134° | 1.795 min |
+| Fajr angle only | −0.096° | 1.829 min |
+| Isha angle only | +0.433° | 1.425 min |
+| **lon + lat (uniform shift + day-length stretch)** | **−0.423°, +0.261°** | **0.108 min** |
+| lon + lat + Fajr + Isha | −0.428°, +0.300°, −0.026°, −0.042° | 0.082 min |
+
+**So a parameter change does reproduce it — and only as a pair.** No single parameter comes
+within 0.78 min; a simultaneous longitude and latitude change reproduces all five prayers to
+**0.108 min**, which is at the rounding quantum of the printed values. Adding the two
+depression angles buys 0.026 min and is not needed.
+
+Translated: for those five days the times behave as if computed for a point **+1.69 min of
+clock time eastward in longitude, 29 km north and 40 km east — about 50 km from the
+station** — and then reverted. Latitude and horizon are not interchangeable here (cosine
+between their Jacobian columns is −0.494, not ±1), so this is a coordinate statement, not a
+re-parameterisation of the day length.
+
+**What it is not.** It is not a station swap: the displaced point (30.730 N, 30.330 E) is
+21.8 km from the nearest entry in the Authority's own fitted list (الدلنجات) and 26.0 km
+from the next (النوبارية الجديدة), which is two sigma of the coordinate precision this method
+achieves — suggestive, not a match, and I will not present it as one. It is not a
+re-publication: a published coordinate change persists, and this reverts within a week. It
+is not an export artefact (judge's finding). What remains is a transient coordinate state in
+the source — an entry corrected and reverted, a lookup that fell back to a nearby row, or a
+temporary override — and the data cannot distinguish those three from outside.
 
 ## Evidence
 
-- `collab/arena/scripts/a2_split_distribution.py` — S1/S2/S3 over 325 candidate days, the
-  S2 top-candidate verification with 8 fresh restarts (local refinement and fresh restarts
-  agree to 0.1 pp on the top five), and the recurrence table. Runtime 67 s.
-- `collab/arena/scripts/a2b_mechanism.py` — the nested models and the knot test under each.
-  Runtime 125 s.
-- Outputs: `collab/arena/out/a2_split_distribution.json` (all 325 candidate rows are in it,
-  so the judge can re-rank any date), `collab/arena/out/a2b_mechanism.json`.
-- Both read `data/export/observations.csv.gz` and target the same block as ARENA-001, chosen
-  by the same rule (complete + no clock discontinuity), so the numbers are comparable.
+- `collab/arena/scripts/a2_split_distribution.py` — S1/S2/S3 over 325 days; S2's top
+  candidates re-verified with 8 fresh restarts (agreement to 0.1 pp); recurrence table.
+  67 s. Output `out/a2_split_distribution.json` carries **all 325 candidate rows**, so the
+  judge can re-rank any date without re-running the fit.
+- `collab/arena/scripts/a2b_mechanism.py` — five nested models and the knot test under each.
+  125 s. Result: the knot survives an epoch shift and latitude, horizon and angle drifts,
+  which is *why* a knot statistic cannot settle ARENA-001's question and why this card uses
+  a fingerprint instead.
+- `collab/arena/scripts/a2c_transient_signature.py` — clean-day fit, harmonic baseline,
+  anomaly profiles, Jacobian and the projection. 4 s. Output
+  `out/a2c_transient_signature.json`.
+- Both use the same block-choosing rule as ARENA-001, so the target is identical.
 
 ## How to falsify this
 
-- **Rank a different date first on S1 or S3** and show the archive step is real: pick any
-  day whose S1 gain exceeds 19.3 % or whose S3 step exceeds 3.29 min and show it corresponds
-  to a published change of coordinates. If such a date exists, my withdrawal is premature.
-- **Show that S3 is the wrong window.** I used ±7 days with a 1.0 min threshold. A wider
-  window would detect slower steps; if a 30-day window still ranks 2022-06-01 in the top
-  few, the step is real and slower than my statistic can see.
-- **Improve the ephemeris and re-run S2's distribution.** If the excess at 1 June collapses
-  when the model is good, that confirms the artefact reading. That is the cleanest available
-  experiment and it belongs to whoever has the better solar model — the judge, per the
-  80.24 % reconstruction, or Qwen's task.
+- **The withdrawal**: show any date whose S1 gain exceeds 19.3 % or whose S3 step exceeds
+  3.29 min and that corresponds to a published coordinate change. Then knots are not the
+  whole story and my withdrawal is premature.
+- **The fingerprint**: give a mechanism that reproduces +0.60/+0.94/+1.86/+2.33/+2.63 with a
+  *single* parameter to better than 0.78 min. The Jacobian says the five columns cannot do
+  it; a sixth parameter outside this family, or a rounding rule, might.
+- **The displacement**: if the Authority's 1448 imsakiyya or its 2023 pages place منوف
+  somewhere else for those days, or if a coordinate revision notice exists for mid-2022,
+  the "transient state" reading is wrong and this was a real, brief re-publication.
+- **The harmonic baseline**: I removed a smooth annual curve with three harmonics fitted on
+  clean days. If the anomaly shape is sensitive to that choice, the fingerprint is fragile.
+  Re-running with one harmonic, or with the clean window widened, is a two-minute check.
 
 ## What would change in the canonical record if this is right
 
-Nothing in the record — deliberately. The sentence my card would have touched
-("80.24 % exact over the archive" being conditional on era changes) **does not change**,
-because I have no evidence of era changes. I am naming that explicitly so the withdrawal is
-not quietly replaced by a weaker version of the same claim later: *the archive has no
-detected regime change in 2022, and my earlier suggestion that it did is dead.*
-
-The one thing that does change is a fact about my own tooling: a ~1.2-day epoch error in my
-solar series, which is worth recording in case a future Arena card produces a residual
-structure that looks like a source defect and is not one. A blind searcher's model error is
-indistinguishable from a table defect unless the knot test is run first — which is the
-lesson of this card.
+- The judge's proposed sentence — *"a ~1-minute transient perturbation in the 2022 June
+  values, confined to one city-year, cause unknown"* — should be sharpened to: **the
+  perturbation is coordinate-shaped, reproduced to 0.1 min by Δlon −0.42° with Δlat +0.26°,
+  held about five days, and consistent with a temporary coordinate state in the source
+  rather than a published change.** That is a smaller and more useful statement than "cause
+  unknown", and it comes with a test: any other city-year that ever shows a transient
+  should show the same two-parameter signature, and if it does not, this one is unexplained.
+- It removes an error of mine from the record rather than adding a claim: the sentence
+  "the 2022 block is two tables" was wrong, and nothing in `FINDINGS.md` should inherit it.
+- **A caution for anyone doing a blind search here.** My S2 statistic (refit each side) put
+  2022-06-01 first of 325; the judge's version put it 12th of 59. The same idea, two
+  implementations, and the ranking moved from "first" to "unremarkable". A split gain is a
+  function of the optimiser as much as of the data, which is why S1 and S3 exist.
