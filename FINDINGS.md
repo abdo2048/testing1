@@ -259,6 +259,31 @@ Subdomains: only mail/webmail/cpanel — no API host.
 
 ESA does **not** apply that +1 minute. With `methodAdjustments.dhuhr = 0`, the systematic Dhuhr gap disappears.
 
+**These angles are current values, not constants of the method.** They are what
+the 2022–2027 archive fits, and they are what every secondary source printed from
+2015 onward. But the oldest Egyptian text that states the convention — the 1975
+Al-Azhar article in §16 — gives the Fajr depression as **١٩, nineteen degrees**,
+with Isha already at 17.5°. So the pair did not arrive together: **Isha 17.5° is
+stable across 1975 → 2017, and the Fajr angle moved from 19° to 19.5° somewhere
+in the forty years between 1975 and 2015.** No retrieved source records the date,
+the reason, or any announcement. This is worth stating plainly because it changes
+what "the ESA method" means: it is an administrative convention that has been
+revised at least once, not a fixed astronomical constant.
+
+**Where the numbers 19.5/17.5 actually come from, and where they do not.** Three
+separate documents name Egypt at 19.5 / 17.5: Bolbol (2015), Mohamoud (2017,
+Table 1.0), and the International Astronomical Center's signed statement of
+2015-07-05 (`astronomycenter.net/fajer.html`, 17 signatories, verbatim
+«فمصر تعتمد الزاوية 19.5»). They are demonstrably not copies of one another —
+Bolbol assigns Umm al-Qura 19° where Mohamoud assigns it 18.5°. But **not one of
+them cites an ESA document, an ESA page, or a computation against ESA output**,
+and the Authority's own saved pages contain no parameter statement of any kind
+(a regex sweep of all three for angle, degree, ١٩, ١٧, احتياط or تقريب returns
+zero hits). So the correct description is: **19.5°/17.5° is measured from the
+archive and repeated by secondary convention censuses.** It is never described in
+this report as "corroborated by independent evidence", because there is no
+independent *measurement* of it — only a census of what people believe Egypt uses.
+
 ### 8.2 Exact-match rates before tuning (Cairo, 2026)
 
 Round to nearest minute, offset 0:
@@ -697,6 +722,38 @@ Isha 18.0°  19:49:16 | 17.5°  19:46:42            ESA 19:47   ok
 **What this changes in the report:** the sentence "standard Asr equations are not accurate relative to the calculations of ESA" is a statement about *their* 1.5× shadow model, not about ESA. It must not be quoted as evidence that ESA's Asr is unexplainable — that claim was already retracted in §8.7 for a different reason, and this paper does not revive it.
 
 **One loose end it does not close:** their λ = 31°14′E = 31.233, while our inversion gives 31.293 for Cairo (0.06° ≈ 3.6 km ≈ 14 s of solar time). Dhuhr at minute precision cannot separate the two, so this is not a contradiction — but it means the paper does not identify ESA's coordinate table, only the city's mean position.
+
+**Their validation table does not arithmetically close, and the failure is
+diagnostic (`collab/qwen/`, QWEN-001).** The paper prints its 20 April 2015
+comparison row by row. For sunset it gives ESA **18:25:00** against its own
+computed **18:20:42.13**, and states the difference as **5 m 42.13 s**. The
+subtraction gives **+4 m 17.87 s** — later, not earlier, and 84 seconds smaller
+than printed. The error is wrong in **magnitude and sign**, on the one row where
+the paper's argument is strongest. Two consequences follow, and one of them is
+ours:
+
+1. The paper's validation table cannot be used as a check on ESA by anyone who
+   does not redo the arithmetic. What it can be used for is what
+   `scripts/bolbol_check.mjs` does instead: recompute ESA's six values from the
+   paper's own stated inputs (φ 30°03′N, λ 31°14′E, 2015-04-20, +2) and compare
+   those to the published times. Done that way, **6 of 6 match exactly**.
+2. The size and sign of the printed sunset discrepancy are the same as the
+   **1975 *tamkeen* convention** in §16: +5 min on Maghrib. If ESA's 2015
+   Maghrib really had been 4 m 18 s later than geometric sunset, the paper would
+   have been *right about the Authority* and merely wrong about subtraction. The
+   modern archive rules this out for 2022 onward (§12.4: the Maghrib residual
+   against the fitted model is zero within seconds), but the archive begins in
+   2022 and cannot speak to 2015. **Recorded as an open question, not a claim.**
+
+**A third internal inconsistency, also recorded rather than resolved.** The worked
+example that produces those numbers states its own inputs as *"when the sun under
+the horizon is taken at 18°, and the zenith angle is equal to 108°"* — that is
+**18° for both Fajr and Isha**, not 19.5/17.5. And indeed their computed
+Fajr **03:59:19.66** is the 18° value (our 18° recompute is 03:58:52); ESA's
+published 03:51 requires 19.5°. So the paper prints a table stating ESA's angles
+are 19.5/17.5 and then computes at 18/18 in the example meant to validate that
+table. It is not a witness to ESA's angles — only a witness to what people *say*
+about them. That distinction is the whole of §20.5.
 
 ## 16. The 1975 Al-Azhar article — the earliest Egyptian statement we have, and the angles were different
 
@@ -1268,7 +1325,9 @@ It also disposes of another assumption. IAC's 2001 article recommends **18° / 1
 
 Read together, the four sources settle one question and leave the other open.
 
-**Settled — the parameters are public and uncontested.** PrayTimes, the IAC article, the 2017 paper, and the IAC calculator all name **19.5° for Fajr and 17.5° for Isha** as the Egyptian convention. Our inversion recovered exactly those numbers from ESA's times alone. Any claim that the Authority's method is secret or unknown is false. It has been in a software table since the 2000s.
+**Settled — the numbers are public and unanimous.** PrayTimes, the IAC article, the IAC calculator, Mohamoud (2017), Bolbol (2015), and the IAC's signed 2015 statement all name **19.5° for Fajr and 17.5° for Isha** as the Egyptian convention. Our inversion recovered exactly those numbers from ESA's times alone, with no document in hand. Any claim that the Authority's method is secret or unknown is false. It has been in a software table since the 2000s.
+
+**Not settled, and never was — that these six texts are six witnesses.** Unanimity is not the same as corroboration. Not one of them cites an ESA document, an ESA page, or a computation against ESA output; the Authority's own saved pages contain no parameter statement at all; Bolbol's validation table is arithmetically wrong in magnitude and sign on its sunset row and computes its worked example at 18° while its own table says 19.5°; and the Fajr angle was **19°, not 19.5°**, in the 1975 Egyptian text they cannot have read. So the honest description of 19.5/17.5 is: **measured from the archive, and repeated by a convention census that has a single origin nobody in it names.** The ledger entry for this is D-005 in `collab/judge/DECISIONS.md`, and it exists because a card was built specifically to test the independence assumption rather than accept it.
 
 **Settled — none of them reproduces the Authority, and we can now say exactly why.** The strongest test is the IAC calculator, because it is the one source that publishes its coordinates, its elevation, and enough data to score. Against ESA it reaches 54-64 % exact. Against *our model of IAC* it reaches 100 % within a minute once elevation is applied. So the gap is (a) the elevation term ESA omits and (b) the choice of city point — two things that no published method table ever records. That is why "method = Egypt" in an app never means "matches Egypt".
 
@@ -1299,3 +1358,4 @@ Read together, the four sources settle one question and leave the other open.
 - **2026-12-16** — **Rebuilt the 2027 calendar from the model and shipped it.** `scripts/gen_2027_cairo.mjs` emits all 365 days of Cairo 2027 from the fitted coordinates, the two angles, Shafi Asr and the per-prayer rounding bias, with the summer-time window derived from the calendar (last Friday of April → last Thursday of October) rather than hardcoded. Output as `data/esa_2027_cairo.xlsx` (six sheets, including a colour-coded value-by-value comparison with the leaked table), `data/esa_2027_cairo.sql` (two tables plus a join view, 365 rows each, portable), and `data/esa_2027_cairo.json`. Score against the leaked Cairo block: **1,843/2,190 = 84.16 % exact, 2,190/2,190 = 100.00 % within ±1 min, 129 of 365 days perfect, largest difference anywhere 1 minute**, every mean offset inside ±0.08 min. Independently, the **imsakiyya block** (29 Ramadan days) scores **80.46 % exact / 100.00 % within ±1 min**, and the file's own margins are exact on **all 2,262 rows**: Fajr − Imsak = 20 min and Imsak − Suhoor = 120 min, matching the §14 Cairo 1447 print. Added as §19.7. Also established, for the record, that the **PDF renders correctly and only its embedded text layer is broken** (page 1 renders legibly at 200 dpi; its text layer reads `قسقسقسقسقسقس` for the header and fuses each row into `city + digits + M/D/YYYY`, and page 731's layer begins `Mghrb_MMghrb_HEsha_MEsha_H…`).
 - **2026-12-17** — **The decisive test became possible, and the answer is that the leaked table is the Authority's own 2027 calendar.** ESA opened 2027 for public browsing, so a full-year harvest was run (`--from=2027-01 --to=2027-12`: 365 dates, 28,470 values, zero empty days, 78 cities each; 2028-01-01 still returns nothing). The leaked table was then scored against those rows **with no model anywhere in between** (`scripts/leak_vs_esa_2027_all.mjs` → `data/leak_vs_esa_2027_all.txt`): **157,314 of 157,320 values identical = 100.00 % exact**, 157,320/157,320 within ±1 min, across **73 city blocks × 365 days**, with **every one of the six prayers at 100.00 %**. All six non-zero differences are **2027-01-01 in the column labelled `رى`** (+37 Fajr, +43 Sunrise, +27 Dhuhr, +12 Asr, +11 Maghrib, +16 Isha) — a single foreign row at the head of the شلاتين column; the remaining 364 days of that column are exact. This required defeating four independent traps, all now documented in §19.3: a meridian-less 12-hour clock whose half-day is implied by the prayer; **Dhuhr printing `01:xx` for `13:xx` under summer time**, which alone is worth 14 percentage points; OCR-mangled Arabic headers resolved by score under a global assignment rather than by string equality; and page-continuation debris blocks that must be recognised as debris rather than scored as cities. Two of the 75 blocks are that debris (`سيدي بر ي` with 3 surviving rows agreeing 18/18 with سيدى برانى, `شالتيى` with 1 row agreeing 6/6 with شلاتين) and are reported but excluded from the totals. Three ESA cities are absent from the PDF (`العلمين`, `المنصورة الجديدة`, `بورسعيد الجديدة سلام`) — the newest on the list, which dates the workbook. **Consequence for framing:** the **84.91 %** model figure is now a statement about *our reconstruction's* precision, not about the table's quality; the table is the Authority's own output. Restructured §19 into §19.1–§19.10 with the direct comparison as the headline and the model test demoted to the independent corroboration it is; corrected the §18.6 sentence that still described Egyptra as a useful future-date predictor, and the §19.4 histogram, which had been accumulated over a slightly different block set than the totals it shared a page with.
 - **2026-12-17** — **Checked whether the three clerical defects are upstream or introduced in transit.** Scored the Authority's own live 2027 blocks against each other: **الحمام and الفيوم are byte-identical across all 2,190 values of 2027**, while agreeing on under 8 % of values in 2022, 2024, 2025 and 2026 — so the duplication happened while the 2027 annual workbook was assembled, not in the PDF conversion. طابا (50.50 % against الفيوم) and بلطيم (46.48 % against المنصورة) are **not** clones but wrong-coordinate computations, matching §19.8. The conclusion sharpens §19.8: these defects are **in the Authority's published 2027 output**, so anyone scheduling from that table inherits them. `الجيزة` has no 2027 rows in the harvest, so Cairo-versus-Giza could not be included.
+- **2026-12-17** — **Separated the fitted angles from the documented ones, and demoted the "independent confirmation" claim.** `FINDINGS.md` §8.1 now states plainly that 19.5°/17.5° are *current* values and not constants of the method: the 1975 Al-Azhar article (§16) gives Fajr as **19°** with Isha already 17.5°, so the pair did not arrive together and the Fajr angle was revised at some unrecorded point between 1975 and 2015. It further records that the six sources which print 19.5/17.5 — PrayTimes, Bolbol 2015, Mohamoud 2017, the IAC article, the IAC calculator, and the IAC's signed statement of 2015-07-05 — are a **convention census, not six measurements**: none cites an ESA document or an ESA page, and a regex sweep of the Authority's own saved pages returns zero parameter statements. §15 gained two additions: Bolbol's sunset row is wrong in **magnitude and sign** (`18:25:00 − 18:20:42.13` is **+4 m 17.87 s**; the paper prints 5 m 42.13 s), and the worked example that produces the paper's numbers states its own input as **18°**, so the paper validating ESA at 19.5° computed at 18°. §20.6 was rewritten from "the parameters are public and uncontested" to "the numbers are public and unanimous; that is not the same as corroborated". **No reconstruction number changed** — only what may be claimed about where the angles come from. Ledger entries D-005 and D-006 in `collab/judge/DECISIONS.md`; card `collab/qwen/findings/QWEN-001-documentary-parameter-timeline.md`, scored 11/12.

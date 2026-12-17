@@ -80,12 +80,17 @@ That is the entire public output. Everything in this report was recovered from t
 - whether any safety margin is added,
 - any explanation of its Asr.
 
-The only official statements found in the whole investigation are:
+The only statements found in the whole investigation are **secondary sources** — not one of them is an Authority document, and the Authority's own saved pages contain no parameter statement at all. Six texts print the modern pair; they are:
 
 - **Bolbol et al. 2015** (Benha University, Faculty of Engineering at Shoubra), Table 1, lists "Egyptian General Authority of Survey" as **Fajr 19.5° / Isha 17.5°**, and says times are calculated from the city's mean latitude and longitude and "measured to the nearest minute" — but states no rounding rule (§11.1).
-- **Hussein Kamal al-Din, 1975**, *Majallat al-Buhuth al-Islamiyya* (Al-Azhar), vol. 1 no. 3, pp. 304–358, describes **"النتائج المصرية"** ("the Egyptian results") as using **k = 17.5° for Isha and k = 19° for Fajr**, rounded to the nearest minute, with a recommended five-minute safety margin (تمكين) — and says the Egyptian practice of the time was to **add five minutes to Maghrib and subtract five minutes from Sunrise** as a precaution. This is the documented ancestry of the "Egyptian calendar is a few minutes late for Maghrib" folklore — and §9 shows the modern site no longer does it.
+- **Mohamoud 2017**, Table 1.0, the same Egypt row at **19.5 / 17.5**, in a paper about East African capitals that contains no Egyptian data.
+- **The International Astronomical Center**, in a signed statement of 2015-07-05 with seventeen named signatories, puts it in plain Arabic: «فمصر تعتمد الزاوية 19.5» — *Egypt adopts the angle 19.5* (§20.2).
+- **PrayTimes.org** and the IAC's own online calculator repeat the pair without further justification (§20.3, §20.5).
+- **Hussein Kamal al-Din, 1975**, *Majallat al-Buhuth al-Islamiyya* (Al-Azhar), vol. 1 no. 3, pp. 304–358, describes **"النتائج المصرية"** ("the Egyptian results") as using **k = 17.5° for Isha and k = 19° for Fajr**, rounded to the nearest minute, with a recommended five-minute safety margin (تمكين) — and says the Egyptian practice of the time was to **add five minutes to Maghrib and subtract five minutes from Sunrise** as a precaution. It is the oldest item in this list and it is the one that disagrees.
 
 Note the discrepancy: 1975 says Fajr **19°**, 2015 says **19.5°**, and our inversion of the live data says **19.50°**. So the Egyptian convention is not a fixed eternal constant; it changed at some point between 1975 and 2015. That is itself a finding.
+
+The unanimity, though, is thinner than it looks. **These are six texts, not six measurements.** Not one cites an Authority document, an Authority page, or a computation checked against Authority output, and they are demonstrably not independent of one another — Bolbol assigns Umm al-Qura 19° where Mohamoud assigns it 18.5°, so they diverge on the row that did not come from the same place. Worse, Bolbol's own validation table does not arithmetically close: it prints sunset as 18:25:00 against a computed 18:20:42.13 and calls the difference 5 m 42.13 s, when the subtraction gives **+4 m 17.87 s** — wrong in size and in sign. And the worked example that produces those numbers states its input as **18°**, while the table above it claims 19.5° (§11.1). So 19.5° / 17.5° is something this report **measured** from the Authority's times, and something the literature **repeats**; it is not something the literature demonstrates. The distinction is recorded as D-005 in the project's decision ledger.
 
 ---
 
