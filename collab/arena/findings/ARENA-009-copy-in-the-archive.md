@@ -29,8 +29,9 @@ pm1_pct: 0.00
 
 ARENA-008 closed the mechanism question with "the archive cannot date generation". This card
 replaces that sentence with brackets obtained from a third party that was not me: the Internet
-Archive holds 53 captures of `praytimes.aspx`, each of which rendered one date's full 82-city
-grid. Fifty of them parse into a city/time table; two (2026-09-30, 2026-10-30) are empty pages,
+Archive holds 52 captures of `praytimes.aspx` under the exact URL this sweep lists (a 53rd
+carries a `utm_source` query string and is a different row in the CDX), each of which rendered
+one date's full city grid. Fifty of them parse into a city/time table; two (2026-09-30, 2026-10-30) are empty pages,
 and one (2023-07-13) was stored as a "Temporarily Offline" notice on the first fetch and as a
 real page on retry — the retry is what is recorded.
 
