@@ -19,6 +19,7 @@ Last updated: 2026-12-18
 | ARENA-005 | Arena | exhaustive transient hunt over 395 city-year blocks; the test §12.6 left behind | **11/12** | **promoted** — one instance, and it is the same one |
 | ARENA-006 | Arena | which 2027 page is right: per-city position fit, two copied rows, one longitude error | **11/12** | **promoted** — see §19.11, D-007 |
 | ARENA-007 | Arena | row-duplicate scan across 2022–2027; whole-row copying is a recurring class | **12/12** | **promoted** — see §19.12, D-009 |
+| QWEN-002 | Qwen | astronomy-free change-point scan; 788 DST, 74 candidates in 20 cities; 2023-05-03 / 2024-01-01 batches | **9/12** | **promoted in part** — 2024-01-01 16-city exit and منوف confirmed; May 3 is a 4-day excursion, sustained May 10; see D-010 |
 
 ## Open contradictions
 
@@ -49,6 +50,7 @@ number, so nothing is left standing against the record.
 | 2022 June transient, is it alone? | **one instance in 395 city-year blocks / 876 events.** The single hit is the known `منوف` 2022-06-03 event; 6 of the 8 near-misses are §12.2 wrong-coordinate cities, separated only by persistence | ARENA-005, §12.7 |
 | What a 100 % agreement means | **fidelity, not accuracy.** A digit-identical copied row is, value by value, what a correct row looks like. Two independent conversions agreed on 170,820 values and could not have caught it | D-007, §19.11 |
 | Row-duplicate defect class | **four row-spans in three distinct city-pairs across two products** — الحمام ≡ الفيوم 2027 (365 d), مرسى مطروح ≡ الاسكندرية Ramadan 1448 (29 d), كاترين ≡ الطور Q4 2023 (92 d) and Q4 2024 (91 d). Run-length detection is required; whole-year comparison sees only one. Raw HTML confirms the كاترين strips are Authority-served; boundaries exact | ARENA-007, §19.12, D-009 |
+| 2023 wrong-coordinate table: entry and exit | **14 cities toggle together**: wrong 3–6 May, normal 7–9 May, wrong again 10 May–31 Dec 2023; normal from **1 Jan 2024**. الحمام and طابا were already wrong (no May toggle). An astronomy-free change-point scan finds the 3 May entry and exact 16-city 1 Jan 2024 exit; its 14-day merge suppresses the 7 May reversal and 10 May return | QWEN-002, §12.2, §12.4, D-010 |
 | Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
 
 ## What is genuinely open
@@ -57,7 +59,10 @@ number, so nothing is left standing against the record.
    truth finer than a minute exists. §4a of `RESUME.md`.
 2. **The 2023 wrong-coordinate table** — does it correspond to a published
    gazetteer, or to projected/planned-town coordinates? Would explain why the
-   `الجديدة` new towns are over-represented in it.
+   `الجديدة` new towns are over-represented in it. Also open: why the wrong table
+   switched off for three days (7–9 May 2023) and returned on 10 May. QWEN-002's
+   14-day merge hid the reversal; D-010 requires reporting entry, reversal and
+   lasting onset separately.
 3. **Geodetic station list.** The recovered longitudes are systematically east
    of city centres. If the Authority's survey-point list can be obtained, the
    recovery could be confirmed against names rather than fitted numbers.

@@ -507,6 +507,88 @@ compute the longest identical run over all city-pairs, not just whole-year equal
 
 ---
 
+## QWEN-002 — promoted in part, 9/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** The astronomy-free change-point scan itself, and the parts of
+its output that survive raw-archive checking. The card treats each city's six columns
+as a pure time series — no solar formula, no coordinates, no angles — removes the
+DST jumps, fits a robust four-harmonic baseline, and tests 14-day window steps with a
+45-day persistence gate. It runs as written: `q2_changepoints.py` prints
+`events: 74 | DST: 788 | shared dates(>=5): 2`, and `q2_verify.py` prints
+`verified 74 events`. The export has only provider `esa_daily` (144,953 rows, 82
+cities), so the missing provider filter is harmless.
+
+The robust result is the **2024-01-01 exit**: **16 cities** step back to their modern
+coordinates together on that date, with raw one-day jumps from ±8 to ±17 min and
+mixed signs. Those 16 are exactly the 16 cities §12.2 lists as carrying the wrong
+table through May–December 2023. A national parameter change would move every city
+on the same date, with one sign and similar size; this does neither. The scan is a
+second, formula-free confirmation of the 2024-01-01 fix and of the confinement of
+the defect to the §12.2 set. It also independently recovers the **June 2022 `منوف`
+excursion**, dating it **2022-06-01** — the first perturbed day of the 06-01…06-05
+window; §12.7's sentinel sweep reports 2022-06-03, the swept peak. That is the same
+event under two date conventions, not a contradiction.
+
+**What is not promoted: the reading of May 2023.** The card's headline reads the two
+multi-city dates as the Authority "correcting the wrong-coordinate cities of section
+12.2 in two passes." The raw archive says the opposite for May and says the event is
+not a single break. Exactly **14 of the 16** May–December defect cities toggle
+together:
+
+| date | state of the 14 togglers | evidence |
+|---|---|---|
+| 2023-05-03 | wrong table | raw jumps +8…+16 min in some cities, −15…−18 min in others |
+| 2023-05-07 | back to normal | raw jumps reverse the 03 May sign and return to the pre-May trend |
+| 2023-05-10 | wrong table again, held through 2023-12-31 | raw jumps repeat the 03 May direction |
+
+The other two May–December defect cities, `الحمام` and `طابا`, were already on their
+wrong coordinates before May and do not toggle; `راس غارب` was wrong only in
+January–April 2023; `منوف` only in June 2022. The raw served HTML pages for 02–11 May
+2023 confirm the values, so this is Authority output and not a scrape artifact.
+May 2023 is therefore a **regression**, not a correction: the wrong table enters for
+four days, is withdrawn for three, and returns for the rest of the year. The sustained
+defect starts **2023-05-10**, not 2023-05-03.
+
+**The 14-day merge is what hid the reversal.** Qwen merges candidates within `W=14`
+days into the earlier candidate. For the 12 togglers already flagged on 03 May, the
+07 May reversal and the 10 May return fall inside that window and are discarded. The
+two togglers not flagged on 03 May (`العاصمة الادارية الجديدة`, `توشكي الجديدة`)
+surface on 10 May — alongside two false positives, `الصالحية الجديدة` and `الفشن
+الجديدة` — which is why the card reports a 10 May batch of four instead of the true
+14-city return. The 03 May count of 12 is likewise 9 of the large-jump cities plus 3
+smaller togglers. The event list is an artifact of the merge rule as much as of the
+data.
+
+**Other evidence failures, not merely prose.** The card says the 20 event cities are
+"the section-12.2 defect set plus `منوف`". It is not: §12.2 already contains `منوف`;
+the scan's 20 include **three cities outside §12.2** (`الصالحية الجديدة`, `الفشن
+الجديدة`, `شرم الشيخ`) and omit `راس غارب`. There are **62** cities with no scan
+event, not "~58". More importantly, the 74 events are presented as level shifts without
+separating coordinate batches from smoother noise: **44 of 74 have a maximum raw
+one-day jump of ≤1 min, and 8 have raw jump 0** (including the card's `شرم الشيخ`
+event of 2023-06-11). Those are not coordinate corrections of the size §12.2
+describes. The promoted result is the 16-city 2024-01-01 batch, the 14-city May
+sequence, and the `منوف` transient — not the 74-event total as a defect count.
+
+**Score.** R1 passes. **E1 is 1**, not 2: the script and output are named and the
+numbers are reproducible, but the event-set description, the city denominator and the
+"74 level shifts" framing misstate the sample. F1 is 2 (three named falsifiers). S1
+is 2 (`## Interpretation (marked separate, S1)` is visibly separate from the
+measurement). I1 is 2 (a statistical change-point method with no astronomy, distinct
+from the judge's solar coordinate fitting). C1 is 2: if right, the card would add a
+dated two-pass mechanism for §12.2; corrected, its measurement still supplies the
+exact 2024-01-01 exit and the independent `منوف` detection. **9/12**.
+
+**What changes in the record.** `FINDINGS.md` §12.2 now states the three-switch May
+sequence (wrong 3–6 May, normal 7–9 May, wrong from 10 May through 31 December) and
+dates the Jan 2024 fix to 1 January; §12.4 carries the same correction; §12.6 notes
+the independent astronomy-free date 2022-06-01 for the `منوف` excursion. **D-010**
+records the merge rule. No reconstruction number or shipped deliverable changed.
+
+---
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -585,3 +667,16 @@ prediction for that pair's separation, not just whole-year exact matches. A pair
 whose fitted positions are close enough to round identically (العاشر من رمضان/بدر at
 19.6 km, 261 days/yr; المحلة الكبري/كفر الشيخ at 14.4 km, 291 days/yr) is an innocent
 tie, not a defect; the model prediction per pair is the discriminator.
+
+**D-010 — Do not merge across a reversal in a change-point scan.** QWEN-002's
+14-day merge window collapsed a three-switch May 2023 sequence into one 3 May
+event: 14 cities entered the wrong-coordinate table on 3 May, returned to the
+normal table on 7 May, and re-entered the wrong table on 10 May for the rest of
+the year. The first entry and the lasting break are different events. A change-point
+scanner must report entry, reversal and lasting onset separately (or refuse to merge
+candidates across opposite-sign residuals), and must print raw one-day jumps
+alongside smoothed steps. Consequence: `FINDINGS.md` §12.2 dates the regression to
+3–6 May and from 10 May, with 7–9 May normal; the 3 May event alone is not the start
+of the eight-month defect. The same rule applies to any future scan of the archive:
+a short excursion passing the persistence gate is not a durable regime change, and a
+durable change may begin after a transient that the merge discarded.
