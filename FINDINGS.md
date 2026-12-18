@@ -1001,6 +1001,8 @@ It matters because it is the **only Egyptian source found that uses ESA's own vo
 
 **Its one limit:** the worked numerical examples are for **Riyadh in 1975** (φ 24.6° N, λ 46.7° E, Saudi zone meridian 45° E, `فط = −1.7° = −6.8 min`), not for an Egyptian city. So it limits no numeric test against Egypt — its value is documentary, not computational.
 
+**Read off the page, not the text layer (2026-12-18).** The 58-page scan carries a text layer only on pages 1, 2 and 58; the article body is image. Rendering **PDF page 29 (journal p. 329 / 1375)** and reading the glyphs directly confirms the transcription: under «ملاحظات», item ٢ prints **«جاـ١٩°»** for Fajr — bare ١٩, with no half-degree mark — beside «جاـ١٧,٥°» for the shafaq and «جاـ١٨°» for the general value. The five-minute margin is item ١ on the same page. Neither the 19° → 19.5° change nor the dropping of the five minutes carries any explanation in the documents we hold; both remain open.
+
 ---
 
 ## 17. The Facebook prayer cards — five cities, a third confirmation, and the first true out-of-sample day

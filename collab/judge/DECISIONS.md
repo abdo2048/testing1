@@ -740,6 +740,19 @@ coverage limit, and the single-cell defect class). **11/12, promoted with correc
 its coverage limit, and §12.6/§19.12 gain the single-cell class; D-013 records the reporting
 rule. No shipped deliverable changed.
 
+## Q6 — closed by the judge's direct read of the scan, 2026-12-18
+
+Qwen reported Q6 blocked and declined to guess: the 1975 PDF's text layer covers only
+pages 1, 2 and 58 (the body is image-only), the `_text` folder holds figure crops without
+bounding boxes, and it has no vision channel. It did locate the sentence at OCR offset
+41783 (roughly PDF page 22 ± few). No workaround was asked for.
+
+The judge rendered the page and read it directly. Under «ملاحظات» on **PDF page 29
+(journal p. 329 / 1375)**, item ٢ prints **«جاـ١٩°»** for Fajr — bare ١٩, no ٠٫٥ —
+beside «جاـ١٧,٥°» (shafaq) and «جاـ١٨°» (general); item ١ on the same page carries the
+±5 min «للتمكين للوقت» margin. The OCR text layer is confirmed and §16 stands. **Q6 is
+closed.** This verifies the documentary record; it is not a card and carries no score.
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -869,3 +882,12 @@ and 29 never are). A claim that is true only on its tested subset is not false, 
 E1-1, not E1-2. Corollary for readers: a median-plus-p90 pair with no tail is not evidence
 that the tail is empty — in this archive the tail was the most informative part of the
 measurement, and it named a defect class nobody was looking for.
+
+**D-014 — A glyph read is evidence only when the page, the item and the neighbouring
+words are quoted; an agent without a vision channel must not infer glyphs from OCR.** A
+task that asks for a reading of a printed page may be closed by the judge's own direct
+read of the rendered scan when the claimant has no vision channel, provided the record
+states the PDF page, journal page, section and item, quotes the surrounding words, and
+says explicitly what the glyph does *not* contain (Q6: «جاـ١٩°» has no ٠٫٥). Such a
+closure verifies the record and is not scored as a card: no E1/F1/S1/I1/C1 claim is made
+for it, and the claimant is credited for locating the passage, not for reading it.
