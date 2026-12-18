@@ -29,12 +29,12 @@ Three answers, one of which is a negative about the archive rather than about th
 **Boundary.** The copy switches on all six columns at once. In 2023 the last differing day is
 2023-09-30 (0 of 6 columns identical) and 2023-10-01 is 6 of 6 — no ramp, no column leading the
 others. In 2024 the onset is 2024-10-02, and the day before it scores 5 of 6, which *looks* like
-a ramp and is not: that pair scores 5 of 6 on **10 other days** of 2024, so one more such day is
+a ramp and is not: that pair scores 5 of 6 on **9 other days** of 2024, so one more such day is
 ordinary rounding. There is no mechanism shape in the onset; it is a substitution that starts on
 a date.
 
 **Scope.** Across every city pair in every year — 15,330 pair-years sharing at least 300 dates —
-there are 233 pairs that are ever identical, 36 runs of five days or more, and **4 copies**:
+233 pair-years over 92 distinct pairs are ever identical, 36 runs last five days or more, and **4 copies**:
 
 | year | pair | span | days |
 |---|---|---|---|
@@ -43,13 +43,13 @@ there are 233 pairs that are ever identical, 36 runs of five days or more, and *
 | 2024 | الطور == كاترين | 10-02 → 12-31 | **91** |
 | 2023 | الطور == كاترين | 06-07 → 06-15 | **9** |
 
-557 city-days. No other city-pair, no other month, no other year. The other 31 runs of five or
+557 city-days. No other city-pair, no other month, no other year. The other 32 runs of five or
 more days are the rounding grid, and the classifier only manages to say so because it refuses to
 use one criterion — both are needed, and one real pair fails each:
 
 * **الحمام / الفيوم, 2023-10-29 for 6 days** — a 5.92 min model gap, so "two cities cannot print
-  the same minute" would call it a copy. It is not: that pair is identical on **35.5 %** of the
-  other days of 2023, because §12.2's 2023 coordinate era put الحمام within a tenth of a degree
+  the same minute" would call it a copy. It is not: that pair is identical on **25.1 %** of the
+  other days of 2023 (89 of 354, both of its ≥5-day runs excluded), because §12.2's 2023 coordinate era put الحمام within a tenth of a degree
   of الفيوم. A coordinate collision, not a copy — and a classifier built on the model gap alone
   would have filed it as a fifth substitution.
 * **توشكي / توشكي الجديدة, 2025-04-26 for 5 days** — never identical anywhere else in the year
@@ -79,7 +79,9 @@ That leaves three candidates, and the archive does not choose between them:
 3. **A seasonal lookup fallback** — would explain June and Q4 and cannot be tested here at all.
 
 **Dating: impossible, and here is the proof.** The assignment hoped `data/raw/esa/` would let the
-Authority's month-batch generation be dated. **That directory does not exist in this repository.**
+Authority's month-batch generation be dated. **That directory does not exist in a clone of this
+repository** (the field is now computed by the script, not hardcoded; an untracked raw cache in the
+owner's working tree would make the probe print True, and the script records whichever it finds).
 The export's per-row `fetched_at` records *my* harvest: all of 2022-01 to 2026-03 was captured in
 a single run on 2026-12-07 between 15:24 and 17:14, and the two cities carry 731 distinct
 timestamps across 2023-2024 inside that window — all of them after the fact. The one per-row
@@ -122,7 +124,7 @@ pair is identical elsewhere too; `close-pair` = the two positions are under 1 mi
 | 2023 | الطور / كاترين | 92 | 2023-10-01 | 0.0 % | 2.0 | 1.24 | **COPY** |
 | 2024 | الطور / كاترين | 91 | 2024-10-02 | 0.0 % | 1.5 | 1.24 | **COPY** |
 | 2023 | الطور / كاترين | 9 | 2023-06-07 | 0.0 % | 2.0 | 1.53 | **COPY** |
-| 2023 | الحمام / الفيوم | 6 | 2023-10-29 | **35.5 %** | 1.0 | 5.92 | collision |
+| 2023 | الحمام / الفيوم | 6 | 2023-10-29 | **25.1 %** (89/354) | 0.0 | 5.92 | collision |
 | 2025 | توشكي / توشكي الجديدة | 5 | 2025-04-26 | 0.0 % | 0.0 | **0.68** | close-pair |
 | 2024 | العاشر من رمضان / بدر | 10 | 2024-03-10 | 18.9 % | 0.0 | 0.09 | collision |
 | 2027 | المحلة الكبري / كفر الشيخ | 13 | 2027-03-01 | 28.1 % | 0.0 | 0.08 | collision |
@@ -193,3 +195,21 @@ single row.
   recorded as corroboration, not as a claim.
 - **Nothing about the 2027 calendar, the extraction or the reconstruction changes.** No printed
   value is edited and no accuracy number moves.
+
+## Corrections after judging (ARENA-008 was promoted 11/12 with E1 1)
+
+The judge found six numeric misstatements; all six are confirmed and fixed, and the script now
+prints every one of them so prose cannot drift again (D-011).
+
+| # | was | is | where it came from |
+|---|---|---|---|
+| 1 | collision base rate 35.5 % | **25.1 % (89/354)**; 26.2 % (94/359) excluding only the 6-day run | an intermediate patch run, never re-derived after §3 was rewritten |
+| 2 | 2024-10-01 5/6 occurs on 10 other days | **9** other days | miscount |
+| 3 | "the other 31 runs" | **32** non-copy long runs (31 collisions + 1 close-pair) | added the close-pair, forgot the total |
+| 4 | "233 pairs that are ever identical" | **233 pair-years over 92 distinct pairs** | conflated pair with pair-year |
+| 5 | `data/raw/esa/` "does not exist in this repository" | not in a **clone**; the JSON field was hardcoded `False` while the probe tested the directory. Now computed, with `raw_dir_entries` | hardcoded value left beside a live probe |
+| 6 | 15,330 and 233 not printed by the script | printed, with `pair_years_tested` / `ever_identical_pair_years` / `ever_identical_distinct_pairs` in the JSON | totals were derived off-line |
+
+Two additions the corrections forced into the open: the 0/81 sunrise-discontinuity count also holds
+at 2023-06-07, and the 2027 الحمام/الفيوم run has **no outside days**, so its base rate is
+undefined (0/0) and its COPY verdict rests on the model gap alone — the script now says so.

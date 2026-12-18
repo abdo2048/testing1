@@ -202,6 +202,8 @@ def main():
     print("   era-shifted cities of §12.2 for which a clean-era model gap is the wrong ruler.")
     rows = []
     hist = collections.Counter()
+    tested = 0
+    ever_py, ever_pairs, ever_distinct = 0, set(), set()
     for y in sorted({y for c in ser for y in ser[c]}):
         cities = {c: ser[c][y] for c in ser if y in ser[c] and len(ser[c][y]) >= 300}
         keys = sorted(cities)
@@ -211,7 +213,12 @@ def main():
                 common = sorted(cities[x].keys() & cities[z].keys())
                 if len(common) < 300:
                     continue
+                tested += 1
                 same = [d for d in common if cities[x][d] == cities[z][d]]
+                if same:
+                    ever_py += 1
+                    ever_pairs.add((y, x, z))
+                    ever_distinct.add((x, z))
                 hist[min(len(same), 50) if len(same) == len(common) else 0] += 0  # placeholder
                 n0, start0 = longest_run(cities[x], cities[z])
                 if n0 < 1:
@@ -245,27 +252,36 @@ def main():
                         verdict = "close-pair"    # the two positions are <1 min apart anyway
                     rows.append({"year": y, "a": x, "b": z, "run": n, "start": start,
                                  "end": end, "base_rate": round(rate, 4),
+                                 "base_identical_days": base_ident,
+                                 "base_denominator": len(outside),
                                  "model_gap_rms": round(gap, 3),
                                  "local_gap_min": round(local_gap, 2), "verdict": verdict})
     rows.sort(key=lambda r: -r["run"])
     print("   COPY = base rate <= 5%% AND the two positions are >=1 min apart; neither alone is")
     print("   enough, and one real pair fails each criterion (see below).")
+    print("   pair-years tested: %d   ever identical: %d pair-years over %d distinct pairs"
+          % (tested, ever_py, len(ever_distinct)))
     print("   %d runs of >= 5 days; %d COPY, %d collision, %d close-pair"
           % (len(rows), sum(1 for r in rows if r["verdict"] == "COPY"),
              sum(1 for r in rows if r["verdict"] == "collision"),
              sum(1 for r in rows if r["verdict"] == "close-pair")))
-    print("   %-6s %-16s %-16s %5s %-11s %9s %8s %9s  %s"
+    print("   %-6s %-16s %-16s %5s %-11s %10s %8s %9s  %s"
           % ("year", "a", "b", "run", "start", "base_rate", "local", "gap_rms", "verdict"))
     for r in rows:
-        print("   %-6s %-16s %-16s %5d %-11s %8.1f%% %8.1f %9.2f  %s"
+        print("   %-6s %-16s %-16s %5d %-11s %4d/%-4d %8.1f %9.2f  %s"
               % (r["year"], r["a"][:16], r["b"][:16], r["run"], r["start"],
-                 100 * r["base_rate"], r["local_gap_min"], r["model_gap_rms"], r["verdict"]))
+                 r["base_identical_days"], r["base_denominator"],
+                 r["local_gap_min"], r["model_gap_rms"], r["verdict"]))
     copies = [r for r in rows if r["verdict"] == "COPY"]
-    print("\n   COPY-class runs: %d" % len(copies))
+    print("\n   COPY-class runs: %d; non-copy long runs: %d (D-011: quote both)"
+          % (len(copies), len(rows) - len(copies)))
     for r in copies:
         print("      %s  %-16s == %-16s  %3d days from %s   base rate %.1f%%"
               % (r["year"], r["a"][:16], r["b"][:16], r["run"], r["start"],
                  100 * r["base_rate"]))
+    report["pair_years_tested"] = tested
+    report["ever_identical_pair_years"] = ever_py
+    report["ever_identical_distinct_pairs"] = len(ever_distinct)
     report["runs"] = rows
     report["run_length_histogram"] = dict(hist)
     print("   run-length histogram over every pair-year, capped at 50: %s"
@@ -302,7 +318,11 @@ def main():
 
     # ---------------------------------------------------------------- 5. dating
     print("\n5. CAN THE AUTHORITY'S GENERATION BE DATED FROM THIS REPO?")
-    print("   data/raw/esa/ present: %s" % os.path.isdir(os.path.join(ROOT, "data", "raw", "esa")))
+    raw_dir = os.path.join(ROOT, "data", "raw", "esa")
+    raw_present = os.path.isdir(raw_dir)
+    raw_entries = sorted(os.listdir(raw_dir))[:5] if raw_present else []
+    print("   data/raw/esa/ present: %s%s" % (raw_present,
+          ("  first entries: %s" % raw_entries) if raw_present else ""))
     with gzip.open(RUNS, "rt", encoding="utf-8") as fh:
         runs = list(csv.DictReader(fh))
     print("   harvest runs recorded: %d" % len(runs))
@@ -330,7 +350,8 @@ def main():
     print("   city_label on the copied rows: %r (الطور) vs %r (كاترين)"
           % (meta[(PAIR[0], "2024-10-02")]["city_label"],
              meta[(PAIR[1], "2024-10-02")]["city_label"]))
-    report["dating"] = {"raw_dir_present": False, "runs": len(runs),
+    report["dating"] = {"raw_dir_present": raw_present,
+                        "raw_dir_entries": raw_entries, "runs": len(runs),
                         "fetched_at_distinct": len(fa), "fetched_at_first": fa[0],
                         "fetched_at_last": fa[-1],
                         "distinct_fetched_at_2023_2024": len(fa),

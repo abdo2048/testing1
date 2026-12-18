@@ -1,0 +1,1265 @@
+{
+ "policy": "A9 - the Q4 copy as the Authority served it: sweep every Wayback capture of",
+ "captures": [
+  {
+   "capture_ts": "20220305142233",
+   "rendered_date": "2022-03-05",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 0,
+   "el_tor": [
+    282,
+    366,
+    717,
+    918,
+    1068,
+    1144
+   ],
+   "katherine": [
+    280,
+    365,
+    716,
+    917,
+    1067,
+    1143
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20220319233637",
+   "rendered_date": "2022-03-20",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 0,
+   "el_tor": [
+    265,
+    350,
+    713,
+    920,
+    1077,
+    1153
+   ],
+   "katherine": [
+    263,
+    349,
+    712,
+    919,
+    1076,
+    1152
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20220320194004",
+   "rendered_date": "2022-03-20",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 0,
+   "el_tor": [
+    265,
+    350,
+    713,
+    920,
+    1077,
+    1153
+   ],
+   "katherine": [
+    263,
+    349,
+    712,
+    919,
+    1076,
+    1152
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20220325054249",
+   "rendered_date": "2022-03-25",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 0,
+   "el_tor": [
+    258,
+    344,
+    711,
+    920,
+    1079,
+    1156
+   ],
+   "katherine": [
+    257,
+    343,
+    710,
+    919,
+    1078,
+    1155
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20220401215308",
+   "rendered_date": "2022-04-01",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 0,
+   "el_tor": [
+    250,
+    336,
+    709,
+    920,
+    1083,
+    1160
+   ],
+   "katherine": [
+    248,
+    335,
+    708,
+    919,
+    1082,
+    1160
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20220404104829",
+   "rendered_date": "2022-04-04",
+   "rows": 80,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 1,
+   "el_tor": [
+    246,
+    333,
+    708,
+    920,
+    1085,
+    1162
+   ],
+   "katherine": [
+    244,
+    331,
+    707,
+    919,
+    1084,
+    1162
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230304120953",
+   "rendered_date": "2023-03-04",
+   "rows": 81,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    283,
+    367,
+    717,
+    918,
+    1067,
+    1143
+   ],
+   "katherine": [
+    281,
+    366,
+    716,
+    916,
+    1066,
+    1142
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230305215105",
+   "rendered_date": "2023-03-05",
+   "rows": 81,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    282,
+    366,
+    717,
+    918,
+    1068,
+    1144
+   ],
+   "katherine": [
+    280,
+    365,
+    716,
+    917,
+    1067,
+    1143
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230305215612",
+   "rendered_date": "2023-03-05",
+   "rows": 81,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    282,
+    366,
+    717,
+    918,
+    1068,
+    1144
+   ],
+   "katherine": [
+    280,
+    365,
+    716,
+    917,
+    1067,
+    1143
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230321225202",
+   "rendered_date": "2023-03-22",
+   "rows": 81,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    262,
+    347,
+    712,
+    920,
+    1078,
+    1154
+   ],
+   "katherine": [
+    261,
+    346,
+    711,
+    919,
+    1077,
+    1153
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230323124316",
+   "rendered_date": "2023-03-23",
+   "rows": 81,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    261,
+    346,
+    712,
+    920,
+    1078,
+    1154
+   ],
+   "katherine": [
+    260,
+    345,
+    711,
+    919,
+    1077,
+    1153
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230530120012",
+   "rendered_date": "2023-05-30",
+   "rows": 82,
+   "pair_identical": false,
+   "page_rows": 80,
+   "page_equal_export": 80,
+   "el_tor": [
+    249,
+    349,
+    763,
+    975,
+    1177,
+    1266
+   ],
+   "katherine": [
+    247,
+    347,
+    762,
+    975,
+    1177,
+    1266
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20230713111409",
+   "rendered_date": "2023-07-13",
+   "rows": 82,
+   "pair_identical": false,
+   "page_rows": 80,
+   "page_equal_export": 80,
+   "el_tor": [
+    257,
+    357,
+    771,
+    983,
+    1185,
+    1274
+   ],
+   "katherine": [
+    254,
+    355,
+    770,
+    983,
+    1185,
+    1274
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20231206150803",
+   "rendered_date": "2023-12-06",
+   "rows": 82,
+   "pair_identical": true,
+   "page_rows": 80,
+   "page_equal_export": 80,
+   "el_tor": [
+    293,
+    383,
+    696,
+    870,
+    1009,
+    1090
+   ],
+   "katherine": [
+    293,
+    383,
+    696,
+    870,
+    1009,
+    1090
+   ],
+   "window": "Q4-2023-copy"
+  },
+  {
+   "capture_ts": "20240128165354",
+   "rendered_date": "2024-01-28",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    307,
+    395,
+    718,
+    901,
+    1042,
+    1121
+   ],
+   "katherine": [
+    306,
+    394,
+    717,
+    899,
+    1040,
+    1119
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240524045552",
+   "rendered_date": "2024-05-24",
+   "rows": 80,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    252,
+    351,
+    762,
+    975,
+    1174,
+    1262
+   ],
+   "katherine": [
+    250,
+    350,
+    761,
+    974,
+    1173,
+    1261
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240723170058",
+   "rendered_date": "2024-07-23",
+   "rows": 80,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    265,
+    363,
+    772,
+    985,
+    1181,
+    1268
+   ],
+   "katherine": [
+    262,
+    361,
+    771,
+    984,
+    1181,
+    1268
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240811123634",
+   "rendered_date": "2024-08-11",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    280,
+    373,
+    771,
+    984,
+    1168,
+    1250
+   ],
+   "katherine": [
+    278,
+    371,
+    770,
+    984,
+    1167,
+    1250
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240818190707",
+   "rendered_date": "2024-08-18",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    286,
+    377,
+    769,
+    983,
+    1162,
+    1242
+   ],
+   "katherine": [
+    284,
+    375,
+    768,
+    982,
+    1161,
+    1242
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240819192528",
+   "rendered_date": "2024-08-19",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    286,
+    377,
+    769,
+    983,
+    1161,
+    1241
+   ],
+   "katherine": [
+    284,
+    376,
+    768,
+    982,
+    1160,
+    1241
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240820182432",
+   "rendered_date": "2024-08-20",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    287,
+    378,
+    769,
+    982,
+    1160,
+    1240
+   ],
+   "katherine": [
+    285,
+    376,
+    768,
+    982,
+    1159,
+    1240
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240911010359",
+   "rendered_date": "2024-09-12",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    303,
+    389,
+    762,
+    972,
+    1134,
+    1211
+   ],
+   "katherine": [
+    301,
+    388,
+    761,
+    971,
+    1133,
+    1210
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240912060418",
+   "rendered_date": "2024-09-12",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    303,
+    389,
+    762,
+    972,
+    1134,
+    1211
+   ],
+   "katherine": [
+    301,
+    388,
+    761,
+    971,
+    1133,
+    1210
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240923211340",
+   "rendered_date": "2024-09-24",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    310,
+    395,
+    758,
+    964,
+    1120,
+    1196
+   ],
+   "katherine": [
+    308,
+    394,
+    756,
+    963,
+    1119,
+    1195
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20240926141625",
+   "rendered_date": "2024-09-26",
+   "rows": 79,
+   "pair_identical": false,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    311,
+    396,
+    757,
+    962,
+    1118,
+    1193
+   ],
+   "katherine": [
+    309,
+    395,
+    756,
+    961,
+    1116,
+    1192
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20241007102640",
+   "rendered_date": "2024-10-07",
+   "rows": 79,
+   "pair_identical": true,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    316,
+    401,
+    753,
+    954,
+    1105,
+    1181
+   ],
+   "katherine": [
+    316,
+    401,
+    753,
+    954,
+    1105,
+    1181
+   ],
+   "window": "Q4-2024-copy"
+  },
+  {
+   "capture_ts": "20241202165332",
+   "rendered_date": "2024-12-02",
+   "rows": 79,
+   "pair_identical": true,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    290,
+    380,
+    695,
+    870,
+    1009,
+    1090
+   ],
+   "katherine": [
+    290,
+    380,
+    695,
+    870,
+    1009,
+    1090
+   ],
+   "window": "Q4-2024-copy"
+  },
+  {
+   "capture_ts": "20241213130423",
+   "rendered_date": "2024-12-13",
+   "rows": 79,
+   "pair_identical": true,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    297,
+    388,
+    700,
+    872,
+    1011,
+    1092
+   ],
+   "katherine": [
+    297,
+    388,
+    700,
+    872,
+    1011,
+    1092
+   ],
+   "window": "Q4-2024-copy"
+  },
+  {
+   "capture_ts": "20241214172611",
+   "rendered_date": "2024-12-14",
+   "rows": 79,
+   "pair_identical": true,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    298,
+    389,
+    700,
+    872,
+    1011,
+    1093
+   ],
+   "katherine": [
+    298,
+    389,
+    700,
+    872,
+    1011,
+    1093
+   ],
+   "window": "Q4-2024-copy"
+  },
+  {
+   "capture_ts": "20241216192210",
+   "rendered_date": "2024-12-16",
+   "rows": 79,
+   "pair_identical": true,
+   "page_rows": 79,
+   "page_equal_export": 79,
+   "el_tor": [
+    299,
+    390,
+    701,
+    873,
+    1012,
+    1093
+   ],
+   "katherine": [
+    299,
+    390,
+    701,
+    873,
+    1012,
+    1093
+   ],
+   "window": "Q4-2024-copy"
+  },
+  {
+   "capture_ts": "20250108133840",
+   "rendered_date": "2025-01-08",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    308,
+    399,
+    712,
+    887,
+    1026,
+    1107
+   ],
+   "katherine": [
+    307,
+    398,
+    711,
+    885,
+    1024,
+    1105
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250109232250",
+   "rendered_date": "2025-01-10",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    309,
+    399,
+    713,
+    888,
+    1028,
+    1108
+   ],
+   "katherine": [
+    308,
+    398,
+    712,
+    886,
+    1026,
+    1107
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250212014735",
+   "rendered_date": "2025-02-12",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    299,
+    386,
+    720,
+    910,
+    1054,
+    1131
+   ],
+   "katherine": [
+    298,
+    385,
+    718,
+    909,
+    1052,
+    1130
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250429152533",
+   "rendered_date": "2025-04-29",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    275,
+    367,
+    763,
+    977,
+    1159,
+    1241
+   ],
+   "katherine": [
+    273,
+    365,
+    762,
+    976,
+    1158,
+    1241
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250503190529",
+   "rendered_date": "2025-05-03",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    270,
+    364,
+    762,
+    976,
+    1162,
+    1244
+   ],
+   "katherine": [
+    268,
+    362,
+    761,
+    975,
+    1161,
+    1244
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250705181836",
+   "rendered_date": "2025-07-05",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    252,
+    354,
+    770,
+    981,
+    1186,
+    1276
+   ],
+   "katherine": [
+    249,
+    352,
+    769,
+    981,
+    1186,
+    1276
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250715145746",
+   "rendered_date": "2025-07-15",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    259,
+    358,
+    772,
+    984,
+    1184,
+    1272
+   ],
+   "katherine": [
+    256,
+    356,
+    770,
+    983,
+    1184,
+    1272
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250818063124",
+   "rendered_date": "2025-08-18",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    286,
+    377,
+    769,
+    983,
+    1161,
+    1242
+   ],
+   "katherine": [
+    284,
+    375,
+    768,
+    982,
+    1161,
+    1241
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250912073446",
+   "rendered_date": "2025-09-12",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    303,
+    389,
+    762,
+    972,
+    1134,
+    1211
+   ],
+   "katherine": [
+    301,
+    388,
+    760,
+    971,
+    1133,
+    1210
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20250929105515",
+   "rendered_date": "2025-09-12",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    303,
+    389,
+    762,
+    972,
+    1134,
+    1211
+   ],
+   "katherine": [
+    301,
+    388,
+    760,
+    971,
+    1133,
+    1210
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20251112044117",
+   "rendered_date": "2025-11-12",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    277,
+    365,
+    690,
+    873,
+    1014,
+    1092
+   ],
+   "katherine": [
+    276,
+    364,
+    688,
+    871,
+    1012,
+    1091
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20251114093854",
+   "rendered_date": "2025-11-14",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    279,
+    367,
+    690,
+    872,
+    1013,
+    1092
+   ],
+   "katherine": [
+    278,
+    366,
+    689,
+    870,
+    1011,
+    1090
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20251117134301",
+   "rendered_date": "2025-11-17",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    281,
+    369,
+    690,
+    871,
+    1012,
+    1091
+   ],
+   "katherine": [
+    280,
+    368,
+    689,
+    869,
+    1010,
+    1089
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20251130121344",
+   "rendered_date": "2025-11-30",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    289,
+    379,
+    694,
+    870,
+    1009,
+    1090
+   ],
+   "katherine": [
+    288,
+    379,
+    693,
+    868,
+    1007,
+    1088
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20251223104243",
+   "rendered_date": "2025-12-23",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    303,
+    394,
+    705,
+    876,
+    1015,
+    1097
+   ],
+   "katherine": [
+    302,
+    394,
+    703,
+    874,
+    1013,
+    1095
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20260211010134",
+   "rendered_date": "2026-02-11",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    300,
+    387,
+    720,
+    910,
+    1053,
+    1130
+   ],
+   "katherine": [
+    299,
+    386,
+    718,
+    908,
+    1051,
+    1129
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20260320015108",
+   "rendered_date": "2026-03-20",
+   "rows": 77,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 77,
+   "el_tor": [
+    264,
+    350,
+    713,
+    920,
+    1077,
+    1153
+   ],
+   "katherine": [
+    263,
+    348,
+    712,
+    919,
+    1076,
+    1152
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20260320015115",
+   "rendered_date": "2026-03-20",
+   "rows": 77,
+   "pair_identical": false,
+   "page_rows": 77,
+   "page_equal_export": 77,
+   "el_tor": [
+    264,
+    350,
+    713,
+    920,
+    1077,
+    1153
+   ],
+   "katherine": [
+    263,
+    348,
+    712,
+    919,
+    1076,
+    1152
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20260612053215",
+   "rendered_date": "2026-06-12",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    246,
+    348,
+    765,
+    976,
+    1183,
+    1273
+   ],
+   "katherine": [
+    243,
+    346,
+    764,
+    976,
+    1182,
+    1273
+   ],
+   "window": "outside"
+  },
+  {
+   "capture_ts": "20260817234530",
+   "rendered_date": "2026-08-18",
+   "rows": 78,
+   "pair_identical": false,
+   "page_rows": 78,
+   "page_equal_export": 78,
+   "el_tor": [
+    286,
+    377,
+    769,
+    983,
+    1162,
+    1242
+   ],
+   "katherine": [
+    284,
+    375,
+    768,
+    982,
+    1161,
+    1242
+   ],
+   "window": "outside"
+  }
+ ],
+ "unusable": [
+  [
+   "20260930122037",
+   "no-date"
+  ],
+  [
+   "20261030121924",
+   "no-date"
+  ]
+ ]
+}
