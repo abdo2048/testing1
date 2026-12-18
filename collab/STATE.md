@@ -22,6 +22,7 @@ Last updated: 2026-12-18
 | QWEN-002 | Qwen | astronomy-free change-point scan; 788 DST, 74 candidates in 20 cities; 2023-05-03 / 2024-01-01 batches | **9/12** | **promoted in part** — 2024-01-01 16-city exit and منوف confirmed; May 3 is a 4-day excursion, sustained May 10; see D-010 |
 | ARENA-008 | Arena | Q4 copy boundary, scope and mechanism; 9-day June run; negative regeneration; generation undatable | **11/12** | **promoted with corrections** — see §19.12, D-011 |
 | QWEN-003 | Qwen | hijri audit: static default 2022–2025 vs computed 2026–2027; boundary 2026-01-01 | **11/12** | **promoted with corrections** — see §17.5, D-012 |
+| QWEN-004 | Qwen | one national angle: formula-free pair and latitude-bin interval test, 2022–2027 | **11/12** | **promoted with corrections** — see §8.1, §12.9, D-013 |
 
 ## Open contradictions
 
@@ -56,6 +57,8 @@ number, so nothing is left standing against the record.
 | Hijri column | **Two regimes**: 1,461 static dates (2022–2025; 89,731 rows) carry one default «30 ربيع الأول 1448»; 708 computed dates (343 in 2026 + 365 in 2027) carry data-date Hijri from 2026-01-01; 2026-09-12 computed equals default (1,462 matching dates, 707 transitions); 708 distinct labels, 0 dates vary by city | QWEN-003, §17.5, D-012 |
 | 2023 wrong-coordinate table: entry and exit | **14 cities toggle together**: wrong 3–6 May, normal 7–9 May, wrong again 10 May–31 Dec 2023; normal from **1 Jan 2024**. الحمام and طابا were already wrong (no May toggle). An astronomy-free change-point scan finds the 3 May entry and exact 16-city 1 Jan 2024 exit; its 14-day merge suppresses the 7 May reversal and 10 May return | QWEN-002, §12.2, §12.4, D-010 |
 | Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
+| One national angle, formula-free | **Confirmed without a model.** 119 same-latitude/different-longitude pairs: interval difference std **0.74 min**, no pair mean above 1 min, |slope| ≤ 0.129 min/100 d. Within-latitude spread median **0.47**, p90 **0.50**, vs a rounding floor of **0.408 min**. Pair example: الاسكندرية / السلوم, winter noon 19 min apart, std 0.84. Coverage limit: 53 of 82 cities tested | QWEN-004, §8.1 |
+| Single-cell displacement | **Third defect class.** One prayer cell in 1–2 dates displaced ~1 h with the other five columns intact: ابوزنيمة Dhuhr 2024-06-17 (−49), ابوزنيمة Asr 2023-05-31 (+60), العريش Fajr 2023-05-30/31 (+60/+59), الصالحية الجديدة Dhuhr 2023-07-30 (+59). Distinct from era coordinates (§12.2) and row copies (§19.12). Cause unknown | judge follow-up on QWEN-004, §12.9, D-013 |
 
 ## What is genuinely open
 

@@ -285,6 +285,37 @@ archive and repeated by secondary convention censuses.** It is never described i
 this report as "corroborated by independent evidence", because there is no
 independent *measurement* of it — only a census of what people believe Egypt uses.
 
+**A formula-free check that one national angle is the right shape (QWEN-004, 2026-12-18).**
+Everything above fits a model and then reads the angles off it. The same conclusion can be
+reached without a single ephemeris term, angle, coordinate or formula — using only the
+interval between two printed columns. Dhuhr is the solar noon, so `Dhuhr − Fajr` is a
+DST-invariant measure of the Fajr depression; if the angle is national and constant, that
+interval should depend on **latitude only**, and cities that share a day length but sit far
+apart in longitude must agree. They do:
+
+- **119 same-latitude / different-longitude city pairs** (summer day length within 1 min, so
+  latitude matches; winter Dhuhr at least 8 min apart, i.e. ≥ 2° of longitude; ≥ 200 shared
+  dates, minimum actually 365). Interval difference across the pair: **median std 0.74 min**,
+  maximum 2.36; **no pair with a mean offset above 1 min**; seasonal slope **median 0.04,
+  maximum 0.129 min per 100 days**.
+- The worked case is **الاسكندرية / السلوم**: same day length, winter solar noon 19 minutes
+  apart, interval difference std 0.84 min, slope 0.103.
+- **Round the numbers and the spread is what rounding alone makes.** The difference of two
+  independently rounded minutes has sd √(2/12) = **0.408 min**; the observed within-latitude
+  spread is median **0.471** and p90 **0.50** across 34 one-minute day-length bins.
+
+So the pair test sees no per-city angle, no longitude term and no seasonal drift, and the
+residual is the size of the 1-minute rounding ESA publishes at. **One national angle is
+confirmed without the model that was used to fit it.**
+
+Two limits must travel with that sentence. First, the "no city deviates" clause is tested on
+**53 of 82 cities**: a latitude bin is only tested on a date when at least three cities sit
+in it (bin sizes {1: 15, 2: 7, 3: 5, 4: 2, 5: 3, 7: 1, 8: 1}), so 29 cities — اسوان، الاقصر,
+الفيوم، المنيا، سوهاج among them — are outside the coverage. Second, the spread figures are
+**medians**: 68 of 20,209 date×bin cells exceed 2 min, and those cells are not angle drift
+(§12.9). The last check on drift is direct: 2025 and 2026 agree to within 1 minute on every
+same-day-of-year median, month by month, across all cities.
+
 ### 8.2 Exact-match rates before tuning (Cairo, 2026)
 
 Round to nearest minute, offset 0:
@@ -685,6 +716,38 @@ internal to its own data: *given one coordinate set, iterating the declination i
 separate question, and §12.3 is left exactly as it was rather than retro-fitted to a
 result computed on a different sample.
 
+
+### 12.9 A third defect class: single-cell displacement (2026-12-18)
+
+The archive carries three unrelated kinds of corruption, and until now the report named only
+two (era-specific wrong coordinates, §12.2, and whole-row substitution, §19.12). A
+formula-free scan of the Fajr-to-noon interval flagged 68 of 20,209 latitude-bin/date cells
+spread above 2 minutes; every extreme one turned out to be **one prayer cell in one or two
+dates, displaced by about an hour, with the other five columns intact**:
+
+| City | Date | Column | Neighbours | Displacement |
+|---|---|---|---|---|
+| ابوزنيمة | 2024-06-17 | Dhuhr | 12:49 → **12:00** → 12:49 | **−49 min** |
+| ابوزنيمة | 2023-05-31 | Asr | 16:19 → **17:19** → 16:19 | **+60 min** |
+| العريش | 2023-05-30, 05-31 | Fajr | 03:57 → **04:57 / 04:56** → 03:56 | **+60 / +59 min** |
+| الصالحية الجديدة | 2023-07-30 | Dhuhr | 13:00 → **13:59** → 12:59 | **+59 min** |
+
+The signature is the opposite of the other two classes. An era-coordinate defect moves
+**every prayer on every date** for one city by a few minutes; a row copy makes **six columns
+identical across two cities** for months. Here **five columns are untouched and the sixth is
+off by roughly an hour on a single day**, so it is neither: it is one bad printed value. Four
+incidents, three cities, both directions. The scan cannot say whether the cause is a bad
+input row, an image-archive OCR slip or a database update; it can say the value served was
+wrong and that nothing else in the row moved.
+
+Two further tails are *not* this class. The 36 cells above 2 min in **2027** are small
+(2.3–2.6 min), confined to June–July dates in the 848-minute day-length bin, and consistent
+with quantisation at a bin edge; and the large 2023 cells in الصالحية الجديدة also carry a
+genuine §12.2-style January–February 2023 coordinate offset underneath. Separating these
+three cases matters because only the first is a single wrong printed value.
+
+Method note: this class was found by looking at the tail of a spread statistic, not by
+looking for it. See D-013.
 
 ---
 
@@ -1762,3 +1825,5 @@ interested party is worth less than the arithmetic above it.
 - **2026-12-18** — **QWEN-002 promoted in part, 9/12; the May 2023 regression toggled three times, and an astronomy-free scanner finds the 2024-01-01 exit exactly.** QWEN-002 ran a per-city change-point scan on the six time columns with no astronomy in the loop: **788 DST transitions**, **74 candidate events in 20 cities**, and two prominent multi-city dates (2023-05-03, 12 cities; 2024-01-01, 16 cities) with mixed signs and no national parameter step. The judge re-ran both scripts, verified the export contains only `esa_daily` (144,953 rows, 82 cities; 62 with no reported event, not the card's "~58"), and checked the raw series. The **2024-01-01** event is exactly the **16 May–Dec 2023 wrong-coordinate cities** of §12.2. The **May 2023** event is not one correction batch: **14 cities enter the wrong table on 3 May, return to the normal table on 7 May, and re-enter the wrong table on 10 May for the rest of the year**, confirmed in served raw pages for 2–11 May; `الحمام` and `طابا` were already wrong and do not switch in May. QWEN-002's 14-day merge merged the 3 May entry and the 10 May return into one event for those 12 cities, leaving only two late togglers plus two non-defect false positives on 10 May. The card's "20-city set = §12.2 plus `منوف`" is also wrong: §12.2 already includes `منوف`; QWEN-002 adds الصالحية الجديدة، الفشن الجديدة and شرم الشيخ (tiny/noise jumps) and omits راس غارب. Of the 74 candidates, **44 have a maximum raw one-day jump of at most 1 minute and 8 have zero**, so the card's framing of all 74 as level shifts is not accepted. What stands is the independent method and the verified measurements: the 16-city 1 January 2024 exit, the confinement of the large breaks to §12.2 cities, no national break, and an astronomy-free detection of the `منوف` June 2022 excursion on its first perturbed day (2022-06-01; §12.7's swept peak date is 2022-06-03). The "Authority correcting the wrong-coordinate cities in two passes" reading is rejected — May 2023 is a regression to the wrong table, January 2024 is the correction. New **D-010**; §12.2 timeline, §12.4 wording and §12.6 note updated. No shipped deliverable changed.
 
 - **2026-12-18** — **ARENA-008 and QWEN-003 adjudicated and promoted with corrections, both 11/12.** ARENA-008 broadened the row-copy scan to **15,330 city-pair-years** and **36 runs of ≥5 days**: **4 copies** (the 2027 الحمام ≡ الفيوم run; كاترين ≡ الطور for 92 days in Q4 2023 and 91 in Q4 2024; and a **9-day run 2023-06-07 → 06-15**, 557 city-days in total), with 31 collisions and 1 close-pair. Boundaries are exact (all six columns switch at once; 0/81, 0/79 and 0/81 cities show a ≥1 min sunrise discontinuity at 2023-10-01, 2024-10-02 and 2023-06-07 while the May 2023 and May 2024 regressions are recovered), so the copy is row-confined, not a table regeneration; mechanism (per-row state, quarter-batch fill, seasonal fallback) is undecided and generation cannot be dated from the archive (731 fetch timestamps all 2026-12-07). Prose corrections: its script's collision base rate is 25.1% not 35.5%, 2024 has 9 other 5/6 days not 10, non-copy long runs are 32 (31 collisions + 1 close-pair), and 233 ever-identical is pair-years over 92 pairs; QWEN-003 corrected the `hijri` finding from "page-timestamp artefact" to two regimes: **1,461 static dates (2022–2025, 89,731 rows) carry one frozen default**, and **708 computed dates (343 present 2026 dates + 365 in 2027) from 2026-01-01** carry the data-date Hijri; 2026-09-12 is a computed coincidence with the default string (1,462 matching dates, 707 transitions). New **D-011** and **D-012**; §12.2, §17.5, §19.12 and Changelog updated; **A8 and Q4 closed**; no shipped deliverable changed.
+
+- **2026-12-18** — **QWEN-004 promoted with corrections, 11/12; one national angle confirmed without a model, and its tail exposed a third defect class.** The card asks whether one national twilight angle is even the right shape, using no ephemeris at all: `Dhuhr − Fajr` is a DST-invariant measure of the Fajr depression, so at fixed latitude it should not depend on longitude. Across **119 same-latitude / different-longitude city pairs** (summer day length within 1 min, winter Dhuhr at least 8 min apart, ≥ 200 shared dates — the minimum actually present is 365) the interval difference has **median std 0.74 min** (max 2.36), **no pair with a mean offset above 1 min**, and a seasonal slope of **median 0.04 / max 0.129 min per 100 days**. The worked pair is الاسكندرية / السلوم: same day length, winter solar noon 19 minutes apart, interval std 0.84. Within **34 one-minute day-length bins** the per-date spread is **median 0.47, p90 0.50 min**, which is the size 1-minute rounding alone produces (√(2/12) = **0.408 min**). Three prose corrections: the “no city deviates by more than 2 min” clause is measured on **53 of 82 cities** (a bin needs ≥ 3 cities on a date; sizes {1:15, 2:7, 3:5, 4:2, 5:3, 7:1, 8:1}), so 29 cities sit outside coverage; the spread figures are **medians** — **68 of 20,209 date×bin cells exceed 2 min, max 22.63** (2023: 31, 2024: 1, 2027: 36); and `values: 119` counts pairs. **The tail is the interesting part.** Chasing those extreme cells produced a **third defect class, single-cell displacement**: ابوزنيمة Dhuhr **2024-06-17 −49 min** and ابوزنيمة Asr **2023-05-31 +60**; العريش Fajr **2023-05-30/31 +60/+59**; الصالحية الجديدة Dhuhr **2023-07-30 +59**. In every case **five columns are intact and one cell is displaced by about an hour on one or two dates** — the opposite signature to an era coordinate defect (all prayers, all dates, a few minutes) and to a row copy (six columns identical across two cities for months). The 36 cells above 2 min in 2027 are different again: small (2.3–2.6 min), confined to June–July in the 848-minute bin, consistent with quantisation at a bin edge. No seasonal drift exists to explain any of it: 2025 and 2026 agree within 1 minute on every same-day-of-year median, month by month, across all cities. New **§12.9** records the class, **§8.1** gains the formula-free confirmation with its coverage limit, and new **D-013** requires a spread statistic to publish its tail and its denominator. **Q5 closed.** No shipped deliverable changed.

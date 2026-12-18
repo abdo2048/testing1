@@ -676,6 +676,70 @@ about what the `hijri` column is). **11/12, promoted with corrections.**
 with the corrected 1,461 / 708 date split; D-012 records the rule. No shipped deliverable
 changed.
 
+## QWEN-004 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `collab/qwen/scripts/q5_angle_shape.py` runs as written and prints
+exactly the card's table: `cities: 82 pairs: 119`, pair spread median **0.74 min**, seasonal
+slope median **0.04** / max **0.129** min per 100 days, within-latitude-bin spread median
+**0.47** / p90 **0.50 min**, 34 bins, and **no bin deviation above 2 min**. The finding is
+that a single national twilight angle is the right *shape*: at fixed latitude the
+Fajr-to-noon interval agrees across cities to about the width that 1-minute rounding alone
+produces (√(2/12) = **0.408 min** for the difference of two independently rounded values),
+and longitude removes itself — 119 same-latitude / different-longitude pairs (winter Dhuhr
+at least 8 min apart, i.e. ≥ 2° of longitude) show no slope, no mean offset, and no pair
+with |mean| above 1 min. The concrete case is clean: **الاسكندرية / السلوم**, same day
+length, winter Dhuhr 19 min apart, interval difference std 0.84, slope 0.103.
+
+This is the same conclusion the judge reached by fitting (§8.1, §8.7), reached without any
+ephemeris, angle, coordinate or formula — only the interval between two printed columns. It
+also gives the defect taxonomy a third, previously unnamed class (below).
+
+**What is corrected (E1).** Three things the card's prose overstates.
+
+1. **The "no city deviates from its latitude bin by more than 2 min" clause covers 53 of 82
+   cities, not 82.** A bin is only tested when it holds ≥ 3 cities on the date; the bin-size
+   census is `{1: 15, 2: 7, 3: 5, 4: 2, 5: 3, 7: 1, 8: 1}`, so **29 cities never appear in
+   any test** — including اسوان، الاقصر، الفيوم، المنيا، سوهاج، الطور، حلايب. The claim is
+   true as measured; the denominator is never stated, which is exactly what E1 asks for.
+   `out/q5_city_bindev.json` has 53 entries, max |mean deviation| **0.48 min**.
+2. **"The observed spread sits at the rounding floor" is a median statement, not a
+   universal one.** Across 20,209 date×bin cells: median 0.471, p90 0.5, **max 22.627**,
+   with **68 cells above 2 min** (2023: 31, 2024: 1, 2027: 36). The card reports only the
+   median and p90 and does not mention the tail at all.
+3. `values: 119` in the frontmatter counts **pairs**, not values.
+
+**The tail is a third defect class — single-cell displacement (judge's follow-up, credited
+to this card's tail).** Every extreme cell was traced to one prayer in one or two dates, with
+the other five columns untouched:
+
+| City | Date | Column | Neighbours | Displacement |
+|---|---|---|---|---|
+| ابوزنيمة | 2024-06-17 | Dhuhr | 12:49 → **12:00** → 12:49 | **−49 min** |
+| ابوزنيمة | 2023-05-31 | Asr | 16:19 → **17:19** → 16:19 | **+60 min** |
+| العريش | 2023-05-30, 05-31 | Fajr | 03:57 → **04:57 / 04:56** → 03:56 | **+60 / +59 min** |
+| الصالحية الجديدة | 2023-07-30 | Dhuhr | 13:00 → **13:59** → 12:59 | **+59 min** |
+
+These are not angle drift, not era coordinates, and not row copies: the displaced value sits
+about an hour from its own neighbours, the other columns are intact, and the run is one or
+two dates. The 36 cells above 2 min in **2027** are different again — small (2.3–2.6 min),
+confined to June–July in the 848-minute day-length bin, and consistent with quantisation at
+a bin edge. Neither kind of tail refutes the angle claim; both had to be identified before
+that could be said.
+
+**Score.** R1 pass (re-ran, prints the table, reads only the tracked export) · E1 1 (the
+53-of-82 denominator and the 68-cell tail are both unstated) · F1 2 (three concrete
+falsifiers, and the tail does not meet them) · S1 2 (an explicitly separate "Interpretation
+(marked separate, S1)" section) · I1 2 (per-date interval comparisons with no formula, no
+coordinates and no angles — a different method, data axis and starting point from the
+judge's fitting) · C1 2 (adds a formula-free confirmation of the national-angle claim, the
+coverage limit, and the single-cell defect class). **11/12, promoted with corrections.**
+
+**What changes in the record.** `FINDINGS.md` §8.1 gains a formula-free confirmation with
+its coverage limit, and §12.6/§19.12 gain the single-cell class; D-013 records the reporting
+rule. No shipped deliverable changed.
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -794,3 +858,14 @@ the 707 label transitions are not the number of computed dates (2026-01-01 is th
 computed date and has no prior row). Consequence: never key or date a harvest by `hijri`;
 2022–2025 values are a placeholder, 2026–2027 values are proper data-date Hijri for present
 dates only.
+
+**D-013 — A spread statistic must publish its tail and its denominator.** When a card
+claims that a dispersion measure "sits at the rounding floor", the measure is a median: say
+so, and give the count of cells above the stated tolerance and its maximum (QWEN-004:
+median 0.471 min, p90 0.50, **68 of 20,209 cells above 2 min, max 22.63**). When a card
+claims that "no city deviates", give the number of cities actually tested and name the
+exclusion rule (QWEN-004: bins need ≥ 3 cities on a date, so **53 of 82** cities are tested
+and 29 never are). A claim that is true only on its tested subset is not false, but it is
+E1-1, not E1-2. Corollary for readers: a median-plus-p90 pair with no tail is not evidence
+that the tail is empty — in this archive the tail was the most informative part of the
+measurement, and it named a defect class nobody was looking for.
