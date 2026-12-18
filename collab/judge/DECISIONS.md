@@ -300,6 +300,148 @@ disagree at once.
 
 ---
 
+## ARENA-005 — promoted, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**The transient hunt was run, and the answer is one.** The card takes the test §12.6
+left in the record — *any other city-year carrying a transient must show the same
+two-parameter signature, longitude negative, latitude positive* — declares its
+thresholds **before** running, and then sweeps **395 full-year blocks** (2022:1,
+2023:81, 2024:79, 2025:78, 2026:78, 2027:78) over **876 candidate events**.
+
+Exactly one event clears all five gates: **`منوف` 2022-06-03**, amplitude 3.64 min,
+Δlon −0.377°, Δlat +0.193°, ratio 1.95, two-parameter residual 0.082 min,
+persistence 0.41. The judge re-read the machine output and reproduced the block
+count, the per-year distribution, the single hit and its parameters, and the ten
+near-misses. Nothing in the committed JSON contradicts the card.
+
+**The near-misses are the proof that the gate works, not an embarrassment.** Eight
+events clear amplitude, residual and ratio and fail only persistence. Six of those
+eight are cities §12.2 already lists as carrying era-specific wrong coordinates
+(`بئر العبد الجديدة`, `غرب النوبارية`, `النوبارية الجديدة`, `رشيد الجديدة`,
+`توشكي الجديدة`, `سفنكس الجديدة`), with persistence 1.06–3.41. That is the correct
+behaviour: a wrong coordinate table is the *same geometry* as a transient and is
+separated only by lasting. The persistence clause is doing real work, and the card
+shows it doing that work rather than asserting it.
+
+**E1 deducted one point, for the sign control.** The card reports the other three
+sign quadrants as returning "0, 0, 0", which reads as an unconditional control on
+the signature. It is not unconditional. Recomputed here over all 876 events, the
+four quadrants score **5 / 1 / 1 / 1** without the persistence clause (predicted
+quadrant first) and **1 / 0 / 0 / 0** with it. The preference for the predicted
+quadrant is real but weak without persistence, and a reader who tests the control
+before the full gate will get 5-vs-1 and think the card overstated it. The numbers
+are all present in the output; only the presentation of the control as absolute is
+wrong. One point, not two, because the card discloses everything else that limits
+it.
+
+**What is disclosed and therefore not deducted.** 2022 is one city deep in this
+sweep — one block — so the claim is *"no second instance among 395 blocks"* and the
+card says so; it never claims the other 78 city-years of 2022 were clean. It also
+concedes unprompted that two numbers in its own assignment do not survive the data:
+the ratio is **1.95:1, not 3:1**, and the excursion decays over about three weeks
+rather than one. And it states that `values: 876` counts candidate events tested,
+not values scored, and that `exact_pct`/`pm1_pct` of 100.00 mean "every event was
+fully scored" rather than "every value agreed". A card that argues against itself
+this precisely is worth more than one that does not.
+
+**What changed in the record.** `FINDINGS.md` §12.6 no longer ends with an untested
+prediction; the prediction is now a result, written up as **§12.7**. Nothing about
+the 2027 calendar, the reconstruction accuracy, or the shipped deliverables changes.
+The value of the card is that it converts a known anomaly into a *bounded* one: in
+five years of published output there is one transient, and the Authority's other
+coordinate errors are of a different and detectable kind.
+
+**What it does not establish.** The mechanism. The card reproduces the excursion to
+0.082 min rms with a two-parameter coordinate change and rules out every
+single-parameter explanation, but an entry corrected and reverted, a lookup falling
+back to a neighbouring row, and a manual override remain indistinguishable. That
+limit is inherited from §12.6 and is correctly not claimed past.
+
+---
+
+## ARENA-006 — promoted, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**The question ARENA-003 relocated, this card answers.** ARENA-003 established that
+the daily 2027 block and the Ramadan 1448 block contradict each other on 174 of 174
+values for three cities, and that the daily side is exactly what the live site
+serves — so the contradiction is the Authority's. Which side is *right* was left
+open because the live site carries no Ramadan table. The card answers it by fitting
+each printed table's implied position and comparing against the Authority's own
+coordinate for the city:
+
+| city | daily position | Ramadan position | verdict |
+|---|---|---|---|
+| طابا | 334 km off | **87 km off** | Ramadan grid sound |
+| الحمام | 220 km off | **72 km off** | Ramadan grid sound |
+| مرسى مطروح | **0.9 km off** | 277 km off | daily grid sound |
+
+**Neither table is right for all three cities**, which is a stronger and more useful
+result than either "the print is wrong" or "the website is wrong".
+
+**The two mechanisms were re-derived here, in the judge's own code, from committed
+artefacts.** The card was not re-run:
+
+| claim | check | result |
+|---|---|---|
+| الحمام daily = الفيوم daily | `data/pdf685.json`, matched on date, all six prayers | **365 shared dates, 365 identical, 0 differing** |
+| مرسى مطروح Ramadan = الاسكندرية Ramadan | `collab/arena/data/ramadan1448_imsakiyya_78cities.csv`, 8 fields | **29 of 29 identical, 0 differing** |
+| sweep control | `out/a6_city_tables.json` `sweep_2027` | **median 1.20 km; 4 of 78 above 25 km** (طابا 333.9, الحمام 220.1, حلايب 66.9, بلطيم 52.4) |
+
+Two whole-row substitutions, one on each side of the same document, on pages 110
+apart. That is a workbook assembly error, and it is the Authority's.
+
+**طابا is a different animal and the card is careful about it.** Its daily row carries
+its **own latitude** — 29.464 against a reference 29.466, agreement to 0.002° — with
+only the **longitude** wrong (30.944 instead of 34.393). It differs from الفيوم on
+363 of 365 days, so it is not a copy: it is a genuine computation at a point 334 km
+east. This is what makes the card's per-city verdict possible at all; a blanket
+"the daily page is wrong" would have been falsified by مرسى مطروح.
+
+**The model-free confirmation is the part worth keeping.** Ramadan minus daily is
+−15.72 / −15.69 / −15.62 / −15.76 / −15.86 min for طابا, a **spread of 0.24 min
+across five prayers**; and −10.86 / −11.03 / −10.93 / −10.72 / −10.83 for مرسى
+مطروح, spread 0.31. Five prayers with genuinely different geometry do not share a
+method error to a quarter of a minute. They share a **longitude**, and 15.7 min ÷
+4 min/° = 3.9°, matching the 3.45° separation plus rounding. No fitting is required
+to see it, which is why it survives the deduction below.
+
+**E1 deducted one point, for the headline numbers.** The card's front matter carries
+`values: 5475`, `exact_pct: 49.63`, `pm1_pct: 83.07`. Those are a fit-quality
+statement over 3 cities × 365 days × 5 prayers, and 49.63 % is **not** an agreement
+rate against the Authority — but read alone, in the same fields every other card uses
+for agreement, they look like one, and 49.63 % looks like a failure. The card
+explains the convention in its body. The convention should not need explaining.
+
+**C1 = 2 because it changes what a 100 % means.** The card's own sharpest sentence
+is that ARENA-003's 170,820-of-170,820 proves **fidelity, not accuracy**: a
+digit-identical row substitution is, value by value, indistinguishable from a correct
+row. Two independent conversions agreed on every one of 170,820 values and still
+could not have detected الحمام. **Agreement measures transcription, not
+correctness.** That is now recorded in `FINDINGS.md` §19.11 and is the most
+transferable thing either agent has produced. The card also recommends a cheap
+permanent check — sort each city's series and look for exact duplicate runs — which
+should run on every future harvest.
+
+**What it does not decide.** It cannot confirm the Ramadan side against anything the
+Authority serves live, and it says so. It states three falsifiable predictions
+instead: the printed 1448 booklet will carry Alexandria's digits in مرسى مطروح's
+Ramadan row; the 2028 daily pages will move طابا about +14 min and الحمام about
++6 min and leave مرسى مطروح alone; and the Ramadan block will not be corrected as a
+whole. Those are the right shape, and they are checkable by anyone.
+
+**One caution recorded here so it is not lost.** `مرسي مطروح` has no entry in
+`data/city_fit.json`; the reference position the card uses (31.378 N / 27.251 E)
+comes from the static table in `scripts/cities.mjs`. The 0.9 km verdict is therefore
+against a hand-entered city coordinate rather than against a fitted one. It is
+comfortably inside the margin that matters — the alternative is 277 km — but the
+provenance should be stated whenever this number is quoted.
+
+---
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -345,3 +487,24 @@ QWEN-001's 1975 finding usable: 19° was real, 19.5° is real, and the change
 happened somewhere in a 40-year gap the documents do not close. It also sets what
 would overturn it — an ESA primary text stating the current angle, or archive
 values that stop fitting 19.5°.
+
+**D-007 — Fidelity is not accuracy.** A perfect agreement score proves that a
+transcription reproduces its source, and nothing more. ARENA-003 scored 170,820 of
+170,820 values identical against the live 2027 harvest and was still blind to a
+whole city row copied from another city, because a duplicated row is, value by
+value, exactly what a correct row looks like. Consequence: any card that infers
+*correctness* from a 100 % match is rejected on C1. Two questions must be asked
+separately — does the transcription match the source, and is the source right — and
+a per-city position fit (ARENA-006) answers the second where a comparison cannot.
+Every harvest should additionally sort each city's series and test for exact
+duplicate runs, which is the cheap detector for this failure.
+
+**D-008 — `exact_pct` and `pm1_pct` describe scoring coverage, not agreement,
+unless the card says otherwise.** ARENA-005 carries `exact_pct: 100.00` because all
+876 candidate events were fully scored, and ARENA-006 carries `exact_pct: 49.63`
+because that is a fit residual over 5,475 values — neither is an agreement rate,
+and 49.63 % in particular reads as a failure when it is not one. The fields are
+retained for machine comparability, but from now on a card must state in its own
+text what the numbers measure, and the judge will read them only against that
+statement. A card whose front matter can be misread by a careful reader loses an
+E1 point even when the body is correct.

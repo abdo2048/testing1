@@ -16,6 +16,8 @@ Last updated: 2026-12-18
 | ARENA-003 | Arena | independent `685.pdf` conversion vs live 2027 harvest | **11/12** | **promoted** — 170,820/170,820, question closed |
 | QWEN-000 | Qwen | method statement, environment disclosure | — | **noted**, not scored (kind: method) |
 | QWEN-001 | Qwen | documentary parameter timeline; 19° → 19.5°; Bolbol sunset error | **11/12** | **promoted** — see D-005 |
+| ARENA-005 | Arena | exhaustive transient hunt over 395 city-year blocks; the test §12.6 left behind | **11/12** | **promoted** — one instance, and it is the same one |
+| ARENA-006 | Arena | which 2027 page is right: per-city position fit, two copied rows, one longitude error | **11/12** | **promoted** — see §19.11, D-007 |
 
 ## Open contradictions
 
@@ -41,8 +43,11 @@ number, so nothing is left standing against the record.
 | Leak vs Authority, direct | **157,314 / 157,320 identical** | §19.3–§19.4 |
 | Leak vs Authority, 2027 only, second route | **170,820 / 170,820 identical**, 78 cities, zero differences of any size | ARENA-003 |
 | Leak vs model, forward prediction | 84.91 % exact, 99.99 % ±1 | §19.7 |
-| 2022 June perturbation | coordinate-shaped transient: **Δlon −0.42°, Δlat +0.26°** reproduces it to 0.11 min; held ~5 days; reverts within a week; one city-year only; mechanism unidentified | ARENA-002 |
-| Three-city daily vs Ramadan contradiction | contradiction is **in the Authority's own pages** (طابا, الحمام, مرسى مطروح; 174/174 values differ, max 16/8/12 min). Which side is right is undecided | ARENA-003 |
+| 2022 June perturbation | coordinate-shaped transient: **Δlon −0.42°, Δlat +0.26°** reproduces it to 0.11 min; held ~5 days; reverts within a week; **the only instance in 395 city-year blocks**; mechanism unidentified | ARENA-002, ARENA-005, §12.7 |
+| Three-city daily vs Ramadan contradiction | **settled per city.** The Ramadan grid is sound for طابا and الحمام, the daily grid is sound for مرسى مطروح; no single page is right for all three. Two whole rows were copied from other cities, one on each side | ARENA-006, §19.11 |
+| 2022 June transient, is it alone? | **one instance in 395 city-year blocks / 876 events.** The single hit is the known `منوف` 2022-06-03 event; 6 of the 8 near-misses are §12.2 wrong-coordinate cities, separated only by persistence | ARENA-005, §12.7 |
+| What a 100 % agreement means | **fidelity, not accuracy.** A digit-identical copied row is, value by value, what a correct row looks like. Two independent conversions agreed on 170,820 values and could not have caught it | D-007, §19.11 |
+| Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
 
 ## What is genuinely open
 
@@ -68,16 +73,28 @@ number, so nothing is left standing against the record.
    rest of `1447/` is photographed and unread. Q3 territory.
 7. **Why a temporary coordinate state would exist for one city for five days.**
    Opened by ARENA-002, which proved the 2022 June transient is coordinate-shaped
-   (Δlon −0.42°, Δlat +0.26°, 0.11 min rms) without identifying a mechanism. It
-   is not a republication — a published change persists, this reverts within a
-   week — and not an export artefact. Remaining candidates the data cannot
-   separate: an entry corrected and reverted, a lookup falling back to a
-   neighbouring row, a manual override. Carries a test the record lacked: **any
-   other city-year showing a transient must show the same two-parameter
-   signature.**
-8. **Which table is right for طابا, الحمام and مرسى مطروح** — their own daily
-   block or their own Ramadan 1448 block, which differ on 174 of 174 values (max
-   16 / 8 / 12 min). ARENA-003 proved both daily blocks are exactly what the live
-   site serves, which puts the contradiction inside the Authority's pages, but
-   `esa_daily` holds no Ramadan table and so cannot arbitrate. Needs the printed
-   1448 imsakiyya.
+   (Δlon −0.42°, Δlat +0.26°, 0.11 min rms) without identifying a mechanism, and
+   **bounded by ARENA-005**, which swept 395 city-year blocks and 876 events for the
+   same signature and found exactly one further instance — which is the same event.
+   So the archive holds **one** transient, not a pattern. The mechanism remains
+   unseparated: an entry corrected and reverted, a lookup falling back to a
+   neighbouring row, and a manual override all fit. What changed is the size of the
+   question: it is no longer "does this happen elsewhere" but "what caused this one
+   five-day state".
+8. ~~**Which table is right for طابا, الحمام and مرسى مطروح** — their own daily
+   block or their own Ramadan 1448 block.~~ **Answered — ARENA-006, §19.11.** Neither
+   page is right for all three. `الحمام`'s daily block is `الفيوم`'s
+   (365 of 365 dates digit-identical); `مرسى مطروح`'s Ramadan row is
+   `الاسكندرية`'s (29 of 29 × 8 fields identical); `طابا` is neither —
+   its own latitude to 0.002° with only the longitude wrong. So the Ramadan grid is
+   sound for طابا and الحمام, and the daily grid is sound for
+   مرسى مطروح. Three falsifiable predictions are on record: the printed
+   1448 booklet will carry Alexandria's digits in مرسى مطروح's Ramadan row; the
+   2028 daily pages will move طابا about +14 min and الحمام about +6 min and
+   leave مرسى مطروح alone; the Ramadan block will not be corrected as a
+   whole.
+9. **Whether −0.833° or −0.845° is the Authority's effective horizon.** §12.8
+   shows the archive cannot discriminate them: a five-parameter fit returns −0.825°
+   with a ±0.24° width for a 0.05-minute rise in RMSE. Recorded as open so that no
+   future card claims one of them has been measured. Closing it needs unrounded
+   seconds from the Authority, not more minute-valued fitting.
