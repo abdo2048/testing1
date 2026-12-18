@@ -1,0 +1,11 @@
+{
+ "n_cities": 82,
+ "n_pairs": 119,
+ "pair_std_median": 0.74,
+ "pair_abs_slope_median": 0.04,
+ "pair_abs_slope_max": 0.129,
+ "within_bin_std_median": 0.47,
+ "within_bin_std_p90": 0.5,
+ "cities_abs_bindev_gt2": [],
+ "n_bins": 34
+}

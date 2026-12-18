@@ -1,0 +1,267 @@
+{
+ "6اكتوبر": {
+  "mean_dev_from_bin": 0.07,
+  "std_dev": 0.55,
+  "n": 1804
+ },
+ "السويس": {
+  "mean_dev_from_bin": 0.09,
+  "std_dev": 0.43,
+  "n": 1804
+ },
+ "العاصمة الادارية الجديدة": {
+  "mean_dev_from_bin": 0.02,
+  "std_dev": 0.34,
+  "n": 1804
+ },
+ "مدينة 15 مايو": {
+  "mean_dev_from_bin": -0.15,
+  "std_dev": 0.41,
+  "n": 1802
+ },
+ "ابو تشت": {
+  "mean_dev_from_bin": 0.05,
+  "std_dev": 0.53,
+  "n": 365
+ },
+ "القصير": {
+  "mean_dev_from_bin": 0.0,
+  "std_dev": 0.33,
+  "n": 365
+ },
+ "نجع حمادي": {
+  "mean_dev_from_bin": 0.03,
+  "std_dev": 0.47,
+  "n": 365
+ },
+ "ابوزنيمة": {
+  "mean_dev_from_bin": -0.08,
+  "std_dev": 1.18,
+  "n": 1804
+ },
+ "بني سويف": {
+  "mean_dev_from_bin": 0.01,
+  "std_dev": 0.2,
+  "n": 1804
+ },
+ "نويبع": {
+  "mean_dev_from_bin": -0.03,
+  "std_dev": 0.56,
+  "n": 1804
+ },
+ "اسيوط": {
+  "mean_dev_from_bin": 0.03,
+  "std_dev": 0.42,
+  "n": 1804
+ },
+ "الغردقة": {
+  "mean_dev_from_bin": 0.02,
+  "std_dev": 0.52,
+  "n": 1804
+ },
+ "الفرافرة": {
+  "mean_dev_from_bin": -0.04,
+  "std_dev": 0.48,
+  "n": 1804
+ },
+ "الاسكندرية": {
+  "mean_dev_from_bin": -0.03,
+  "std_dev": 0.43,
+  "n": 1804
+ },
+ "الحامول": {
+  "mean_dev_from_bin": 0.08,
+  "std_dev": 0.47,
+  "n": 1804
+ },
+ "بلطيم": {
+  "mean_dev_from_bin": 0.08,
+  "std_dev": 0.59,
+  "n": 1804
+ },
+ "بورسعيد": {
+  "mean_dev_from_bin": -0.04,
+  "std_dev": 0.56,
+  "n": 1804
+ },
+ "رفح الجديدة": {
+  "mean_dev_from_bin": -0.14,
+  "std_dev": 0.47,
+  "n": 1804
+ },
+ "الاسماعيلية": {
+  "mean_dev_from_bin": -0.01,
+  "std_dev": 0.43,
+  "n": 1804
+ },
+ "الحمام": {
+  "mean_dev_from_bin": -0.48,
+  "std_dev": 1.92,
+  "n": 1804
+ },
+ "الزقازيق": {
+  "mean_dev_from_bin": -0.03,
+  "std_dev": 0.43,
+  "n": 1804
+ },
+ "الصالحية الجديدة": {
+  "mean_dev_from_bin": 0.0,
+  "std_dev": 1.45,
+  "n": 1804
+ },
+ "النوبارية الجديدة": {
+  "mean_dev_from_bin": -0.01,
+  "std_dev": 0.53,
+  "n": 1804
+ },
+ "ديرب نجم": {
+  "mean_dev_from_bin": 0.21,
+  "std_dev": 0.62,
+  "n": 365
+ },
+ "غرب النوبارية": {
+  "mean_dev_from_bin": 0.05,
+  "std_dev": 0.48,
+  "n": 1804
+ },
+ "البويطي": {
+  "mean_dev_from_bin": -0.04,
+  "std_dev": 0.47,
+  "n": 1804
+ },
+ "دهب": {
+  "mean_dev_from_bin": 0.11,
+  "std_dev": 0.41,
+  "n": 1804
+ },
+ "راس غارب": {
+  "mean_dev_from_bin": -0.01,
+  "std_dev": 0.49,
+  "n": 1804
+ },
+ "الدلنجات": {
+  "mean_dev_from_bin": -0.04,
+  "std_dev": 0.46,
+  "n": 1804
+ },
+ "العلمين": {
+  "mean_dev_from_bin": 0.07,
+  "std_dev": 0.51,
+  "n": 1804
+ },
+ "طنطا": {
+  "mean_dev_from_bin": 0.0,
+  "std_dev": 0.3,
+  "n": 1804
+ },
+ "السلوم": {
+  "mean_dev_from_bin": 0.16,
+  "std_dev": 0.5,
+  "n": 1804
+ },
+ "المنصورة الجديدة": {
+  "mean_dev_from_bin": 0.03,
+  "std_dev": 0.46,
+  "n": 1804
+ },
+ "دمياط": {
+  "mean_dev_from_bin": -0.03,
+  "std_dev": 0.55,
+  "n": 1804
+ },
+ "رشيد الجديدة": {
+  "mean_dev_from_bin": -0.12,
+  "std_dev": 0.47,
+  "n": 1804
+ },
+ "مطروح": {
+  "mean_dev_from_bin": -0.02,
+  "std_dev": 0.53,
+  "n": 1804
+ },
+ "الضبعة": {
+  "mean_dev_from_bin": 0.02,
+  "std_dev": 0.32,
+  "n": 1804
+ },
+ "العريش": {
+  "mean_dev_from_bin": 0.05,
+  "std_dev": 2.09,
+  "n": 1804
+ },
+ "المحلة الكبري": {
+  "mean_dev_from_bin": -0.08,
+  "std_dev": 0.4,
+  "n": 1804
+ },
+ "المنصورة": {
+  "mean_dev_from_bin": 0.03,
+  "std_dev": 0.46,
+  "n": 1804
+ },
+ "بئر العبد الجديدة": {
+  "mean_dev_from_bin": -0.07,
+  "std_dev": 0.5,
+  "n": 1804
+ },
+ "بورسعيد الجديدة سلام": {
+  "mean_dev_from_bin": -0.07,
+  "std_dev": 0.57,
+  "n": 1804
+ },
+ "دمنهور": {
+  "mean_dev_from_bin": 0.01,
+  "std_dev": 0.37,
+  "n": 1804
+ },
+ "كفر الشيخ": {
+  "mean_dev_from_bin": 0.12,
+  "std_dev": 0.42,
+  "n": 1804
+ },
+ "القاهرة": {
+  "mean_dev_from_bin": 0.01,
+  "std_dev": 0.44,
+  "n": 1804
+ },
+ "القاهرة الجديدة": {
+  "mean_dev_from_bin": -0.09,
+  "std_dev": 0.58,
+  "n": 1804
+ },
+ "بدر": {
+  "mean_dev_from_bin": 0.02,
+  "std_dev": 0.37,
+  "n": 1804
+ },
+ "حدائق العاصمة": {
+  "mean_dev_from_bin": 0.01,
+  "std_dev": 0.6,
+  "n": 1804
+ },
+ "سفنكس الجديدة": {
+  "mean_dev_from_bin": -0.01,
+  "std_dev": 0.37,
+  "n": 1804
+ },
+ "توشكي": {
+  "mean_dev_from_bin": 0.0,
+  "std_dev": 0.36,
+  "n": 1804
+ },
+ "توشكي الجديدة": {
+  "mean_dev_from_bin": 0.07,
+  "std_dev": 0.51,
+  "n": 1804
+ },
+ "شرق العوينات": {
+  "mean_dev_from_bin": -0.04,
+  "std_dev": 0.44,
+  "n": 1804
+ },
+ "سمالوط": {
+  "mean_dev_from_bin": -0.2,
+  "std_dev": 0.58,
+  "n": 366
+ }
+}
