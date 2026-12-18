@@ -442,6 +442,71 @@ provenance should be stated whenever this number is quoted.
 
 ---
 
+## ARENA-007 — promoted, 12/12
+
+R1 pass · E1 2 · F1 2 · S1 2 · I1 2 · C1 2
+
+**The A7 task answered itself and found that row substitution is a class, not a 2027
+accident.** Arena ran a pair scan over the whole archive: **15,330 city-pairs** across
+2022–2027 (2022 has one city only, hence zero pairs; 2023 3,240; 2024 3,081; 2025–2027
+3,003 each). Whole-year exact comparison finds **one** duplicate — الحمام ≡ الفيوم,
+2027, 365 days — and 29 pairs within ±1 min. But the most useful finding is
+methodological: **the whole-year test misses partial-year strips**. A run-length scan
+finds two more whole-row copies:
+
+| pair | span | shared dates | identical |
+|---|---|---|---|
+| كاترين ≡ الطور | 2023-10-01 → 2023-12-31 | 92 | **92** |
+| كاترين ≡ الطور | 2024-10-02 → 2024-12-31 | 91 | **91** |
+
+Together with ARENA-006's مرسى مطروح ≡ الاسكندرية Ramadan strip (29 days, printed
+booklet), that is **four row-spans in three distinct city-pairs across two products**.
+
+**Re-derived in the judge's own Node code, not by re-running Arena's Python.** All of
+it reproduces: per-year pair counts and top runs; the الحمام/الفيوم six-year history
+(differing 31/31 in 2022, 265/365 in 2023, 366/366 in 2024, 365/365 in 2025, 343/343
+in 2026, then **0/365** in 2027 — they are not standing twins); the 47.36 km separation
+between كاترين and الطور; the 5-prayer fit RMS (2023: own position 0.616 vs the other
+position 1.213; 2024: 0.564 vs 1.129) showing the strip is **الطور's computation
+served under كاترين's label**; and the model prediction that the two points round to
+the same minute on six prayers **0 days per year**, max 1.93 min apart in Oct–Dec —
+yet the published values agree exactly for 92 and 91 consecutive days.
+
+**The innocent near-pairs are what make the result credible.** العاشر من رمضان/بدر are
+19.6 km apart and the model predicts 261 same-round days per year (max 0.45 min in
+Oct–Dec); المحلة الكبري/كفر الشيخ are 14.4 km apart with 291 such days (max 0.37). Their
+long runs are 11 and 13 days and are correctly called resolution limits, not copies.
+The 29 ±1-min pairs have separations 9.0 / median 18.7 / max 46.5 km; the max is
+المنصورة/بلطيم, where 359 of 365 values differ by exactly 1 min and only 6 agree —
+verified here (distance 46.5 km) — a coordinate displacement, a third defect class
+consistent with §19.11's 52.4 km بلطيم outlier.
+
+**The judge added one piece of evidence the card left as a falsifier.** The card names
+as its first falsifier checking the live site to see whether the duplicate is served
+or is a harvest artifact. That is already answerable from committed raw pages:
+`data/raw/esa/2023-10-15.html.gz` and `2024-10-15.html.gz` contain both labelled rows
+with identical times and the same fetch metadata, and checking the boundaries gives
+**2023-09-30 distinct → 2023-10-01 identical (strip starts) → 2024-01-01 distinct**
+and **2024-10-01 distinct (Asr differs by 1 min) → 2024-10-02 identical → 2025-01-01
+distinct**. The duplication is in the Authority's served HTML, and the card's
+statement of the window is exact to the day.
+
+**No point deducted.** The card states its own limits honestly: it records a false
+start (a 29-day slice fit was 40 min rms until the DST clock step was normalised), it
+leaves the mechanism explicitly unknown, and it notes that both windows are
+calendar-shaped (Q4 exactly) and could be site-side switching or workbook assembly.
+Its front matter explains `exact_pct`/`pm1_pct` as rates over tested pairs — the
+precise compliance D-008 asked for. One minor metadata slip: its `date:` field says
+2026-12-15 while the commit is 2026-12-18; not an evidence failure. 12/12.
+
+**What changes in the record.** `FINDINGS.md` §19.12 records the defect class and the
+run-length QA recipe; §12.2's timeline gains the 2027/2023–24 row-assembly defects;
+§12.5 notes that the كاترين/الطور strip is in the served raw page, not a scrape
+artifact. And the direct consequence for process is that every future harvest should
+compute the longest identical run over all city-pairs, not just whole-year equality.
+
+---
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -508,3 +573,15 @@ retained for machine comparability, but from now on a card must state in its own
 text what the numbers measure, and the judge will read them only against that
 statement. A card whose front matter can be misread by a careful reader loses an
 E1 point even when the body is correct.
+
+**D-009 — A whole-year equality test is not a duplicate-row test.** ARENA-007
+showed that comparing each city pair over all common dates finds one duplicate in
+15,330 pairs (الحمام ≡ الفيوم 2027), while a run-length scan finds two more strips
+(كاترين ≡ الطور, 92 days in Q4 2023 and 91 days in Q4 2024) that the whole-year test
+cannot see because the two rows match for only a quarter of the year. Consequence:
+every harvest should compute the **longest run of consecutive shared dates on which
+each city pair's six-tuple is identical**, and flag runs above the resolution-limit
+prediction for that pair's separation, not just whole-year exact matches. A pair
+whose fitted positions are close enough to round identically (العاشر من رمضان/بدر at
+19.6 km, 261 days/yr; المحلة الكبري/كفر الشيخ at 14.4 km, 291 days/yr) is an innocent
+tie, not a defect; the model prediction per pair is the discriminator.

@@ -489,6 +489,8 @@ Using Meeus solar position (§8.7 ephemeris) and each city's coordinates, I fitt
 
 Every affected place is a new town (`... الجديدة`) plus طابا, منوف, راس غارب. Nothing outside Egypt was ever fitted (all longitudes fall in 24.5–37° E).
 
+**Beyond coordinate offsets, two row-assembly defects are now documented (§19.11, §19.12):** in 2027 الحمام's full daily block is الفيوم's (365/365 digit-identical), طابا's daily rows carry its own latitude with a wrong longitude, and بلطيم is ~52 km displaced; in Q4 2023 and Q4 2024 كاترين's block is copied from الطور (92 and 91 days). These are not the era-coordinate mechanism above; they are whole-row substitutions or one-axis errors and are detected by a run-length scan, not by residual offsets.
+
 ### 12.3 Accuracy ceiling
 
 Modelling each era with its own coordinates:
@@ -530,6 +532,8 @@ Over **696 894 published values**. The 0.33 % outside ±1 minute are the corrupt
 The wrong 2023 coordinates are **served by the live site today**, so the archive is a faithful record and the incident can be published as an ESA data error rather than a harvesting bug.
 
 (Known cosmetic bug in the script: its optional "flagged cities" printout re-posts a December day index after the session has walked back to May, which returns HTTP 500. The comparison loop itself is unaffected.)
+
+**Row-copy strip check (2026-12-18).** The كاترين ≡ الطور duplicate strips of Q4 2023 and Q4 2024 (§19.12) were checked in `data/raw/esa/` at two interior dates and four boundaries; the identical rows are in the Authority's served HTML, so the non-artefact conclusion of this section extends to them.
 
 ### 12.6 The one unexplained transient — 2022 June in `منوف` (2026-12-18)
 
@@ -1379,8 +1383,63 @@ A gap constant to a quarter of a minute across five prayers with utterly differe
 2. The **2028** daily pages will move طابا about **+14 minutes** and الحمام about **+6 minutes**, and will not move مرسى مطروح.
 3. The Ramadan block will **not** be corrected as a whole; the two copied rows will be fixed individually or not at all.
 
-**One concession that belongs next to the earlier result.** This is the sharpest statement yet of why §19.4's 100 % needed the word *fidelity*. A digit-identical row substitution is indistinguishable, value by value, from a correct row — which is exactly why two independent conversions agreed to 170,820 values and still could not have detected it. **Agreement measures transcription, not correctness.** That is not a weakness in the leak finding; it is the reason a second kind of test was needed, and the reason every future harvest should run one: sort each city's series and look for exact duplicate runs. None of this changes the 2027 tables already shipped, which are Cairo's and Cairo is not one of the four outliers.
+**One concession that belongs next to the earlier result.** This is the sharpest statement yet of why §19.4's 100 % needed the word *fidelity*. A digit-identical row substitution is indistinguishable, value by value, from a correct row — which is exactly why two independent conversions agreed to 170,820 values and still could not have detected it. **Agreement measures transcription, not correctness.** That is not a weakness in the leak finding; it is the reason a second kind of test was needed, and the reason every future harvest should run one: sort each city's series and look for exact duplicate runs. None of this changes the 2027 tables already shipped, which are Cairo's and Cairo is not one of the four outliers. And it is not confined to 2027: **§19.12 finds the same row substitution in Q4 2023 and Q4 2024** for كاترين ≡ الطور.
 
+
+### 19.12 Whole-row substitution recurs — four spans in three city-pairs (2026-12-18)
+
+§19.11 found two copied rows in the 2027 workbook and the 1448 imsakiyya. ARENA-007
+asked the obvious next question — is this a 2027 accident or a recurring defect — and
+tested it across the whole archive: **15,330 city-pairs** over 2022–2027 (2022: one
+city, zero pairs; 2023: 81 cities, 3,240 pairs; 2024: 79, 3,081; 2025–2027: 78 cities,
+3,003 each).
+
+**The whole-year comparison is not enough.** Comparing every pair over all common dates
+finds exactly **one** exact duplicate — الحمام ≡ الفيوم, 2027 — and 29 pairs agreeing
+within ±1 min. But a **run-length scan** finds two more whole-row copies that a
+whole-year test cannot see, because they cover only a quarter of the year:
+
+| # | pair | span | shared dates | identical |
+|---|---|---|---|---|
+| 1 | الحمام ≡ الفيوم | 2027 full year | 365 | 365 |
+| 2 | مرسى مطروح ≡ الاسكندرية | Ramadan 1448 (printed) | 29 | 29 |
+| 3 | كاترين ≡ الطور | 2023-10-01 → 2023-12-31 | 92 | 92 |
+| 4 | كاترين ≡ الطور | 2024-10-02 → 2024-12-31 | 91 | 91 |
+
+**Four row-spans in three distinct city-pairs across two products.** The run-length
+detector is the cheap permanent QA recipe: sort each city's dates and report the
+longest run of consecutive shared dates on which two cities' six-tuples agree.
+
+**Why كاترين ≡ الطور is a copy and not shared geometry.** The two fitted positions are
+**47.4 km** apart. Running the model at each position shows the strip carries الطور's
+times: in 2023 the 5-prayer RMS is 0.616 at الطور's own position against 1.213 at
+كاترين's; for كاترين the same values reverse (1.213 at own, 0.616 at الطور). In 2024
+it is 0.564 vs 1.129. And two points 47.4 km apart round to the same minute on all six
+prayers **zero days per year**, with a maximum Oct–Dec difference of 1.93 min —
+yet the Authority published identical values for 92 and 91 consecutive days.
+
+**Innocent pairs, ruled out by the same model.** العاشر من رمضان ≡ بدر are 19.6 km apart
+and their model predictions agree to the same rounded minute on 261 days per year
+(max 0.45 min Oct–Dec); المحلة الكبري ≡ كفر الشيخ are 14.4 km apart with 291 such days
+(max 0.37). Their longest observed runs are 11 and 13 days and are a resolution limit,
+not a copy. The 29 ±1-min pairs have separations 9.0 / median 18.7 / max 46.5 km; the
+maximum is المنصورة ≡ بلطيم — 365/365 within 1 min, 359 of them exactly 1 min apart,
+only 6 exact (re-verified here) — a coordinate displacement, consistent with §19.11's
+بلطيم outlier at 52.4 km from its own position. That is a third defect class.
+
+**The raw pages confirm the Authority served both rows.** `data/raw/esa/2023-10-15.html.gz`
+and `2024-10-15.html.gz` contain both labelled rows (الطـــور and كاترين) with identical
+times and the same fetch metadata, so the duplication is not a harvest artefact.
+Checking the boundaries in the same saved pages gives exactly the run-length dates:
+**2023-09-30 distinct → 2023-10-01 identical → 2024-01-01 distinct**, and
+**2024-10-01 distinct by one minute in Asr → 2024-10-02 identical → 2025-01-01
+distinct**. Both windows are Q4 and end on 31 December — the mechanism is
+undetermined, and the card says so. The values returned to each city's own position in
+2025 (no long run for the pair that year).
+
+**What this does not change.** The 2027 Cairo deliverables are unaffected. The finding
+sharpens §19.11 from a 2027 workbook defect into a **class** with a detector, and adds
+2023–2024 to the list of years whose printed rows contain copied city blocks.
 
 ---
 
@@ -1690,3 +1749,5 @@ interested party is worth less than the arithmetic above it.
 - **2026-12-18** — **Two agent cards promoted, and the record grew accordingly. No reconstruction number changed.** (a) A second, independently built conversion of the leaked 2027 PDF scores **170,820 of 170,820 values identical** to the live 2027 harvest — 78 cities × 365 days, all six prayers at 100.00 %, **zero differences of any size**. The judge did not re-run the author's Python; it re-scored the two committed artefacts in an independent implementation and reproduced the claim exactly. The leak question is now answered by **two conversions and two harvests**, which is a claim about the document rather than about one comparison (§19.9). A by-product: the archive holds two separately built copies of 2027, so staleness in either is detectable. (b) The **2022 June transient in `منوف`** — previously carried only in the collaboration state and absent from this report altogether — is written up as **§12.6**: the 325-split control kills the "two tables" reading (the split ranks 194th on segment offset and 215th on the model-free step), the full gradient table is given (+0.60 / +0.94 / +1.86 / +2.33 / +2.63 min across Fajr→Isha), and the anomaly is reproduced to **0.108 min rms** by **Δlon −0.423° / Δlat +0.261°**, where the best single parameter cannot get inside 0.784 min. The displaced point is 21.8 km from الدلنجات and 26.0 km from النوبارية الجديدة, which is consistent with a temporary coordinate state but does not establish a station swap. It is **not** a republication (a published change persists; this reverts inside a week) and **not** an export artefact. The section ends with the test it leaves behind: any other city-year showing a transient must show the same two-parameter signature, and nothing has been searched with that filter yet. (c) The daily grid and the Ramadan grid **contradict each other inside the Authority's own document** for طابا, الحمام and مرسى مطروح (174/174 values differ, up to 16 min), and the contradiction is the Authority's because all three daily blocks match the live site exactly — so the question is not "which extraction is wrong" but "which of the Authority's two pages is right" (§19.9, settled item 6). (d) **§20.6** records that the IAC's own Windows program, **Accurate Times 5.7**, was run for one day with its settings read directly off the interface — the first time the angle fields were read rather than inferred — and is reproduced **6 of 6 minutes** by this project's solar code once a 50 m horizon dip is applied; the elevation term is worth **1.07 min on each horizontal and exactly 0.00 on all four angular prayers**, which reaches by first principles the same two-cause decomposition §20.5 reached by scoring 343 days. Its printed ΔT of 75.7 s matches Espenak–Meeus to 0.03 s, so a 2022 interface is not a 2022 ephemeris.
 
 - **2026-12-18** — **Two agent cards promoted, one earlier claim withdrawn, and two settings given a measured price. No shipped deliverable changed.** (a) **ARENA-005** swept **395 city-year blocks** over **876 candidate events** for the transient signature §12.6 left as an untested prediction, and found **exactly one instance** besides the original: `منوف` 2022-06-03, amplitude 3.64 min, Δlon −0.377° / Δlat +0.193°, two-parameter residual 0.082 min, persistence 0.41. Eight events clear amplitude, residual and ratio and fail only persistence — and **six of those eight are cities §12.2 already lists as wrong-coordinate cities**, which is the gate working: a bad coordinate table is the same geometry as a transient and is separated only by lasting. Written up as **§12.7**, including the one honest weakness: the sign control is **persistence-conditional** (5/1/1/1 without it, 1/0/0/0 with it), and 2022 is only one city deep, so the claim is "no second instance among 395 blocks" and never "no other city had one in 2022". (b) **ARENA-006** answered the question ARENA-003 relocated: the daily 2027 block and the Ramadan 1448 block contradict each other on 174/174 values for three cities, and **each side is wrong for a different reason**. `الحمام`'s entire daily block is `الفيوم`'s, **365 of 365 dates digit-identical** (re-derived here from `data/pdf685.json`, not by re-running Arena's code); `مرسى مطروح`'s Ramadan row is `الاسكندرية`'s, **29 of 29 × 8 fields identical**; `طابا` is neither — it carries its **own latitude** to 0.002° with only the **longitude** wrong. So the Ramadan grid is sound for طابا and الحمام and the daily grid is sound for مرسى مطروح, and **no single page is right for all three** (§19.11). The model-free confirmation is a gap constant to **0.24 min across five prayers**, which is a longitude and not a method. (c) **ARENA-003's 170,820-of-170,820 is fidelity, not accuracy** — a duplicated row is, value by value, exactly what a correct row looks like, which is why two independent conversions agreed on every value and still could not have caught it. Recorded as **D-007** and as the sharpest paragraph in §19.11. (d) **The 6-of-6 Accurate Times claim in §20.6 is withdrawn.** AT's own annual 2026 export prints `05:14 06:45 11:52 14:41 17:01 18:22` for 2026-12-18, not the `05:12 06:44 11:52 14:40 16:59 18:21` the earlier entry used; the day was a rounding coincidence at a horizon setting the program does not hold on the other 364 days. AT is restated as a **comparator**: **504 / 2,046 = 24.63 %** exact against ESA Cairo 2026, zero perfect days, with offsets that are **constant per prayer** (Fajr +1.27, Asr +1.41, Maghrib +2.45, Isha +1.24 min, Sunrise/Dhuhr ≈ 0) and flat in every month, and an angle-versus-clock test (−19.237° winter, −19.285° summer) confirming a clock offset rather than a different angle. (e) **New §12.8 prices the two settings §12.3 never named.** Removing the 50 m dip — which the fitted latitude already absorbs — scores **83.96 %** against **59.68 %** with it, and sunrise/maghrib collapse to about 5 % under the dip; **no published number is retracted**, because every committed script already used −0.833°. And holding the declination at local noon, as the published pipeline does, scores **77.24 %** where iterating it at each event's own instant scores **83.96 %** — **+6.72 points**, unchanged on Dhuhr, largest on Isha (69.6 → 81.4 %), with rms residuals identical in both variants, so the gain is entirely in how often a near-miss lands on the Authority's side of the rounding boundary. §12.3 was deliberately left alone rather than retro-fitted to a different sample. (f) **New §20.8 records the first outside measurement of this project's own 2027 table**: an independent reconstruction (Mihrab Methods v1) reaches **93.65 % exact / 96.56 % within a minute** over 77 places with no refitting, and **98.22 %** on Cairo against our generator's **84.16 %** — a third party beats our shipped predictor, and the report says so. It also scores **0 of 2,190 on طابا**, every value **13–14 min early**, independently confirming §19.8's longitude error; its errors over one minute are confined to **four places, three of which are the Authority's own defects**. Folded in with SalahKit's six columns (all within a minute on all 365 days), the **7,298-value** rounding test (floor/nearest/ceil = 49.10 / 97.74 / 50.89 %), the **±0.24°** horizon insensitivity that means the archive **cannot discriminate −0.833° from −0.845°**, and the Dar al-Ifta 2017 record of an **ESA report** reproducing handwritten **1937 and 1943** Fajr tables at 19.5°. Two new ledger entries: **D-007** (fidelity is not accuracy) and **D-008** (`exact_pct`/`pm1_pct` describe scoring coverage, not agreement).
+
+- **2026-12-18** — **ARENA-007 promoted, 12/12; whole-row substitution is a recurring class, not a 2027 accident.** A run-length scan of **15,330 city-pairs** over 2022–2027 finds **four row-spans in three distinct city-pairs across two products**: الحمام ≡ الفيوم (2027, 365 days), مرسى مطروح ≡ الاسكندرية (Ramadan 1448, 29 days), and **كاترين ≡ الطور — 92 days in Q4 2023 and 91 days in Q4 2024** — the last two invisible to the whole-year comparison (which returns only one exact duplicate) and caught only by longest-run detection. The 47.4 km separated pair cannot share a rounded minute under the model (0 same-round days per year, max 1.93 min Oct–Dec), yet the Authority served identical values for 92 and 91 consecutive days; the strip matches الطور's fitted position (5-prayer RMS 0.616 vs 1.213 in 2023, 0.564 vs 1.129 in 2024). Raw saved pages confirm the duplicate rows are in the served HTML, and boundary dates confirm the exact windows (2023-09-30 distinct → 2023-10-01 identical → 2024-01-01 distinct; 2024-10-01 distinct by 1 min in Asr → 2024-10-02 identical → 2025-01-01 distinct). Innocent near-pairs are ruled out by the same model (العاشر من رمضان/بدر 19.6 km, 261 days/yr; المحلة الكبري/كفر الشيخ 14.4 km, 291 days/yr). Written up as **§19.12**; §12.2 timeline extended; §12.5 raw-page note added; new **D-009** requires longest-identical-run QA in every future harvest; **A7 closed** and **A8** opened. No shipped deliverable changed.

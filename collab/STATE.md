@@ -18,6 +18,7 @@ Last updated: 2026-12-18
 | QWEN-001 | Qwen | documentary parameter timeline; 19° → 19.5°; Bolbol sunset error | **11/12** | **promoted** — see D-005 |
 | ARENA-005 | Arena | exhaustive transient hunt over 395 city-year blocks; the test §12.6 left behind | **11/12** | **promoted** — one instance, and it is the same one |
 | ARENA-006 | Arena | which 2027 page is right: per-city position fit, two copied rows, one longitude error | **11/12** | **promoted** — see §19.11, D-007 |
+| ARENA-007 | Arena | row-duplicate scan across 2022–2027; whole-row copying is a recurring class | **12/12** | **promoted** — see §19.12, D-009 |
 
 ## Open contradictions
 
@@ -47,6 +48,7 @@ number, so nothing is left standing against the record.
 | Three-city daily vs Ramadan contradiction | **settled per city.** The Ramadan grid is sound for طابا and الحمام, the daily grid is sound for مرسى مطروح; no single page is right for all three. Two whole rows were copied from other cities, one on each side | ARENA-006, §19.11 |
 | 2022 June transient, is it alone? | **one instance in 395 city-year blocks / 876 events.** The single hit is the known `منوف` 2022-06-03 event; 6 of the 8 near-misses are §12.2 wrong-coordinate cities, separated only by persistence | ARENA-005, §12.7 |
 | What a 100 % agreement means | **fidelity, not accuracy.** A digit-identical copied row is, value by value, what a correct row looks like. Two independent conversions agreed on 170,820 values and could not have caught it | D-007, §19.11 |
+| Row-duplicate defect class | **four row-spans in three distinct city-pairs across two products** — الحمام ≡ الفيوم 2027 (365 d), مرسى مطروح ≡ الاسكندرية Ramadan 1448 (29 d), كاترين ≡ الطور Q4 2023 (92 d) and Q4 2024 (91 d). Run-length detection is required; whole-year comparison sees only one. Raw HTML confirms the كاترين strips are Authority-served; boundaries exact | ARENA-007, §19.12, D-009 |
 | Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
 
 ## What is genuinely open
@@ -98,3 +100,9 @@ number, so nothing is left standing against the record.
    with a ±0.24° width for a 0.05-minute rise in RMSE. Recorded as open so that no
    future card claims one of them has been measured. Closing it needs unrounded
    seconds from the Authority, not more minute-valued fitting.
+10. **What causes the Q4 كاترين/الطور row copy?** ARENA-007 found كاترين
+    carrying الطور's exact values in Q4 2023 (2023-10-01 → 12-31, 92 days) and
+    Q4 2024 (2024-10-02 → 12-31, 91 days), confirmed in raw served HTML at the
+    boundaries. Both windows end on 31 December; why they start in October and
+    why 2025 returns to normal is unknown. A quarter-batch assembly defect is
+    the obvious hypothesis but not yet tested.
