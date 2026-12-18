@@ -20,6 +20,8 @@ Last updated: 2026-12-18
 | ARENA-006 | Arena | which 2027 page is right: per-city position fit, two copied rows, one longitude error | **11/12** | **promoted** — see §19.11, D-007 |
 | ARENA-007 | Arena | row-duplicate scan across 2022–2027; whole-row copying is a recurring class | **12/12** | **promoted** — see §19.12, D-009 |
 | QWEN-002 | Qwen | astronomy-free change-point scan; 788 DST, 74 candidates in 20 cities; 2023-05-03 / 2024-01-01 batches | **9/12** | **promoted in part** — 2024-01-01 16-city exit and منوف confirmed; May 3 is a 4-day excursion, sustained May 10; see D-010 |
+| ARENA-008 | Arena | Q4 copy boundary, scope and mechanism; 9-day June run; negative regeneration; generation undatable | **11/12** | **promoted with corrections** — see §19.12, D-011 |
+| QWEN-003 | Qwen | hijri audit: static default 2022–2025 vs computed 2026–2027; boundary 2026-01-01 | **11/12** | **promoted with corrections** — see §17.5, D-012 |
 
 ## Open contradictions
 
@@ -50,6 +52,8 @@ number, so nothing is left standing against the record.
 | 2022 June transient, is it alone? | **one instance in 395 city-year blocks / 876 events.** The single hit is the known `منوف` 2022-06-03 event; 6 of the 8 near-misses are §12.2 wrong-coordinate cities, separated only by persistence | ARENA-005, §12.7 |
 | What a 100 % agreement means | **fidelity, not accuracy.** A digit-identical copied row is, value by value, what a correct row looks like. Two independent conversions agreed on 170,820 values and could not have caught it | D-007, §19.11 |
 | Row-duplicate defect class | **four row-spans in three distinct city-pairs across two products** — الحمام ≡ الفيوم 2027 (365 d), مرسى مطروح ≡ الاسكندرية Ramadan 1448 (29 d), كاترين ≡ الطور Q4 2023 (92 d) and Q4 2024 (91 d). Run-length detection is required; whole-year comparison sees only one. Raw HTML confirms the كاترين strips are Authority-served; boundaries exact | ARENA-007, §19.12, D-009 |
+| Q4 كاترين ≡ الطور copy | **Boundary/scope/mechanism**: all six columns switch together at 2023-10-01 and 2024-10-02; 4 copies among 36 runs ≥5 d (15,330 pair-years; 31 collisions, 1 close-pair; 557 city-days), including a 9-day run 2023-06-07 → 06-15; 0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries (not a table regeneration); mechanism (per-row state / quarter-batch fill / seasonal fallback) undecided; generation undatable (731 fetch timestamps all 2026-12-07) | ARENA-008, §19.12, D-011 |
+| Hijri column | **Two regimes**: 1,461 static dates (2022–2025; 89,731 rows) carry one default «30 ربيع الأول 1448»; 708 computed dates (343 in 2026 + 365 in 2027) carry data-date Hijri from 2026-01-01; 2026-09-12 computed equals default (1,462 matching dates, 707 transitions); 708 distinct labels, 0 dates vary by city | QWEN-003, §17.5, D-012 |
 | 2023 wrong-coordinate table: entry and exit | **14 cities toggle together**: wrong 3–6 May, normal 7–9 May, wrong again 10 May–31 Dec 2023; normal from **1 Jan 2024**. الحمام and طابا were already wrong (no May toggle). An astronomy-free change-point scan finds the 3 May entry and exact 16-city 1 Jan 2024 exit; its 14-day merge suppresses the 7 May reversal and 10 May return | QWEN-002, §12.2, §12.4, D-010 |
 | Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
 
@@ -105,9 +109,14 @@ number, so nothing is left standing against the record.
    with a ±0.24° width for a 0.05-minute rise in RMSE. Recorded as open so that no
    future card claims one of them has been measured. Closing it needs unrounded
    seconds from the Authority, not more minute-valued fitting.
-10. **What causes the Q4 كاترين/الطور row copy?** ARENA-007 found كاترين
-    carrying الطور's exact values in Q4 2023 (2023-10-01 → 12-31, 92 days) and
-    Q4 2024 (2024-10-02 → 12-31, 91 days), confirmed in raw served HTML at the
-    boundaries. Both windows end on 31 December; why they start in October and
-    why 2025 returns to normal is unknown. A quarter-batch assembly defect is
-    the obvious hypothesis but not yet tested.
+10. **What causes the Q4 كاترين ≡ الطور row copy, and the 9-day June 2023 copy?**
+    ARENA-007 found كاترين carrying الطور's exact values for 92 days in Q4 2023
+    (2023-10-01 → 12-31) and 91 days in Q4 2024 (2024-10-02 → 12-31), in the
+    Authority's served HTML; ARENA-008 adds a 9-day run 2023-06-07 → 06-15, shows
+    all six columns switch together, and rules out a table-wide regeneration
+    (0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries,
+    while the May 2023 and May 2024 regressions are recovered). Both Q4 windows end
+    on 31 December; 2025 returns to normal. Per-row state, quarter-batch row-fill and
+    seasonal lookup fallback remain undecided, and generation cannot be dated from
+    the archive (731 fetch timestamps all 2026-12-07; Hijri frozen). Closing it needs
+    an external generation record or a fresh copy captured with its boundary page.

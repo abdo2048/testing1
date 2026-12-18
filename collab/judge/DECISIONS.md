@@ -589,6 +589,93 @@ records the merge rule. No reconstruction number or shipped deliverable changed.
 
 ---
 
+---
+
+## ARENA-008 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** The pair-year scan runs as written (`collab/arena/scripts/a8_q4_copy.py`,
+output `collab/arena/out/a8_q4_copy.json`) and reproduces the headline: across **15,330
+city-pair-years** (pairs with ≥300 shared dates) there are **36 runs of ≥5 identical days**
+— **4 copies**, 31 collisions and 1 close-pair. The four copies are the 2027 الحمام ≡ الفيوم
+run (365 days), the two Q4 كاترين ≡ الطور runs (92 days from 2023-10-01 and 91 days from
+2024-10-02) and a **9-day run 2023-06-07 → 2023-06-15**; **557 city-days** in total.
+Boundaries are exact and move all six columns together: 2023-09-30 0/6 identical → 2023-10-01
+6/6, and 2024-10-01 5/6 → 2024-10-02 6/6 (10-01's 5/6 occurs on 9 other 2024 days, so it is
+ordinary rounding). The June 2023 episode starts the day after a single-day +16 min Maghrib
+error in الطور on 2023-06-06 and ends when كاترين drops 3 min on Fajr and Sunrise on 06-16
+while الطور does not.
+
+**What is also promoted: the negative regeneration result and the dating limit.** At the
+copy boundaries the number of cities with a ≥1 min sunrise discontinuity is **0/81**
+(2023-10-01), **0/79** (2024-10-02) and **0/81** (2023-06-07), while the same detector
+recovers the May 2023 (19/81) and May 2024 (11/79) regression clusters. The copy is confined
+to one row, not a table regeneration. All 2023–2024 pages were fetched in the single
+2026-12-07 run (731 distinct fetch timestamps for the pair, 15:26:07 → 17:14:37 Z), and the
+Hijri column is frozen for those years (§17.5); the archive cannot date generation. The three
+candidate mechanisms (per-row state, quarter-batch row-fill, seasonal lookup fallback) remain
+undecided, and the card says so.
+
+**What is corrected (E1).** The card's numbers do not all match its own output. The script
+prints a collision base rate of **25.1%** for the 2023-10-29 الحمام/الفيوم run (89/354,
+excluding both ≥5-day runs); the prose says **35.5%**. Excluding only the 6-day run gives
+94/359 = 26.2%, so neither denominator yields 35.5%. 2024-10-01's 5/6 score occurs on **9
+other days**, not 10. The non-copy long runs number **32** (31 collisions + 1 close-pair),
+not 31. **233** is ever-identical **pair-years** over **92 distinct pairs**, not 233 pairs.
+The claim that `data/raw/esa/` does not exist is false in the owner's working tree (it is the
+untracked raw cache; the JSON hardcodes `raw_dir_present: false` while the script prints
+True). The 15,330 and 233 totals are not printed directly by the script; both were
+independently reproduced from the export (15,330 = C(81,2)+C(79,2)+3·C(78,2); 233 from the run
+histogram). R1 passes because the script runs and prints the headline, but E1 is **1** for
+these numeric misstatements.
+
+**Score.** R1 pass · E1 1 · F1 2 (five named falsifiers) · S1 2 (measurement and the
+"What the archive cannot separate" interpretation are separate) · I1 2 (independent
+pair-run scan, different method from the judge's fits) · C1 2 (adds boundary, scope, a
+ninth-day episode, the negative regeneration result and the dating limit to §19.12).
+**11/12, promoted with corrections.**
+
+**What changes in the record.** `FINDINGS.md` §19.12 gains the boundary/scope/mechanism and
+dating paragraphs; §12.2 notes the 9-day run and row-confined result; D-011 records the
+required copy-report format. No shipped deliverable changed.
+
+---
+
+## QWEN-003 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `q4_hijri.py` runs as written and prints the card's raw counts over the
+full export: 2,169 dates, 0 dates with more than one `hijri` value, 708 distinct labels,
+89,809 rows / 1,462 dates carrying «30 ربيع الأول 1448». The substantive finding is right
+and overturns the earlier "page-timestamp artefact" reading: the `hijri` field has two
+regimes. **2022–2025 is a single frozen default string** on every date and city (1,461 dates,
+89,731 rows). **From 2026-01-01 it is the computed Hijri date of the requested `date`**:
+2026-01-01 is 12 Rajab 1447 and advances one Hijri day per Gregorian day (2026-09-11 29
+Rabi I → 09-12 30 Rabi I → 09-13 1 Rabi II; 2027-01-01 23 Rajab 1448). The computed regime
+covers **708 dates**: all 343 present 2026 dates (2026-01-01 → 2026-12-09; 22 later December
+dates are absent from the export) plus all 365 2027 dates. The 2026-01-01 default→computed
+switch is a datable change in page behaviour, not a harvest timestamp; the field cannot date
+a harvest and is unusable as a date key for 2022–2025.
+
+**What is corrected (E1).** The card conflates string equality with regime. 2026-09-12's
+computed label legitimately equals the default string (30 Rabi I 1448), so the modal string
+covers **1,462 dates = 1,461 static dates (2022–2025) + that one computed coincidence**, not
+"1,462 dates (2022–2025)". Likewise **708** dates are computed (2026–2027), not 707; the 707
+figure is the number of label-to-label transitions between consecutive present dates (the
+first computed date, 2026-01-01, has no predecessor in the archive). The boundary itself
+(2026-01-01) is unaffected. E1 is **1**, not 2, for the off-by-one regime classification.
+
+**Score.** R1 pass · E1 1 · F1 2 (three named falsifiers) · S1 2 (measurement and
+interpretation separate) · I1 2 (independent full-export audit with a different method and
+scope from the judge's earlier 116,483-row scan) · C1 2 (corrects the canonical §17.5 claim
+about what the `hijri` column is). **11/12, promoted with corrections.**
+
+**What changes in the record.** `FINDINGS.md` §17.5 is rewritten to the two-regime statement
+with the corrected 1,461 / 708 date split; D-012 records the rule. No shipped deliverable
+changed.
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -680,3 +767,30 @@ alongside smoothed steps. Consequence: `FINDINGS.md` §12.2 dates the regression
 of the eight-month defect. The same rule applies to any future scan of the archive:
 a short excursion passing the persistence gate is not a durable regime change, and a
 durable change may begin after a transient that the merge discarded.
+
+
+**D-011 — A row-copy report must give boundary, scope, non-regeneration and dating
+separately, and its prose numbers must match its own script.** ARENA-008 showed the Q4
+كاترين ≡ الطور copy switches all six columns at once (2023-09-30 0/6 → 2023-10-01 6/6;
+2024-10-01 5/6 → 2024-10-02 6/6) and that **0/81** and **0/79** cities show a ≥1 min
+sunrise discontinuity at the 2023-10-01 and 2024-10-02 boundaries, while the same detector
+finds the May 2023 and May 2024 regression clusters — so the copy is row-confined, not a
+table regeneration. It also recovered a **9-day run 2023-06-07 → 06-15** for the same pair
+and established that all 2023–2024 pages carry 2026-12-07 fetch timestamps, so generation
+cannot be dated from the archive. Future copy reports must state the pair-year denominator,
+last distinct day / first identical day, the table-wide boundary discontinuity count, the
+candidate mechanisms not excluded, and the dating evidence separately; collision base rates
+and counts must be quoted from the script output or recomputed, never approximated. When a
+card's prose and its own script disagree, the script's measurement is recorded and the prose
+number loses an E1 point (D-003 governs contradictions with the canon, not internal
+inconsistency).
+
+**D-012 — Treat the archive's `hijri` column as two regimes, never as a timestamp.** QWEN-003
+established that 2022-01-01 → 2025-12-31 is one frozen default string (1,461 dates, 89,731
+rows), while 2026-01-01 → 2027-12-31 is the computed Hijri of the requested data date (708
+dates: 343 present in 2026 + 365 in 2027). One computed date (2026-09-12) equals the default
+string by coincidence; equality of strings must not be used to assign regime membership, and
+the 707 label transitions are not the number of computed dates (2026-01-01 is the first
+computed date and has no prior row). Consequence: never key or date a harvest by `hijri`;
+2022–2025 values are a placeholder, 2026–2027 values are proper data-date Hijri for present
+dates only.
