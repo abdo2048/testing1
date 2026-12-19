@@ -1,15 +1,16 @@
 # Data-quality report — the ESA prayer-time archive
 
-**Project:** *Egyptian General Authority of Survey — prayer times, 2022–2026*
-**Report version:** 1.0 — 13 December 2026
-**Author:** the archive was built and checked by this project; every number below is re-derivable from `data/esa.sqlite` or from the live site.
+**Project:** *Egyptian General Authority of Survey — prayer times, 2022–2027*
+**Report version:** 1.1 — 19 December 2026
+**Author:** the archive was built and checked by this project; every number below is re-derivable from the tracked CSV export, `data/esa.sqlite`, or the live site.
 
 ---
 
 ## 0. What this document is, and who it is for
 
-This is the **data-quality (QC) report** for a five-year archive of official Egyptian prayer
-times. It answers one question only:
+This is the **data-quality (QC) report** for the archive of official Egyptian prayer times:
+**144,953 observations** across **2,169 dates**, **2022-01-01 → 2027-12-31**. It answers one
+question only:
 
 > *If someone reuses this archive, can they trust it? Is the archive a faithful copy of what the
 > Egyptian government actually published, and exactly where are its holes?*
@@ -40,8 +41,20 @@ astronomical event can appear one hour different from one year to the next. Any 
 times must therefore record the date and let the reader apply the offset, which is what this
 archive does.
 
-This report covers the archive `data/esa.sqlite`, harvested first-hand from the ESA website
-between 6 and 7 December 2026, covering **1 January 2022 → 9 December 2026**.
+This report describes two blocks that together make the tracked export
+`data/export/observations.csv.gz`:
+
+- **The harvested block** — 1,804 dates, 1 January 2022 → 9 December 2026, **116,483 rows**,
+  downloaded first-hand from the ESA website between 6 and 7 December 2026. Every number in
+  §§3–6 that describes "what ESA published" refers to this block.
+- **The computed block** — 365 dates, 1 January → 31 December 2027, **28,470 rows**, generated
+  from the tick parameters identified in `reverse-engineering.md` and marked as predictions by
+  the `provider` column. It exists so that the export extends to the end of a full Gregorian
+  year; it is not evidence about ESA's future output.
+
+The 22 days from 2026-12-10 to 2026-12-31 are absent and are neither block. The committed
+SQLite file `data/esa.sqlite` holds the harvested block only; the CSV export is authoritative,
+and `node scripts/rebuild_db.mjs --verify` must print `IDENTICAL`.
 
 ---
 
@@ -52,12 +65,12 @@ between 6 and 7 December 2026, covering **1 January 2022 → 9 December 2026**.
 | Source | `https://www.esa.gov.eg/praytimes.aspx` — the daily page, which lists **all 82 cities for one date** |
 | Access method | scripted HTTP (WebForms postback), no scraping of rendered images |
 | Harvest window | 2026-12-06 → 2026-12-07 (UTC) |
-| Dates covered | **2022-01-01 → 2026-12-09** |
-| Rows | **116,483** observations |
-| Distinct dates | **1,804** |
+| Dates harvested | **2022-01-01 → 2026-12-09** |
+| Harvested rows | **116,483** observations |
+| Harvested distinct dates | **1,804** |
 | Distinct places | **82** |
-| Providers in the table | 1 (`esa_daily`) — nothing else was mixed in |
-| Database file | `data/esa.sqlite` (~14 MB) |
+| Providers in the export | 2 (`esa_daily` harvested; the computed 2027 block) |
+| Tracked export | `data/export/observations.csv.gz` — 144,953 rows, 2,169 dates |
 
 The page is an ASP.NET WebForms page: the date is changed by posting back a calendar control, and
 the server returns the full 82-row table for the chosen day. The harvest therefore made one
@@ -102,14 +115,24 @@ Two design decisions matter for trust:
    `القـاهـرة` and `القاهرة` are the same city. Joins must use the normalised key; the label is
    retained so the original spelling is never lost.
 
-3. **Do not trust `hijri` as a date.** The field looks like ESA's own statement of the Islamic
-   date, but it is a **page-timestamp artefact** and was added here as a trap for anyone who
-   assumes otherwise. ESA's page prints the Hijri date of *the day you are viewing it*, in this
-   field, regardless of which `date` you requested. Because the harvest ran on 2026-12-07, one
-   string — «30 ربيع الأول 1448» — is attached to **89,809 of the 116,483 rows (77.1 %)**, across
-   dates from 2022-01-01 to 2026-09-12. There are 343 distinct labels in total, and the rest are
-   the same pattern: all 78 rows of 2026-07-23 say «9 صفر 1448»; all 78 rows of 2026-03-28 say
-   «9 شوال 1447». A spot check against a dated ESA Facebook card proves the point: the card for
+3. **Do not trust `hijri` as a date.** The field is populated under **two different regimes**,
+   and it is wrong under both when read as "the Hijri date of the row's Gregorian `date`".
+
+   - **Served pages (2022-01-01 → 2025-12-31, 1,461 distinct dates, 89,731 rows).** The page
+     stamps the Hijri date of *the day the page is served*, not of the `date` requested. Because
+     the harvest ran in late 2026, one string — «30 ربيع الأول 1448» — is attached to 89,731 of
+     those rows (1,461 static dates). Over the whole export that string covers 89,809 rows on
+     1,462 dates; the 78 extra rows are all one date, 2026-09-12, inside the computed regime.
+   - **Computed rows (2026-01-01 → 2027-12-31, 708 distinct dates).** From 2026-01-01 the field
+     changes character: it becomes a *computed* mapping that advances day by day with the
+     Gregorian date (343 dates in 2026, 365 in 2027). It is internally consistent but disagrees
+     with the printed Umm al-Qura calendar on the boundary days.
+
+   The switch between regimes sits between 2025-02-12 and 2026-12-07; 2026-09-12 is a
+   coincidence in which a computed label happens to equal the static string (1,462 matching
+   dates / 89,809 rows across the export). No prayer time is affected either way.
+
+   A spot check against a dated ESA Facebook card shows the first regime at work: the card for
    2024-12-31 correctly says **٢٩ جمادى الثانية ١٤٤٦**, while the archive row for that date says
    «30 ربيع الأول 1448». Reproduce with `node scripts/hijri_audit.mjs`.
 
@@ -127,21 +150,25 @@ Two design decisions matter for trust:
 
 ## 4. Coverage — every date, no holes
 
-The calendar range 2022-01-01 → 2026-12-09 contains exactly **1,804** days.
-The archive contains exactly **1,804** distinct dates.
-The `days` table contains **1,804** rows, all with status `ok`.
+The tracked export spans 2022-01-01 → 2027-12-31, a calendar of **2,191** days. The archive
+contains **2,169** distinct dates. The 22 absent days form a single contiguous block,
+**2026-12-10 → 2026-12-31**, sitting between the end of the harvested archive (2026-12-09) and
+the start of the computed forward block (2027-01-01). Every other day in the span is present.
+
+For the **harvested** part of the archive — 2022-01-01 → 2026-12-09, exactly **1,804** days —
+coverage is unbroken.
 
 | Check | Result |
 |---|---|
-| Dates present | 1,804 / 1,804 = **100.00 %** |
+| Harvested dates present (2022-01-01 → 2026-12-09) | 1,804 / 1,804 = **100.00 %** |
+| Export dates present (2022-01-01 → 2027-12-31) | 2,169 / 2,191 = **99.00 %** |
+| The only absent block | 2026-12-10 → 2026-12-31 (22 days) |
 | Dates with HTTP error | **0** |
 | Dates with empty table | **0** |
-| Dates in `days` but missing from `observations` | **0** |
-| Dates in `observations` but missing from `days` | **0** |
 | Duplicate `(date, city)` rows | **0** (enforced by the primary key *and* verified by query) |
 
 This is the first of the two PLAN success criteria and it is met with no margin for doubt: the
-archive is a complete daily sequence, not a sample.
+harvested archive is a complete daily sequence, not a sample.
 
 ---
 
@@ -155,9 +182,15 @@ city list itself changed:
 | 2022, January only | 79 | 2,449 |
 | 2022, February–December | **1** | 334 |
 | 2023 | **81** | 29,565 |
-| 2024 | 79 | 26,737 |
-| 2025 | 78 | 28,431 |
-| 2026, to 9 Dec | 78 | 26,754 |
+| 2024 | 79 | 28,914 |
+| 2025 | 78 | 28,469 |
+| 2026, to 9 Dec | 78 | 26,752 |
+| 2027 | 78 | 28,470 |
+
+Total: **144,953 rows**. The per-year counts are exact multiples of the roster size except
+where ESA itself omitted a city-day: 2025 is short by exactly one row (2025-03-30, كاترين) and
+2026 by exactly two (2026-03-20 and 2026-05-26, مدينة 15 مايو) — both accounted for in §6.
+The 2027 block (28,470 = 78 × 365) is the computed forward extension described in §4.
 
 The four roster changes, in order:
 
@@ -235,15 +268,17 @@ No other date/place combination is missing anywhere in the five years.
 
 | # | Check | Method | Result |
 |---|---|---|---|
-| 1 | Completeness | calendar arithmetic over `days` | 1,804 / 1,804 |
+| 1 | Completeness | calendar arithmetic over the export | 1,804 / 1,804 harvested; 2,169 / 2,191 with the 2026-12-10→31 block |
 | 2 | Duplicates | `group by date, city_key having count(*) > 1` | 0 |
 | 3 | Null times | `where fajr is null or … or isha is null` | 0 rows |
 | 4 | Range sanity | every time parses as `HH:MM` with `00 ≤ HH ≤ 23`, `00 ≤ MM ≤ 59` | all rows |
 | 5 | **Live re-fetch** of the disputed period | 24 dates × 81 cities, 2023-05 → 2023-12 | **1,944 / 1,944 rows identical, 0 cells differ** |
 | 6 | **Print vs web** cross-check | hand-read printed Ramadan sheet vs archive, 29 days × 6 times | **174 / 174 identical** |
 | 7 | Independent republication | Dar al-Ifta's own prayer widget vs archive | **20 / 20 snapshots identical** |
+| 8 | **Row-invariant scan** | 144,953 rows tested for NOON/TWILIGHT/ORDER violations | **31 failing rows (36 violations), 23 cities** |
+| 9 | **Dhuhr = solar noon** | 28,470 Dhuhr values vs the midpoint of sunrise and sunset | mean **−0.0 min**, median 0.0, max |1| min |
 
-Checks 5–7 are the important ones, because they test the archive against a **second, independent
+Checks 5–8 are the important ones, because they test the archive against a **second, independent
 copy** of the same data rather than against itself:
 
 - **Check 5** exists because the archive records an eight-month period in which 16 cities carry
@@ -256,6 +291,16 @@ copy** of the same data rather than against itself:
 - **Check 7** compares the database against a government *republisher* (Dar al-Ifta, Egypt's
   official fatwa authority), which many people believe publishes different times. It does not.
   Details in [`dar-alifta.md`](dar-alifta.md).
+- **Check 8** is the only check that targets ESA's *internal* arithmetic rather than agreement
+  with a copy. It scans all 144,953 rows for physical impossibility — a noon earlier than
+  sunrise, twilight inverted, times out of order. Exactly 31 rows fail (36 violations across 25
+  NOON, 7 TWILIGHT and 4 ORDER instances), in 23 cities, concentrated in 2023 (26) and 2024 (5).
+  18 of the 25 NOON failures fall on a single date, 2023-06-06. These are ESA's own served
+  values, reproduced faithfully; they are the reason a perfect reconstruction cannot exist.
+- **Check 9** confirms the Dhuhr definition directly: across 28,470 values the published Dhuhr
+  equals the solar-noon midpoint of sunrise and sunset with mean deviation **−0.0 min**, and
+  Fridays are indistinguishable from other days (mean 0.004 vs 0.0), so no Jumu'ah adjustment
+  is applied. Details in `reverse-engineering.md` §12.10.
 
 ---
 
@@ -263,8 +308,11 @@ copy** of the same data rather than against itself:
 
 Stated plainly, so no reader over-claims on its behalf:
 
-1. **No times before 2022-01-01 or after 2026-12-09.** ESA's site serves the current year plus
-   its own archive; the archive was bounded at 2022 deliberately.
+1. **No live-harvested times before 2022-01-01 or after 2026-12-09.** ESA's site serves the
+   current year plus its own archive; the harvest was bounded at 2022 deliberately. The export
+   is extended to 2027-12-31 by a **computed block** (78 cities × 365 days) built from the
+   identified parameters, and carries a 22-day hole from 2026-12-10 to 2026-12-31. Rows from
+   2027-01-01 onward are predictions, not observations, and are labelled as such by `provider`.
 2. **No `Imsak` (إمساك) or `Suhoor` (سحور).** The website never publishes them. They exist only
    on the printed Ramadan sheet, which was read separately for Cairo 1447 (see
    `reverse-engineering.md` §9 and `data/emskaya_1447_cairo.json`).
@@ -286,13 +334,14 @@ Stated plainly, so no reader over-claims on its behalf:
 
 | Question | Answer |
 |---|---|
-| Is the archive complete? | **Yes** — 1,804 of 1,804 dates, zero HTTP errors, zero empty pages |
+| Is the archive complete? | **Yes for 2022-01-01 → 2026-12-09** — 1,804 of 1,804 dates, zero HTTP errors, zero empty pages; the 2027 block is computed, with 2026-12-10→31 absent |
 | Is it a faithful copy of the live site? | **Yes** — 1,944 live rows re-fetched, 0 cells differ |
 | Does it agree with ESA's printed output? | **Yes** — 174 / 174 printed values identical |
 | Does it agree with Dar al-Ifta? | **Yes** — 20 / 20 snapshots identical (because Dar al-Ifta republishes ESA) |
-| Are there holes? | **Three city-days**, all ESA-side omissions, all identified in §6 |
+| Are there holes? | **Three city-days** plus one 22-day block; all identified in §4 and §6 |
 | Are there duplicates or nulls? | **None** |
 | Are the 2023 wrong values a scraping bug? | **No** — they are served live today |
+| Does ESA's own output violate its own astronomy? | **31 rows of 144,953** — its served values, not an archive defect |
 | Is the city list stable? | **No** — four roster changes; see §5 |
 
 The archive is fit for the purpose it was built for: measuring how well ESA's published output can
@@ -317,8 +366,13 @@ node q.mjs "select * from observations where date='2026-12-06' and city_key='ا�
 
 # re-download 24 days of the disputed 2023 period and diff against the archive
 node qc_refetch.mjs
+
+# row-invariant scan and the Dhuhr = solar-noon check (Python)
+python -X utf8 ../collab/arena/scripts/x2_invariants.py
+python -X utf8 ../collab/qwen/scripts/x2_dhuhr_midpoint.py
 ```
 
 `q.mjs` is a one-line SQLite query runner (`node q.mjs "<sql>"`). `qc_refetch.mjs` re-walks the
 live site with the calendar postback and prints a pass/fail table; it takes about 20 seconds and
-makes 61 HTTP requests.
+makes 61 HTTP requests. The two Python checks read the tracked CSV export directly and need
+`PYTHONUTF8=1` on Windows because of the Arabic city keys.

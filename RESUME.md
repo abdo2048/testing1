@@ -88,7 +88,7 @@ We tested that engine against our own archive (it never had it): **100.000 % on 
 | `city_fit.mjs` | **Per-city** lat/lon/angles over the clean 2024+ era → `data/city_fit.json`; 81.20 % exact / 99.778 % ±1. |
 | `fb_card_check.mjs` | ESA Facebook cards vs archive (2024-12-31, 30/30) and vs our model (2026-12-14, out-of-sample 27/30). |
 | `fb_card_crop.py` | Crops card table/header regions; keeps crops ≤1800 px so vision does not downsample. |
-| `hijri_audit.mjs` | `hijri` column census — 343 labels, 89,809 rows sharing one string; proves it is a page-timestamp artefact. |
+| `hijri_audit.mjs` | `hijri` column census — 343 labels, 89,809 rows sharing one string; two regimes (static 2022–2025 default, computed from 2026-01-01), never usable as a date key. |
 | `probe_2022_rows.mjs` | Proves the Feb–Dec 2022 single-row pages are site-side (city = منوف). |
 | `bolbol_check.mjs` | Reproduces the 2015 Benha paper's ESA test case 6/6. |
 | `emskaya_validate.mjs` | Hand-read Ramadan 1447 insakiyya → 174/174 vs archive; writes `data/emskaya_1447_cairo.json`. |
