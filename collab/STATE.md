@@ -24,6 +24,9 @@ Last updated: 2026-12-19
 | QWEN-003 | Qwen | hijri audit: static default 2022–2025 vs computed 2026–2027; boundary 2026-01-01 | **11/12** | **promoted with corrections** — see §17.5, D-012 |
 | QWEN-004 | Qwen | one national angle: formula-free pair and latitude-bin interval test, 2022–2027 | **11/12** | **promoted with corrections** — see §8.1, §12.9, D-013 |
 | ARENA-009 | Arena | Internet Archive sweep of praytimes.aspx: 50 usable captures; 6/6 in-window pair copies identical, 0/44 out; service brackets 146 d / 11 d / 23 d | **11/12** | **promoted with corrections** — see §19.12, D-016 |
+| ARENA-010 | Arena | A4 model limits: one national seasonal angle drift; "elevation" is the horizon; TWO/6اكتوبر claims not promoted | **11/12** | **promoted with corrections** — see §12.10, D-017, D-018 |
+| ARENA-011 | Arena | X1 headline rebuilt independently: 81.42 % exact / 98.32 % ±1; sample/column prose corrected | **11/12** | **promoted with corrections** — see §12.11, §12.3, D-019 |
+| ARENA-012 | Arena | X2 self-consistency scan: 31 failing rows, 18 on 2023-06-06; threshold/sample corrections | **11/12** | **promoted with corrections** — see §12.12, D-020 |
 
 ## Open contradictions
 
@@ -44,7 +47,10 @@ number, so nothing is left standing against the record.
 | Asr | Standard Shafi'i (shadow factor 1) | §8.1, §8.4 |
 | Horizon | −0.833° (independently recovered: −0.825°, agree to 0.008°) | §15, §18, ARENA-001 |
 | Rounding | Nearest minute, never truncate | §8.2 |
-| Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values) | §12.3 |
+| Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values = 116,149 rows on القاهرة's 1,470 dates; Meeus; full 2022–2026 export 698,874 monotone values) | §12.3, D-017 |
+| Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 8,946 missing-city values − 1,980 Cairo-date-set values) | §12.11, D-019 |
+| Model limits (2025-01→2026-12) | Baseline 85.88 % exact / 99.93 % ±1; national seasonal angle term reaches 90.42 % / 99.98 %; free horizon 0.844° → ≤0.2 m elevation; TWO test vacuous | §12.10, D-017, D-018 |
+| Row self-consistency scan | 144,953 rows; 31 (0.021 %) fail any check (25 NOON, 7 TWILIGHT, 4 ORDER); 18 on 2023-06-06 one-column Maghrib band; 13 other failing rows | §12.12, D-020 |
 | Per-city fit, clean era | 81.20 % exact, 99.778 % ±1 (79 cities) | §12.3, §19.7 |
 | Leak vs Authority, direct | **157,314 / 157,320 identical** | §19.3–§19.4 |
 | Leak vs Authority, 2027 only, second route | **170,820 / 170,820 identical**, 78 cities, zero differences of any size | ARENA-003 |
@@ -133,3 +139,9 @@ number, so nothing is left standing against the record.
     still cannot be dated from the archive (731 fetch timestamps all 2026-12-07;
     hijri frozen as served in 2026). Closing the cause needs an external generation
     record or a fresh copy captured with its boundary page.
+11. **What produced the one-date national Maghrib band on 2023-06-06?** ARENA-012's
+    invariant scan shows 18 rows printing sunset within a 1195–1200 band (19:55–20:00)
+    while their implied sunsets span 1155–1222 (19:15–20:22), one column only. It sits
+    beside the كاترين ≡ الطور 9-day copy starting the next day (2023-06-07 → 06-15,
+    ARENA-008), and the 40-row stricter-threshold count is recorded in §12.12; whether
+    the two June anomalies share a batch cause is not established.

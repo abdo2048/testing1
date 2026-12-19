@@ -860,6 +860,173 @@ data-date Hijri on those 2024–2025 pages, and the behaviour changed somewhere 
 2025-02-12 and 2026-12-07. The 1,461 static / 708 computed counts are unchanged; D-016
 records the render-time qualifier.
 
+## ARENA-010 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `a4_model_limits.py` runs from a clean checkout (about 152 s) and
+prints the card's table, seasonal amplitudes and elevation distribution. Over the
+2025-01-01 → 2026-12-09 era (78 cities, 708 days, even train / odd test), the five-parameter
+per-city baseline scores **85.88 % exact / 99.93 % ±1 / 0.342 min rms**. Per-city angles
+(NAT, 2 params/city) score **85.50 / 99.94**; a separate sunrise/sunset horizon (ASYM, 6)
+scores **85.86 / 99.93**; per-city seasonal terms (SEAS, 9) score **90.47 / 99.98**. The
+single national four-term seasonal angle drift (SEASN, 5 + 4 national) scores **90.42 /
+99.98**, recovering essentially the whole gain with four numbers shared by the country:
+Fajr −0.083 sin −0.014 cos, Isha +0.047 sin +0.008 cos degrees; the 2025-only and
+2026-only fits agree to two decimals (−0.083/−0.012/+0.046/+0.008 and
+−0.083/−0.015/+0.048/+0.007). A free horizon lands at **0.844°** (p10 0.841, p90 0.847)
+across 78 cities, implying at most **0.2 m** of height (0 of 78 above 100 m): "fitted
+elevation" is the horizon parameter renamed. The sound consequence is that §8's
+constant-angle description needs a small national seasonal term, and the reconstruction
+ceiling is a model-shape limit, not a missing per-city parameter.
+
+**What is corrected (E1).**
+- **The TWO row is vacuous, not a failed two-regime test.** The card's era begins
+  2025-01-01, and the split date is also 2025-01-01: `split = searchsorted(dates,
+  "2025-01-01") = 0` (and the train/test slices are empty too). The first regime's
+  `[:0]` arrays receive fits that are never used; all days are fitted by the
+  second-regime parameters, and the third extra parameter is unidentifiable. The
+  reported 85.88 % and ΔAIC +468 are exactly the three-parameter penalty, not evidence
+  that a pre/post-2025 split buys nothing. The card's claim "TWO — buys nothing" is
+  not a test and is not promoted.
+- **The 6اكتوبر paragraph is untraceable and its conclusion is false.** Lines 84–93
+  report 38 %, 85.57 %, 99.69 %, `city_fit.json`'s 79.3 and a textbook-vs-Meeus swing on
+  6اكتوبر, but none of those numbers, nor any 6اكتوبر scoring, appears in
+  `a4_model_limits.py` or its outputs (only line 47's docstring mentions the city). The
+  claim that "§12.3's 80.24 % is partly an ephemeris artefact" contradicts the record:
+  `scripts/eras.mjs` already imports the Meeus implementation in `scripts/lib/sun.mjs`,
+  and an independent Meeus port reproduces §12.3's 80.24 % / 99.667 % and its per-prayer
+  table. The 85.57 % run is on a 708-day sample; `city_fit.json`'s 79.3 % covers a
+  1,074-day era, so the two are not comparable and neither indicts §12.3.
+- Minor script defects: a dead duplicate amplitude block (`amps`/`amp_vecs`), an
+  `if False else` in the SEASN refit lambda, horizon bounds never enforced, and a stale
+  docstring describing the old textbook approximation. The valid model table is
+  unaffected.
+
+**Score.** R1 pass (clean run prints the table, amplitudes and elevation distribution);
+E1 **1** for the untraceable 6اكتوبر paragraph and the misdescribed TWO row; F1 2
+(four named falsifiers); S1 2; I1 2 (independent held-out model comparison with its own
+Nelder-Mead implementation and DST step detection); C1 2 (adds the seasonal term and
+removes "fitted elevation" from the defect vocabulary). **11/12, promoted with
+corrections.**
+
+**What changes in the record.** `FINDINGS.md` §12.10 records the model-limit result and
+the TWO/6اكتوبر limits; §8.1's constant-angle wording is qualified by the national
+seasonal term; §12.3 gains the sample/ephemeris definition (D-017–D-018). No printed
+value or shipped deliverable changes.
+
+---
+
+## ARENA-011 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `x1_headline.py` runs from a clean checkout against the tracked
+export and prints the card's headline: **79 cities, 114,988 rows / 689,928 values,
+81.42 % exact and 98.32 % within ±1 min**. The per-prayer table reproduces its printed
+numbers: Fajr 72.23/96.11, Sunrise 74.53/97.50, Dhuhr 94.43/99.80, Asr 87.50/99.71,
+Maghrib 80.60/98.75, Isha 79.20/98.08. The top-five worst cities hold 10,076 of 128,219
+exact misses = **7.86 %** (the card's 8 %), and the per-city worst list matches
+(كاترين 70.3 %, سيدي براني 78.8 %, بلطيم 78.8 %, الضبعة 78.9 %, كفر الشيخ 78.9 %).
+The substantive result stands: the exact headline (80.24 %) is reproduced within
+**+1.18 points** by an independently written Meeus/inversion pipeline, while the
+published **99.667 % within ±1 is not** reproduced (98.32 %), and the independent
+Dhuhr (94.43 vs 94.7) confirms the longitude inversion. The method uses its own Meeus
+ch. 25 ephemeris, own per-era coordinate inversion from printed times, and its own DST
+step detector; the `ERA_OFFSETS`/`LAT_ERROR`/`era_lon`/`model6` code is unused.
+
+**What is corrected (E1).**
+- **The independence statement is false as written.** The card says "Nothing from the
+  project is loaded except the export itself ... never from `city_fit.json`", but
+  `x1_headline.py:150` loads `data/city_fit.json` and builds `coords`, and line 169
+  filters the sample to cities present in that file. The fitted coordinate values are
+  not used — `recover_era` is a pure inversion — so the method remains independent; the
+  provenance sentence and the "nothing loaded" claim do not.
+- **The 6,966-value count difference is mis-explained.** Published 696,894 minus
+  689,928 is 6,966 values, but it is not "81 cities × 6 columns × ~14 days" and not
+  dropped by the `len(dates) < 100` filter (which drops none of the 79 FIT cities; all
+  have at least 365 days). The exact decomposition is:
+  - the three export cities absent from `city_fit.json` account for **8,946 values**
+    (1,491 rows): ديرب نجم 2,376, منوف 4,380, ابو تشت 2,190;
+  - the canonical §12.3 sample drops **1,980 values** (330 monotone rows) on 2026 dates
+    outside Cairo's 1,470-date span (the single-city `منوف` rows);
+  - 8,946 − 1,980 = **6,966**. The full 2022–2026 monotone export has 698,874 values
+    (116,479 rows; 116,483 raw with four non-monotone rows).
+- **The column comparison is wrong.** Exactness is better on **three** columns (Asr
+  85.4 → 87.50; Maghrib 75.6 → 80.60; Isha 71.0 → 79.20), worse on **three** (Fajr,
+  Sunrise, Dhuhr), not better on four and worse on two. The ±1 figure is worse on all
+  six columns.
+
+**Score.** R1 pass (clean run prints headline and table); E1 **1** for the false
+independence/count/column prose; F1 2 (four falsifiers); S1 2; I1 2 (independent
+method; the city-list filter does not use fitted coordinates); C1 2 (sharpens the
+headline and the ±1 ceiling and confirms per-era fitting does real work). **11/12,
+promoted with corrections.**
+
+**What changes in the record.** `FINDINGS.md` §12.11 records the independent headline
+rebuild and the exact sample decomposition; §12.3 notes the 79-city/696,894 composition
+(D-017, D-019). No printed value or shipped deliverable changes.
+
+---
+
+## ARENA-012 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `x2_invariants.py` runs from a clean checkout (about 6.6 s, not
+1 s) and prints the headline invariant scan over the full export: **144,953 rows, 31
+rows (0.021 %) failing at least one check**, with **25 NOON**, **7 TWILIGHT**, **4
+ORDER** failures (36 failures over 31 rows; 23 cities; 2023: 26, 2024: 5). The
+model-free self-consistency idea is sound and finds real single-column defects. At the
+script's own thresholds, **18** of the 25 NOON failures are on **2023-06-06**, all 18
+failing only NOON; the 18-row Maghrib comparison has slope −0.0131, R² 0.0116, rms
+1.761 min (all 81 rows that day give slope 0.6458, R² 0.5523, rms 6.990; the clean
+neighbours 06-05 and 06-07 give 0.9941/0.9955/0.797 and 0.9897/0.9966/0.695). The
+other verified defects are real: Sallum's Isha prints **12:00 / 12:01** for four
+consecutive days (values `[720, 720, 721, 721]`), Taba has four NOON failures on
+2024-05-19, 05-21, 05-23 and 05-24, Abu Zenima's Dhuhr is 720 on 2024-06-17, Siwa's
+Fajr→Sunrise is 42 min on 2023-05-30/31, and the two single NOON failures are
+الصالحية الجديدة 2023-07-30 and بدر 2023-08-15. The 2023-06-06 event is genuinely a
+one-date, one-column Maghrib-band defect, not a page-wide failure.
+
+**What is corrected (E1).**
+- **The card mixes two thresholds and does not say so.** Its headline 31 failing rows
+  and 25 NOON failures use `abs(d − (s+m)/2) > 2` (`x2_invariants.py:60`). The claims
+  "21 of 25 NOON failures are 2023-06-06", "60 of 81 cities internally consistent",
+  "eight exact 20:00", the 21-offset histogram and the regression row −0.020 / R²0.023 /
+  rms1.8 come from a *stricter* unstated criterion, implied−printed > 2 min, applied to
+  that date: 21 flagged of 81 (60 unflagged), 8 exact 1200, offsets spanning 19 distinct
+  values from −22 to +45, implied values 1155–1222 (19:15–20:22) printed in a
+  1195–1200 band. Under that stricter criterion the whole-dataset failing count is
+  **40**, not 31. The card's table mixes all-81 neighbour rows with the 21-row
+  06-06 subset, and its regression figures are not computed by the script or stored in
+  `out/x2_invariants.json` (which contains only the 31 cases and summary counts). The
+  same-threshold table is the one above; if the card wants the 21-row criterion, it
+  must report the 40 row total and state the threshold.
+- **"The other 10 failures" is wrong in either count.** At the script threshold there
+  are **13** non-06-06 failing rows (7 NOON + Sallum 4 + Siwa 2); the card's 31 − 21
+  partition is the unstated stricter-threshold partition.
+- **Sallum's values:** actual `[720, 720, 721, 721]`, not the card's
+  `720, 721, 721, 721`.
+- **Taba's dates:** 2024-05-19 → 05-24 is four non-consecutive dates (19, 21, 23, 24),
+  not four consecutive days.
+- **D-008:** front matter `exact_pct: null` and `pm1_pct: null` are never explained in
+  the body; the card should say why they are null (it is an invariant-count defect card,
+  not an agreement score).
+
+**Score.** R1 pass (the clean run prints 31 failing rows and the 25/7/4 breakdown; the
+unprinted regression/21-row numbers are the E1 failure, not a failed run); E1 **1** for
+the mixed thresholds, wrong counts, wrong Sallum values and unprinted regressions; F1 2
+(four falsifiers); S1 2; I1 2 (no model, no judge parameters, row-internal arithmetic);
+C1 2 (adds a defect class and corrects ARENA-008's single-city reading). **11/12,
+promoted with corrections.**
+
+**What changes in the record.** `FINDINGS.md` §12.12 records the invariant scan with
+both threshold-qualified counts, the 2023-06-06 Maghrib band, Sallum's Isha sentinel,
+and the correction to ARENA-008's note in §19.12; D-020 requires invariant reports to
+name thresholds and keep counts on one sample. No printed value or shipped deliverable
+changes.
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -1018,3 +1185,11 @@ counts (1,461 static dates 2022–2025, 708 computed dates from 2026-01-01) stan
 export **as served in the 2026 harvest**; the site's switch between the two behaviours is
 bracketed between 2025-02-12 and 2026-12-07. When describing any archived field, name the
 serving time as well as the row date.
+
+**D-017 — §12.3's scoring sample is Meeus, not a textbook approximation, and its 696,894 values are defined by Cairo's date set.** `scripts/eras.mjs` imports `scripts/lib/sun.mjs` (Meeus ch. 25), and an independent Meeus port reproduces the 80.24 % exact / 99.667 % ±1 table and every per-prayer figure over 696,894 values. The sample is the **116,149 monotone rows on the 1,470 dates present for القاهرة** in 2022-01-01 → 2026-12-09, out of 116,479 monotone rows / 698,874 values in the full 2022–2026 export (116,483 raw rows; 330 single-city `منوف` rows / 1,980 values outside Cairo's date set dropped; 4 further non-monotone rows in the raw export). The 6اكتوبر comparison in ARENA-010 is not a correction to §12.3: its 85.57 % / 99.694 % is on 708 days, `city_fit.json`'s 79.3 % on 1,074 days, and §12.3 was already Meeus.
+
+**D-018 — A model-freedom test requires nonempty sides and a fitted parameter that can be identified.** ARENA-010's TWO split was at the first day of its era (`split=0`), so the first-regime angles were fitted on no data and the "no gain" row measured only a three-parameter AIC penalty. A split at the sample boundary is vacuous and is not evidence against a regime change. A free horizon is the same parameter as the refraction/horizon constant, not an elevation measurement unless height is independently fixed.
+
+**D-019 — An independence claim must match the imports, and a sample difference must be decomposed, not estimated.** ARENA-011's statement that no project file was loaded except the export was false: `x1_headline.py` reads `data/city_fit.json` to restrict the sample to its 79 cities (the recovered coordinates remain a pure inversion, so the method is independent). Count differences are recorded by exact decomposition: full 2022–2026 export 698,874 monotone values − 1,980 (330 single-city `منوف` rows) = §12.3's 696,894; 696,894 − 6,966 = ARENA-011's 689,928; the 6,966 = 8,946 values of the three cities absent from `city_fit.json` (ديرب نجم 2,376 + منوف 4,380 + ابو تشت 2,190) − 1,980. No `len(dates) < 100` filter dropped any of the 79 cities. The card's "better four columns, worse two" is also wrong: exact is better on three (Asr, Maghrib, Isha), worse on three (Fajr, Sunrise, Dhuhr); ±1 is worse on all six.
+
+**D-020 — An invariant or self-consistency report must state its threshold, keep its counts on one sample, and print its evidence numbers.** ARENA-012's `x2_invariants.py` threshold `abs(dhuhr − (sunrise+maghrib)/2) > 2` gives **31 failing rows / 25 NOON / 7 TWILIGHT / 4 ORDER**, with **18** NOON failures on 2023-06-06 and 13 non-06-06 failing rows. The card's 21-of-25, 60-of-81 and regression figures use a stricter stated-nowhere implied−printed > 2 min criterion applied only to that date: 21 rows, 8 exact 1200, implied 1155–1222, printed 1195–1200, 19 distinct offsets, slope −0.0201 / R² 0.0227 / rms 1.809; under that criterion the whole dataset has 40 failing rows. Mixing thresholds in one table is not one sample. Also: Sallum 2023-06-12..15 Isha is `[720, 720, 721, 721]`; Taba's four NOON dates are 2024-05-19, 05-21, 05-23, 05-24 (non-consecutive); 2023-06-06 is a national one-column Maghrib band, so ARENA-008's "+16 min Maghrib error in الطور" is one member of that band, not a lone typo. `exact_pct`/`pm1_pct` nulls must be explained in the card body.

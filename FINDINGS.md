@@ -538,6 +538,8 @@ Modelling each era with its own coordinates:
 
 Over **696 894 published values**. The 0.33 % outside ±1 minute are the corrupt tail rows (a handful of ±600‑minute entries and mis‑dated rows), not systematic error.
 
+**Sample and ephemeris (2026-12-19).** The table is produced by `scripts/eras.mjs`, which imports the Meeus ch. 25 implementation in `scripts/lib/sun.mjs`; an independent Meeus port reproduces 80.24 % exact / 99.667 % ±1 and every per-prayer figure. The 696,894 values are the **116,149 monotone rows on the 1,470 dates present for القاهرة** in 2022-01-01 → 2026-12-09, out of **116,479 monotone rows / 698,874 values** in the full 2022–2026 export (116,483 raw rows; 330 single-city `منوف` rows / 1,980 values on dates outside Cairo's set are excluded, leaving 4 further non-monotone raw rows out of the monotone count). See D-017 and §12.11.
+
 ### 12.4 What this settles
 
 - ESA's times are **fully reproducible from textbook astronomy** + the city's real coordinates. There is no secret method.
@@ -748,6 +750,119 @@ three cases matters because only the first is a single wrong printed value.
 
 Method note: this class was found by looking at the tail of a spread statistic, not by
 looking for it. See D-013.
+
+### 12.10 Model limits: a national seasonal angle term, no fitted elevation (2026-12-19)
+
+ARENA-010 tested extra freedoms against the five-parameter per-city model on
+**2025-01-01 → 2026-12-09** (78 cities, 708 days; even days train, odd days held out;
+165,672 held-out values; DST removed by detecting the 60-minute step on the model-free
+noon proxy). Every model was fitted per city on training days and scored on days it
+never saw.
+
+| model | free params | held-out exact % | held-out ±1 % | rmse min | ΔAIC |
+|---|---|---:|---:|---:|---:|
+| NAT — national angles 19.5/17.5/−0.833 | 2 per city | 85.50 | 99.94 | 0.343 | +1,029 |
+| **BASE — the canonical five** | 5 per city | **85.88** | **99.93** | **0.342** | 0 |
+| ASYM — separate sunrise/sunset horizon | 6 per city | 85.86 | 99.93 | 0.342 | +106 |
+| SEAS — per-city seasonal angle drift | 9 per city | 90.47 | 99.98 | 0.314 | −27,520.6 |
+| **SEASN — one national seasonal drift** | 5 + 4 national | **90.42** | **99.98** | **0.315** | — |
+
+The one freedom that buys accuracy is a **national seasonal term** on the two twilight
+angles: Fajr −0.083 sin(2πt/365) −0.014 cos, Isha +0.047 sin +0.008 cos degrees. Fitted
+on 2025 alone and 2026 alone the four numbers agree to two decimals
+(−0.083/−0.012/+0.046/+0.008 and −0.083/−0.015/+0.048/+0.007), so the term tracks day of
+year, not a drift between years. Per-city angles (0.38 points over a single national
+set) and a separate sunrise/sunset horizon do not pay at the printed minute. Fitting the
+horizon freely returns **0.844°** (p10 0.841, p90 0.847; 78 cities), implying at most
+**0.2 m** of height and **0 of 78** cities above 100 m: "fitted elevation" is the
+horizon parameter under another name.
+
+**Two limits in the card are not promoted.** (1) The **TWO** row (separate angle sets
+before/after 2025-01-01) is vacuous: the era itself starts 2025-01-01, so
+`searchsorted(dates, "2025-01-01") = 0`; the first regime is fitted on an empty slice,
+every day is fitted by the second-regime angles, and the third extra parameter is
+unidentifiable. Its 85.88 % and ΔAIC +468 are a three-parameter penalty, not evidence
+that a regime split buys nothing. (2) The card's 6اكتوبر paragraph (38 % textbook
+ephemeris, 85.57 % / 99.69 % Meeus, and "§12.3 is partly an ephemeris artefact") is not
+in `a4_model_limits.py` or its outputs and is false as a reading of §12.3: §12.3 already
+uses Meeus (`scripts/lib/sun.mjs`), an independent port reproduces its 80.24 %, and the
+85.57 % (708 days) vs `city_fit.json` 79.3 % (1,074 days) comparison mixes two samples.
+Minor script issues: dead duplicate amplitude block, an `if False else` in the SEASN
+refit lambda, horizon bounds not enforced, stale docstring. D-017 and D-018 record the
+rules. No printed value changes.
+
+### 12.11 Independent headline rebuild and the sample difference (2026-12-19)
+
+ARENA-011 wrote its own pipeline — independent Meeus ch. 25 ephemeris, per-era
+coordinate recovery by inversion (longitude from printed Dhuhr, latitude from printed
+day length, angles from printed Fajr/Isha), and DST removal by step detection rather
+than a date table — and ran it on the tracked export. It reproduces the exact headline
+within **+1.18 points** but **not** the within-±1 figure:
+
+| | published §12.3 (696,894 values) | ARENA-011 (689,928 values) |
+|---|---:|---:|
+| Fajr exact / ±1 | 75.2 / 99.31 | 72.23 / 96.11 |
+| Sunrise | 79.6 / 99.83 | 74.53 / 97.50 |
+| Dhuhr | 94.7 / 99.92 | 94.43 / 99.80 |
+| Asr | 85.4 / 99.86 | 87.50 / 99.71 |
+| Maghrib | 75.6 / 99.73 | 80.60 / 98.75 |
+| Isha | 71.0 / 99.35 | 79.20 / 98.08 |
+| **All** | **80.24 / 99.667** | **81.42 / 98.32** |
+
+The five worst cities hold **7.86 %** of that run's exact misses (10,076 / 128,219), so
+the deficit is broad rather than one bad city; Dhuhr reproduces to 0.3 point, confirming
+the longitude inversion. The card's "better on four columns and worse on two" is wrong:
+exact is better on **three** (Asr, Maghrib, Isha) and worse on **three** (Fajr, Sunrise,
+Dhuhr), and ±1 is worse on all six.
+
+**Sample difference decomposed exactly.** The card says it loaded nothing except the
+export, but `x1_headline.py:150` loads `data/city_fit.json` and line 169 restricts the
+sample to its 79 cities; the recovered coordinates themselves are a pure inversion and
+do not use the fitted values. The count difference is not "81 cities × 6 × ~14 days"
+and no ≥100-day filter drops any of the 79 cities (all have ≥365 days). Full 2022–2026
+export: **698,874 monotone values** (116,479 rows; 116,483 raw with four non-monotone
+rows). The canonical §12.3 sample removes **1,980 values** (330 monotone single-city
+`منوف` rows) on dates outside Cairo's 1,470-date set, leaving **696,894**. The three
+export cities absent from `city_fit.json` account for **8,946 values** (1,491 rows):
+ديرب نجم 2,376, منوف 4,380, ابو تشت 2,190; 8,946 − 1,980 = **6,966**, exactly the
+published-minus-x1 difference. D-019 records the disclosure and decomposition rule. No
+printed value changes; §12.3's 99.667 % is confirmed as a property of the per-era fitted
+pipeline rather than of the simpler inversion.
+
+### 12.12 Row self-consistency and the 2023-06-06 Maghrib band (2026-12-19)
+
+ARENA-012's model-free scan tests each of the **144,953 rows** against itself: Dhuhr
+within 2 min of (Sunrise+Maghrib)/2, order Fajr < Sunrise < Dhuhr < Asr < Maghrib < Isha,
+day length 510–930 min, twilight ≥45 min, span ≤19 h, and Asr between Dhuhr and Maghrib.
+At those thresholds **31 rows (0.021 %) fail at least one check**: **25 NOON**, **7
+TWILIGHT**, **4 ORDER** (36 failures over 31 rows; 23 cities; 2023: 26, 2024: 5). **18**
+of the 25 NOON failures sit on **2023-06-06**, all 18 failing only NOON; the other 13
+failing rows are 7 non-06-06 NOON failures plus Sallum's 4 and Siwa's 2.
+
+**The 2023-06-06 event is a one-column Maghrib band.** On that date the printed Maghrib
+does not track each row's implied sunset, while the other five columns behave normally.
+At the script's own threshold (18 rows) the printed-vs-implied regression is slope
+**−0.0131**, R² **0.0116**, rms **1.761 min**; using all 81 rows of the date gives slope
+0.6458, R² 0.5523, rms 6.990, against clean neighbours 06-05 (0.9941 / 0.9955 / 0.797)
+and 06-07 (0.9897 / 0.9966 / 0.695). A stricter, previously unstated criterion —
+implied−printed > 2 min — selects **21** rows on the date and **40** rows across the
+whole export: those 21 imply sunsets spanning 1155–1222 minutes (19:15–20:22, 67 min)
+but print inside **1195–1200** (19:55–20:00), eight exactly 1200, with **19 distinct
+offsets** from −22 to +45 (regression slope −0.0201, R² 0.0227, rms 1.809). The card's
+21-of-25, 60-of-81 and −0.020/0.023/1.8 figures belong to that stricter subset, not to
+the 31-row/25-NOON scan, and are not printed by `x2_invariants.py` or stored in its
+JSON; the two samples must not be mixed.
+
+**Other verified defects in the scan.** Sallum 2023-06-12..15 has Isha **`[720, 720,
+721, 721]`** (12:00, 12:00, 12:01, 12:01), failing ORDER and TWILIGHT; Taba has four NOON
+failures on **2024-05-19, 05-21, 05-23, 05-24** (non-consecutive, matching its known
+2024 longitude defect); Abu Zenima's Dhuhr is **12:00 (720)** on 2024-06-17 (the
+single-cell displacement class, §12.9); Siwa's Fajr→Sunrise is 42 min on 2023-05-30/31
+(a threshold-marginal case); and الصالحية الجديدة 2023-07-30 / بدر 2023-08-15 are single
+NOON failures. The 2023-06-06 band also corrects ARENA-008's note in §19.12: الطور's
++16 min Maghrib is one row of this national band, not a lone single-city typo. D-020
+records the threshold and same-sample rules; `exact_pct: null` / `pm1_pct: null` must be
+explained in any count-only card body.
 
 ---
 
@@ -1509,7 +1624,7 @@ distinct**. Both windows are Q4 and end on 31 December — the mechanism is
 undetermined, and the card says so. The values returned to each city's own position in
 2025 (no long run for the pair that year).
 
-**Boundary, scope and mechanism (ARENA-008, 2026-12-18).** A pair-year scan of all **15,330 city-pair-years** (pairs with ≥300 shared dates) finds **36 runs of ≥5 identical days**: **4 copies**, 31 collisions and 1 close-pair. The four copies are the 2027 الحمام ≡ الفيوم run (365 d), the two Q4 كاترين ≡ الطور runs (92 d and 91 d) and a **9-day run 2023-06-07 → 2023-06-15** (total **557 city-days**). The Q4 copy switches all six columns together: 2023-09-30 is 0/6 identical → 2023-10-01 6/6; 2024-10-01 5/6 → 2024-10-02 6/6 (the 10-01 5/6 also occurs on 9 other 2024 days, so it is ordinary rounding). The June 2023 run begins the day after a single-day **+16 min Maghrib error in الطور on 2023-06-06** and ends when كاترين's Fajr and Sunrise drop 3 minutes on 06-16 while الطور's do not. **No table-wide regeneration:** at the copy boundaries the number of cities with a ≥1 min sunrise discontinuity is **0/81** (2023-10-01), **0/79** (2024-10-02) and **0/81** (2023-06-07), while the same detector recovers the May 2023 (19/81) and May 2024 (11/79) regression clusters. The copy is confined to one row; per-row state, quarter-batch row-fill and seasonal lookup fallback remain undecided. **The archive cannot date generation:** all 2023–2024 pages were fetched in the single 2026-12-07 run (731 distinct fetch timestamps for the pair, 15:26:07 → 17:14:37 Z), `data/raw/esa/` is the untracked re-fetchable cache in the owner's working tree, and the `hijri` column is frozen for those years (§17.5). ARENA-008 scored **11/12, promoted with corrections**: its own script prints a collision base rate of **25.1%** where the prose says 35.5%, 2024 has **9** other 5/6 days (not 10), the non-copy long runs are **32 = 31 collisions + 1 close-pair** (not 31), the 233 ever-identical figure is **pair-years over 92 distinct pairs** (not 233 pairs), and `data/raw/esa/` is present (untracked) though the JSON hardcodes `raw_dir_present: false`. Its headline boundary, scope and negative regeneration results stand. **D-011** records the required copy-report format.
+**Boundary, scope and mechanism (ARENA-008, 2026-12-18).** A pair-year scan of all **15,330 city-pair-years** (pairs with ≥300 shared dates) finds **36 runs of ≥5 identical days**: **4 copies**, 31 collisions and 1 close-pair. The four copies are the 2027 الحمام ≡ الفيوم run (365 d), the two Q4 كاترين ≡ الطور runs (92 d and 91 d) and a **9-day run 2023-06-07 → 2023-06-15** (total **557 city-days**). The Q4 copy switches all six columns together: 2023-09-30 is 0/6 identical → 2023-10-01 6/6; 2024-10-01 5/6 → 2024-10-02 6/6 (the 10-01 5/6 also occurs on 9 other 2024 days, so it is ordinary rounding). The June 2023 run begins the day after a single-day **+16 min Maghrib error in الطور on 2023-06-06** (one row of the national 2023-06-06 Maghrib-band defect, §12.12) and ends when كاترين's Fajr and Sunrise drop 3 minutes on 06-16 while الطور's do not. **No table-wide regeneration:** at the copy boundaries the number of cities with a ≥1 min sunrise discontinuity is **0/81** (2023-10-01), **0/79** (2024-10-02) and **0/81** (2023-06-07), while the same detector recovers the May 2023 (19/81) and May 2024 (11/79) regression clusters. The copy is confined to one row; per-row state, quarter-batch row-fill and seasonal lookup fallback remain undecided. **The archive cannot date generation:** all 2023–2024 pages were fetched in the single 2026-12-07 run (731 distinct fetch timestamps for the pair, 15:26:07 → 17:14:37 Z), `data/raw/esa/` is the untracked re-fetchable cache in the owner's working tree, and the `hijri` column is frozen for those years (§17.5). ARENA-008 scored **11/12, promoted with corrections**: its own script prints a collision base rate of **25.1%** where the prose says 35.5%, 2024 has **9** other 5/6 days (not 10), the non-copy long runs are **32 = 31 collisions + 1 close-pair** (not 31), the 233 ever-identical figure is **pair-years over 92 distinct pairs** (not 233 pairs), and `data/raw/esa/` is present (untracked) though the JSON hardcodes `raw_dir_present: false`. Its headline boundary, scope and negative regeneration results stand. **D-011** records the required copy-report format.
 
 **The copy was already being served: external brackets (ARENA-009, 2026-12-19).** A sweep of the Internet Archive's captures of `praytimes.aspx` finds **52 exact-URL CDX captures** (a 53rd carries `?utm_source=chatgpt.com`), of which **50 parse** into a city/time table; two are empty pages (2026-09-30, 2026-10-30), and 2023-07-13 first returned a "Temporarily Offline" notice before a retry. **Six of six captures whose rendered date falls inside a Q4 copy window are digit-identical for كاترين ≡ الطور, and 0 of 44 outside any window are identical.** The captures bracket the service:
 
@@ -1843,3 +1958,5 @@ interested party is worth less than the arithmetic above it.
 - **2026-12-18** — **QWEN-004 promoted with corrections, 11/12; one national angle confirmed without a model, and its tail exposed a third defect class.** The card asks whether one national twilight angle is even the right shape, using no ephemeris at all: `Dhuhr − Fajr` is a DST-invariant measure of the Fajr depression, so at fixed latitude it should not depend on longitude. Across **119 same-latitude / different-longitude city pairs** (summer day length within 1 min, winter Dhuhr at least 8 min apart, ≥ 200 shared dates — the minimum actually present is 365) the interval difference has **median std 0.74 min** (max 2.36), **no pair with a mean offset above 1 min**, and a seasonal slope of **median 0.04 / max 0.129 min per 100 days**. The worked pair is الاسكندرية / السلوم: same day length, winter solar noon 19 minutes apart, interval std 0.84. Within **34 one-minute day-length bins** the per-date spread is **median 0.47, p90 0.50 min**, which is the size 1-minute rounding alone produces (√(2/12) = **0.408 min**). Three prose corrections: the “no city deviates by more than 2 min” clause is measured on **53 of 82 cities** (a bin needs ≥ 3 cities on a date; sizes {1:15, 2:7, 3:5, 4:2, 5:3, 7:1, 8:1}), so 29 cities sit outside coverage; the spread figures are **medians** — **68 of 20,209 date×bin cells exceed 2 min, max 22.63** (2023: 31, 2024: 1, 2027: 36); and `values: 119` counts pairs. **The tail is the interesting part.** Chasing those extreme cells produced a **third defect class, single-cell displacement**: ابوزنيمة Dhuhr **2024-06-17 −49 min** and ابوزنيمة Asr **2023-05-31 +60**; العريش Fajr **2023-05-30/31 +60/+59**; الصالحية الجديدة Dhuhr **2023-07-30 +59**. In every case **five columns are intact and one cell is displaced by about an hour on one or two dates** — the opposite signature to an era coordinate defect (all prayers, all dates, a few minutes) and to a row copy (six columns identical across two cities for months). The 36 cells above 2 min in 2027 are different again: small (2.3–2.6 min), confined to June–July in the 848-minute bin, consistent with quantisation at a bin edge. No seasonal drift exists to explain any of it: 2025 and 2026 agree within 1 minute on every same-day-of-year median, month by month, across all cities. New **§12.9** records the class, **§8.1** gains the formula-free confirmation with its coverage limit, and new **D-013** requires a spread statistic to publish its tail and its denominator. **Q5 closed.** No shipped deliverable changed.
 
 - **2026-12-19** — **ARENA-009 promoted with corrections, 11/12; imsak/suhoor ruled out of scope (D-015).** (a) Internet Archive captures of `praytimes.aspx`: 52 exact-URL CDX captures (53rd carries `?utm_source=chatgpt.com`), 50 usable (2 empty; 2023-07-13 retried after a "Temporarily Offline" notice). **6/6** captures rendering dates inside a Q4 copy window are digit-identical for كاترين ≡ الطور, **0/44** outside are; brackets: 2023 onset 146 days (2023-07-13 distinct → 2023-12-06 identical), 2024 onset **11 days** (2024-09-26 distinct → 2024-10-07 identical), 2024→2025 stop **23 days** (2024-12-16 identical → 2025-01-08 distinct). Fidelity 44/44 comparable captures agree with the export; page added a Hijri column between 2024-01-28 (8 cells) and 2024-05-24 (9 cells). The brackets date service, not authorship; §19.12 updated, with E1 corrections to the card's row-count and day-count prose. Archived 2024–2025 pages show computed data-date Hijri, qualifying §17.5 as served in 2026 (D-016). (b) Owner directive: imsak/suhoor are not needed and are not to be pursued; **Q3 closed as not pursued (D-015)**, §14.5 marked out of scope, Cairo §14 results retained. Also, the parser-service OCR of the 1975 PDF and the GLM/Arena handover supplied by the owner agree with the judge's glyph read (bare ١٩ vs ١٧,٥ on PDF p. 29); nothing in §16 changes.
+
+- **2026-12-19** — **ARENA-010, ARENA-011 and ARENA-012 adjudicated and promoted with corrections, all 11/12.** (a) **ARENA-010** tested extra model freedoms on 2025-01-01 → 2026-12-09 (78 cities, 708 days, even/odd held out): the five-parameter baseline holds at **85.88 % exact / 99.93 % ±1**, a separate sunrise/sunset horizon adds nothing (85.86/99.93), and the one gain is a **national four-term seasonal drift on the two angles** — SEASN scores **90.42 % / 99.98 %**, with Fajr −0.083 sin −0.014 cos and Isha +0.047 sin +0.008 cos degrees, 2025 and 2026 fits agreeing to two decimals; a free horizon lands at **0.844°** across 78 cities and implies at most **0.2 m** height, so "fitted elevation" is the horizon renamed. **Corrections:** the TWO two-regime row is vacuous because its split date is the first day of its own era (`split=0`, first regime fitted on an empty slice; the third parameter only adds ΔAIC +468); and the card's 6اكتوبر ephemeris paragraph (38 %, 85.57 %, "§12.3 partly an ephemeris artefact") is not in the script and is false — §12.3 already uses Meeus (`scripts/lib/sun.mjs`) and an independent port reproduces its 80.24 %/99.667 %; 85.57 % covers 708 days against `city_fit.json`'s 1,074-day 79.3 %. Written up as **§12.10**; **D-017/D-018**. (b) **ARENA-011** rebuilt the headline with its own Meeus ephemeris and pure per-era coordinate inversion: **79 cities, 114,988 rows, 689,928 values, 81.42 % exact / 98.32 % ±1**, reproducing §12.3's exact figure within +1.18 points but not its ±1 figure; the five worst cities hold **7.86 %** of exact misses and Dhuhr reproduces to 0.3 point. **Corrections:** `x1_headline.py:150` loads `data/city_fit.json` as a 79-city membership filter (recovered coordinates stay independent), contradicting the card's "nothing loaded except export"; the 6,966-value count difference is 8,946 values missing from `city_fit.json` (ديرب نجم/منوف/ابو تشت) minus the 1,980 values of 330 `منوف` rows outside Cairo's 1,470-date set, not a ≥100-day filter; exactness is better on three columns and worse on three, not four-and-two. Written up as **§12.11** and §12.3 sample definition; **D-019**. (c) **ARENA-012** scanned **144,953 rows** for self-consistency: **31 rows (0.021 %)** fail at least one check — **25 NOON, 7 TWILIGHT, 4 ORDER** (36 failures; 23 cities; 2023: 26, 2024: 5) — with **18** of the 25 NOON failures on **2023-06-06**. On that date the card's 21-row/60-unflagged/regression figures use a stricter unstated implied−printed > 2 min criterion (40 rows dataset-wide), not the script's `abs(dhuhr−(sunrise+maghrib)/2)>2` threshold; the one-column Maghrib band, the script-threshold and all-81-day regressions, Sallum's actual `[720,720,721,721]` Isha, Taba's four non-consecutive dates, Abu Zenima's single-cell Dhuhr and Siwa's two twilight cases are recorded in **§12.12**. The Maghrib band also corrects ARENA-008's note in §19.12: الطور's +16 min row is one member of a national 2023-06-06 band. New **D-020**. No shipped deliverable or scoring headline changed; four new ledger rules D-017–D-020.
