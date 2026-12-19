@@ -1030,6 +1030,109 @@ and the correction to ARENA-008's note in §19.12; D-020 requires invariant repo
 name thresholds and keep counts on one sample. No printed value or shipped deliverable
 changes.
 
+## QWEN-006 — promoted, 12/12
+
+R1 pass · E1 2 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `q7_margin.py` runs from a clean checkout and prints
+`Q7 values 174 nonzero 0`. The decoded Cairo Ramadan 1447 printed sheet
+(`data/emskaya_1447_cairo.json`, from `1447/القاهرة2.jpg`) matches the served
+archive on all six prayers for all 29 shared Gregorian dates
+**2026-02-19 → 2026-03-19**: 29 × 6 = **174 values, 0 differing**, every column
+`n=29`, `min=max=mean=0`, `nonzero=0`. The printed Maghrib runs 17:47 → 18:06,
+identical to the archive. The card separately states the interpretation: the
+1975 `+5 / −5` min precaution is absent from this printed sheet, so it was
+dropped between 1975 and 2022. Its limits are explicit (Cairo only among the
+decoded 1447 sheets; no vision channel for the other images; imsak/suhoor out
+of scope under D-015). `exact_pct: 100.0` / `pm1_pct: 100.0` are explained in
+the body as agreement rates over those 174 values (D-008). No corrections
+needed.
+
+**Score.** R1 pass (clean run prints the 174/0 result); E1 2 (all figures in
+the script, JSON and card); F1 2 (two named refuting observations); S1 2
+(measurement and interpretation separated); I1 2 (independent Python
+arithmetic; source data openly disclosed as judge-decoded); C1 2 (closes the
+numeric half of Q7 for the decoded printed sheet). **12/12, promoted.**
+
+**What changes in the record.** `FINDINGS.md` §17.6 records the two printed
+channels with no modern margin; `collab/TASKS.md` Q7 is closed together with
+QWEN-008; D-021 records the closure.
+
+---
+
+## QWEN-007 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `x2_dhuhr_midpoint.py` runs from a clean checkout and
+prints `X2 {'n': 28470, 'mean': 0.0, 'median': 0.0, 'stdev': 0.39, 'min': -1.0,
+'max': 1.0}`. On all **28,470 rows of 2027** (78 cities), the model-free
+statistic `Dhuhr − (Sunrise + Maghrib)/2` has mean **0.0**, median **0.0**,
+stdev **0.39**, min **−1.0**, max **+1.0** min, histogram
+`{−1: 401, 0: 27,714, +1: 355}`; every city median is 0.0 and no city has
+`|median| ≥ 1`. The **±1 min extremes are rounding** of three minute-rounded
+columns, not an offset; 27,714 / 28,470 rows are exactly 0. Friday
+(`Jumu'ah`) rows: n = **4,134**, mean 0.004, median 0.0; non-Friday n =
+**24,336**, mean 0.0, median 0.0. The measurement confirms Dhuhr is solar
+noon +0 without an ephemeris and finds **no Jumu'ah adjustment**. The card
+separates measurement from interpretation and names two falsifiers.
+
+**What is corrected (E1).** Front matter carries `exact_pct: null` and
+`pm1_pct: null`, and the body never explains those fields, violating **D-008**
+(the same defect as ARENA-012). This is a count/offset summary, not an
+agreement score; the card must say so when using null agreement fields. Also,
+X2 was already closed by ARENA-012's row-self-consistency scan; this card's
+distinct addition is the full 2027 sample with the explicit **Friday vs
+non-Friday Jumu'ah null**.
+
+**Score.** R1 pass (clean run prints the headline numbers and n=28,470); E1 1
+for the unexplained null `exact_pct`/`pm1_pct`; F1 2; S1 2; I1 2 (pure
+archive arithmetic, no model); C1 2 (new formula-free confirmation of
+Dhuhr = noon +0 and a new null result: no Jumu'ah shift). **11/12, promoted
+with corrections.**
+
+**What changes in the record.** `FINDINGS.md` §17.7 records the Dhuhr
+midpoint / Jumu'ah null; D-022 requires null agreement fields to be explained
+and records the result. No printed value changes.
+
+---
+
+## QWEN-008 — promoted, 12/12
+
+R1 pass · E1 2 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What is promoted.** `q7b_facebook.py` runs from a clean checkout and prints
+`Q7b values 30 nonzero 0`. Facebook Card 1 (**2024-12-31**, five cities:
+Cairo, Alexandria, Tanta, Asyut, Aswan; six prayers) matches the served
+archive on **30/30 values, 0 differing**, Maghrib difference 0 for every
+city. The card openly discloses that it re-checks the judge's committed
+CARD1 transcription from `scripts/fb_card_check.mjs` in independent Python
+(needed because Qwen has no vision channel), and that Card 2
+(2026-12-14) lies five days past the archive end and is model-only in
+§17.3. Together with QWEN-006's 174/174 Cairo 1447 printed sheet, the two
+decoded modern printed channels reproduce the served archive to the minute
+with **no +5-minute Maghrib margin**. The alias caution is correct: `قاه`
+matches both `القاهرة` and `القاهرة الجديدة` (New Cairo); on 2024-12-31 New
+Cairo's sunrise is 06:50 versus Cairo's 06:51 (1 min), so a naive substring
+substitution fabricates a difference. Exact-key matching gives the true 30/30.
+The judge's `fb_card_check.mjs` already refuses ambiguous keys (it requires
+exactly one match), so this is a general caution, not a judge-script defect.
+`exact_pct: 100.0` / `pm1_pct: 100.0` are explained as agreement rates over 30
+values (D-008). Clarifications: "archive ends 2026-12-09" means the contiguous
+2022–2026 daily archive; 2027 rows are a separate span. The claim "every modern
+printed witness" is limited in the card to the two decoded channels, with
+vision limits disclosed.
+
+**Score.** R1 pass (clean run prints 30/0); E1 2 (all numbers in script, JSON
+and committed transcription); F1 2 (two named falsifiers); S1 2 (measurement
+and interpretation separated); I1 2 (independent Python arithmetic with
+disclosed reuse of the transcription); C1 2 (closes Q7 with QWEN-006). **12/12,
+promoted.**
+
+**What changes in the record.** `FINDINGS.md` §17.6 records the Q7 closure;
+`collab/TASKS.md` Q7 is closed; D-021 records the printed-channel result. No
+printed value changes.
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -1196,3 +1299,7 @@ serving time as well as the row date.
 **D-019 — An independence claim must match the imports, and a sample difference must be decomposed, not estimated.** ARENA-011's statement that no project file was loaded except the export was false: `x1_headline.py` reads `data/city_fit.json` to restrict the sample to its 79 cities (the recovered coordinates remain a pure inversion, so the method is independent). Count differences are recorded by exact decomposition: full 2022–2026 export 116,483 raw rows / 698,898 values; §12.3 drops 334 single-city `منوف` rows / 2,004 values outside Cairo's dates, leaving 116,149 rows / 696,894 values including four non-monotone Sallum rows (24 values). The three cities absent from `city_fit.json` total 1,491 rows / 8,946 values over the full export (ديرب نجم 2,376 + منوف 4,380 + ابو تشت 2,190), of which 1,157 rows / 6,942 values lie inside §12.3; `x1_headline.py:160` also drops the four Sallum rows (24 values), so 696,894 − 6,942 − 24 = 6,966 = ARENA-011's 689,928. No `len(dates) < 100` filter dropped any of the 79 cities. The card's "better four columns, worse two" is also wrong: exact is better on three (Asr, Maghrib, Isha), worse on three (Fajr, Sunrise, Dhuhr); ±1 is worse on all six.
 
 **D-020 — An invariant or self-consistency report must state its threshold, keep its counts on one sample, and print its evidence numbers.** ARENA-012's `x2_invariants.py` threshold `abs(dhuhr − (sunrise+maghrib)/2) > 2` gives **31 failing rows / 25 NOON / 7 TWILIGHT / 4 ORDER**, with **18** NOON failures on 2023-06-06 and 13 non-06-06 failing rows. The card's 21-of-25, 60-of-81 and regression figures use a stricter stated-nowhere implied−printed > 2 min criterion applied only to that date: 21 rows, 8 exact 1200, implied 1155–1222, printed 1195–1200, 19 distinct offsets, slope −0.0201 / R² 0.0227 / rms 1.809; under that criterion the whole dataset has 40 failing rows. Mixing thresholds in one table is not one sample. Also: Sallum 2023-06-12..15 Isha is `[720, 720, 721, 721]`; Taba's four NOON dates are 2024-05-19, 05-21, 05-23, 05-24 (non-consecutive); 2023-06-06 is a national one-column Maghrib band, so ARENA-008's "+16 min Maghrib error in الطور" is one member of that band, not a lone typo. `exact_pct`/`pm1_pct` nulls must be explained in the card body.
+
+**D-021 — The 1975 ±5-minute precaution is absent from both decoded modern printed channels; Q7 is closed.** The Cairo Ramadan 1447 imsakiyya sheet (`1447/القاهرة2.jpg`, decoded in `data/emskaya_1447_cairo.json`) matches the served archive on **174/174** values across 29 dates (2026-02-19 → 2026-03-19), and Facebook Card 1 (2024-12-31, five cities) matches **30/30** values; Maghrib agrees exactly in both. No shared printed/archive date shows a Maghrib disagreement ≥2 min in these channels, so the 1975 `+5 / −5` precaution is absent from both and was dropped between 1975 and 2022; Q7 is closed. Card 2's date 2026-12-14 is absent from the contiguous 2022–2026 daily archive (ends 2026-12-09; 2027 rows are a separate span). City alias matching must use exact `city_key`: substring `قاه` matches both القاهرة and القاهرة الجديدة (1-minute sunrise difference on Card 1's date), and a naive substitution fabricates a difference. Vision remains unavailable for the remaining 1447 sheets; Q6 stays closed from the judge's read (D-014).
+
+**D-022 — Null agreement fields must be explained even in count-only cards, and Dhuhr is solar noon +0 with no Jumu'ah adjustment.** QWEN-007's `exact_pct: null` / `pm1_pct: null` were never explained in its body (D-008 defect). Its model-free measurement over all **28,470 rows of 2027** (78 cities) gives `Dhuhr − (Sunrise+Maghrib)/2` mean 0.0, median 0.0, stdev 0.39 min, range −1.0 to +1.0 (histogram 401 / 27,714 / 355), all city medians 0.0 and none with `|median| ≥ 1`; the ±1 min tail is rounding of three minute-rounded columns, not an offset. Friday n=4,134 (mean 0.004) vs non-Friday n=24,336 (mean 0.0) shows no Jumu'ah adjustment.

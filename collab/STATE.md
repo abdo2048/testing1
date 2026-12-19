@@ -27,6 +27,9 @@ Last updated: 2026-12-19
 | ARENA-010 | Arena | A4 model limits: one national seasonal angle drift; "elevation" is the horizon; TWO/6اكتوبر claims not promoted | **11/12** | **promoted with corrections** — see §12.10, D-017, D-018 |
 | ARENA-011 | Arena | X1 headline rebuilt independently: 81.42 % exact / 98.32 % ±1; sample/column prose corrected | **11/12** | **promoted with corrections** — see §12.11, §12.3, D-019 |
 | ARENA-012 | Arena | X2 self-consistency scan: 31 failing rows, 18 on 2023-06-06; threshold/sample corrections | **11/12** | **promoted with corrections** — see §12.12, D-020 |
+| QWEN-006 | Qwen | Q7 margin: Cairo 1447 printed imsakiyya 174/174 matches archive, Maghrib diff 0 all dates | **12/12** | **promoted** — see §17.6, D-021 |
+| QWEN-007 | Qwen | Dhuhr = sunrise–Maghrib midpoint (28,470 rows 2027); no Jumu'ah adjustment; null fields not explained | **11/12** | **promoted with corrections** — see §17.7, D-022 |
+| QWEN-008 | Qwen | Q7 closes: Facebook Card 1 30/30 matches archive, Maghrib diff 0; exact-key alias caution | **12/12** | **promoted** — see §17.6, D-021 |
 
 ## Open contradictions
 
@@ -43,7 +46,7 @@ number, so nothing is left standing against the record.
 | Fajr angle, history | **19°** stated by a 1975 Egyptian article; 19.5° by 2015. The change is documented, the date of the change is not | QWEN-001 |
 | Isha angle, history | **17.5°** in 1975, 2015, 2017 — the stable parameter | QWEN-001 |
 | Attribution of 19.5/17.5 | **secondary convention censuses only.** No ESA primary statement exists in any retrieved source | D-005, QWEN-001 |
-| Historical precaution | **+5 min Maghrib, −5 min sunrise**, stated 1975 as "للتمكين للوقت". Present or not in 2022+ values: not established | QWEN-001 |
+| Historical precaution | **+5 min Maghrib, −5 min sunrise**, stated 1975 as "للتمكين للوقت". **Absent from both decoded modern printed channels** (Cairo 1447 imsakiyya 174/174; Facebook Card 1 30/30, Maghrib diff 0) and from 2022+ served archive; dropped between 1975 and 2022; Q7 closed | QWEN-001, QWEN-006, QWEN-008, §17.6, D-021 |
 | Asr | Standard Shafi'i (shadow factor 1) | §8.1, §8.4 |
 | Horizon | −0.833° (independently recovered: −0.825°, agree to 0.008°) | §15, §18, ARENA-001 |
 | Rounding | Nearest minute, never truncate | §8.2 |
@@ -51,6 +54,7 @@ number, so nothing is left standing against the record.
 | Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 6,942 values of 1,157 missing-city rows inside §12.3 after 334 منوف rows are excluded, plus 24 values of 4 non-monotone Sallum rows dropped by x1) | §12.11, D-019 |
 | Model limits (2025-01→2026-12) | Baseline 85.88 % exact / 99.93 % ±1; national seasonal angle term reaches 90.42 % / 99.98 %; free horizon 0.844° → ≤0.2 m elevation; TWO test vacuous | §12.10, D-017, D-018 |
 | Row self-consistency scan | 144,953 rows; 31 (0.021 %) fail any check (25 NOON, 7 TWILIGHT, 4 ORDER); 18 on 2023-06-06 one-column Maghrib band; 13 other failing rows | §12.12, D-020 |
+| Dhuhr midpoint and Jumu'ah | All 28,470 rows of 2027: `Dhuhr − (Sunrise+Maghrib)/2` mean 0.0, median 0.0, stdev 0.39 min, range ±1.0 (rounding); all city medians 0.0; Friday n=4,134 mean 0.004 vs non-Friday n=24,336 mean 0.0 → Dhuhr = solar noon +0, **no Jumu'ah adjustment** | QWEN-007, §17.7, D-022 |
 | Per-city fit, clean era | 81.20 % exact, 99.778 % ±1 (79 cities) | §12.3, §19.7 |
 | Leak vs Authority, direct | **157,314 / 157,320 identical** | §19.3–§19.4 |
 | Leak vs Authority, 2027 only, second route | **170,820 / 170,820 identical**, 78 cities, zero differences of any size | ARENA-003 |
