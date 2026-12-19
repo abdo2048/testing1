@@ -1,0 +1,27 @@
+{
+ "n": 28470,
+ "mean": 0.0,
+ "median": 0.0,
+ "stdev": 0.39,
+ "min": -1.0,
+ "max": 1.0,
+ "hist": {
+  "-1": 401,
+  "0": 27714,
+  "1": 355
+ },
+ "friday": {
+  "n": 4134,
+  "mean": 0.004,
+  "median": 0.0
+ },
+ "nonfriday": {
+  "n": 24336,
+  "mean": -0.0,
+  "median": 0.0
+ },
+ "n_cities": 78,
+ "per_city_median_min": 0.0,
+ "per_city_median_max": 0.0,
+ "cities_abs_median_ge1": []
+}

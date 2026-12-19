@@ -1,0 +1,55 @@
+{
+ "city": "القاهرة",
+ "source": "1447/القاهرة2.jpg",
+ "window": [
+  "2026-02-19",
+  "2026-03-19"
+ ],
+ "n_dates": 29,
+ "columns": {
+  "fajr": {
+   "n": 29,
+   "min": 0,
+   "max": 0,
+   "mean": 0.0,
+   "nonzero": 0
+  },
+  "sunrise": {
+   "n": 29,
+   "min": 0,
+   "max": 0,
+   "mean": 0.0,
+   "nonzero": 0
+  },
+  "dhuhr": {
+   "n": 29,
+   "min": 0,
+   "max": 0,
+   "mean": 0.0,
+   "nonzero": 0
+  },
+  "asr": {
+   "n": 29,
+   "min": 0,
+   "max": 0,
+   "mean": 0.0,
+   "nonzero": 0
+  },
+  "maghrib": {
+   "n": 29,
+   "min": 0,
+   "max": 0,
+   "mean": 0.0,
+   "nonzero": 0
+  },
+  "isha": {
+   "n": 29,
+   "min": 0,
+   "max": 0,
+   "mean": 0.0,
+   "nonzero": 0
+  }
+ },
+ "total_values": 174,
+ "nonzero_total": 0
+}
