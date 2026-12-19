@@ -2,7 +2,7 @@
 
 Updated only by the judge. If this file is stale, say so in a card.
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 ---
 
@@ -23,6 +23,7 @@ Last updated: 2026-12-18
 | ARENA-008 | Arena | Q4 copy boundary, scope and mechanism; 9-day June run; negative regeneration; generation undatable | **11/12** | **promoted with corrections** — see §19.12, D-011 |
 | QWEN-003 | Qwen | hijri audit: static default 2022–2025 vs computed 2026–2027; boundary 2026-01-01 | **11/12** | **promoted with corrections** — see §17.5, D-012 |
 | QWEN-004 | Qwen | one national angle: formula-free pair and latitude-bin interval test, 2022–2027 | **11/12** | **promoted with corrections** — see §8.1, §12.9, D-013 |
+| ARENA-009 | Arena | Internet Archive sweep of praytimes.aspx: 50 usable captures; 6/6 in-window pair copies identical, 0/44 out; service brackets 146 d / 11 d / 23 d | **11/12** | **promoted with corrections** — see §19.12, D-016 |
 
 ## Open contradictions
 
@@ -53,8 +54,9 @@ number, so nothing is left standing against the record.
 | 2022 June transient, is it alone? | **one instance in 395 city-year blocks / 876 events.** The single hit is the known `منوف` 2022-06-03 event; 6 of the 8 near-misses are §12.2 wrong-coordinate cities, separated only by persistence | ARENA-005, §12.7 |
 | What a 100 % agreement means | **fidelity, not accuracy.** A digit-identical copied row is, value by value, what a correct row looks like. Two independent conversions agreed on 170,820 values and could not have caught it | D-007, §19.11 |
 | Row-duplicate defect class | **four row-spans in three distinct city-pairs across two products** — الحمام ≡ الفيوم 2027 (365 d), مرسى مطروح ≡ الاسكندرية Ramadan 1448 (29 d), كاترين ≡ الطور Q4 2023 (92 d) and Q4 2024 (91 d). Run-length detection is required; whole-year comparison sees only one. Raw HTML confirms the كاترين strips are Authority-served; boundaries exact | ARENA-007, §19.12, D-009 |
-| Q4 كاترين ≡ الطور copy | **Boundary/scope/mechanism**: all six columns switch together at 2023-10-01 and 2024-10-02; 4 copies among 36 runs ≥5 d (15,330 pair-years; 31 collisions, 1 close-pair; 557 city-days), including a 9-day run 2023-06-07 → 06-15; 0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries (not a table regeneration); mechanism (per-row state / quarter-batch fill / seasonal fallback) undecided; generation undatable (731 fetch timestamps all 2026-12-07) | ARENA-008, §19.12, D-011 |
-| Hijri column | **Two regimes**: 1,461 static dates (2022–2025; 89,731 rows) carry one default «30 ربيع الأول 1448»; 708 computed dates (343 in 2026 + 365 in 2027) carry data-date Hijri from 2026-01-01; 2026-09-12 computed equals default (1,462 matching dates, 707 transitions); 708 distinct labels, 0 dates vary by city | QWEN-003, §17.5, D-012 |
+| Q4 كاترين ≡ الطور copy | **Boundary/scope/mechanism**: all six columns switch together at 2023-10-01 and 2024-10-02; 4 copies among 36 runs ≥5 d (15,330 pair-years; 31 collisions, 1 close-pair; 557 city-days), including a 9-day run 2023-06-07 → 06-15; 0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries (not a table regeneration); mechanism (per-row state / quarter-batch fill / seasonal fallback) undecided; generation/authorship undatable from the archive (731 fetch timestamps all 2026-12-07; hijri frozen as served in 2026) | ARENA-008, §19.12, D-011 |
+| Q4 copy, service dates | Internet Archive: 52 exact-URL captures (53rd `utm_source`), 50 usable, **6/6** inside copy windows identical vs **0/44** outside; 2023 onset 146 d (2023-07-13 → 2023-12-06), 2024 onset **11 d** (2024-09-26 → 10-07), stop **23 d** (2024-12-16 → 2025-01-08); 44/44 comparable captures agree with export; Hijri column added between 2024-01-28 and 2024-05-24 | ARENA-009, §19.12 |
+| Hijri column | **Two regimes**: 1,461 static dates (2022–2025; 89,731 rows) carry one default «30 ربيع الأول 1448»; 708 computed dates (343 in 2026 + 365 in 2027) carry data-date Hijri from 2026-01-01; 2026-09-12 computed equals default (1,462 matching dates, 707 transitions); 708 distinct labels, 0 dates vary by city. **As served in 2026**: archived 2024–2025 pages show computed data-date Hijri (switch bracketed 2025-02-12 … 2026-12-07) | QWEN-003, ARENA-009, §17.5, D-012, D-016 |
 | 2023 wrong-coordinate table: entry and exit | **14 cities toggle together**: wrong 3–6 May, normal 7–9 May, wrong again 10 May–31 Dec 2023; normal from **1 Jan 2024**. الحمام and طابا were already wrong (no May toggle). An astronomy-free change-point scan finds the 3 May entry and exact 16-city 1 Jan 2024 exit; its 14-day merge suppresses the 7 May reversal and 10 May return | QWEN-002, §12.2, §12.4, D-010 |
 | Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
 | One national angle, formula-free | **Confirmed without a model.** 119 same-latitude/different-longitude pairs: interval difference std **0.74 min**, no pair mean above 1 min, |slope| ≤ 0.129 min/100 d. Within-latitude spread median **0.47**, p90 **0.50**, vs a rounding floor of **0.408 min**. Pair example: الاسكندرية / السلوم, winter noon 19 min apart, std 0.84. Coverage limit: 53 of 82 cities tested | QWEN-004, §8.1 |
@@ -83,8 +85,10 @@ number, so nothing is left standing against the record.
    endpoints are documented (1975 and 2015); the interval is not, and nothing
    retrieved from the Authority mentions any parameter at all. Closing it needs a
    primary Egyptian text from the gap, which does not appear to be online.
-6. **77 of the 78 cities' printed Ramadan 1447 margins.** Cairo is done; the
-   rest of `1447/` is photographed and unread. Q3 territory.
+6. ~~**77 of the 78 cities' printed Ramadan 1447 margins.**~~ **OUT OF SCOPE
+   (2026-12-19, D-015).** Owner ruled imsak/suhoor are not needed; Q3 closed as
+   not pursued. Cairo §14 results stand; the 2027 workbook's −20/−120 margins
+   are already checked across all 78 cities.
 7. **Why a temporary coordinate state would exist for one city for five days.**
    Opened by ARENA-002, which proved the 2022 June transient is coordinate-shaped
    (Δlon −0.42°, Δlat +0.26°, 0.11 min rms) without identifying a mechanism, and
@@ -120,6 +124,12 @@ number, so nothing is left standing against the record.
     (0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries,
     while the May 2023 and May 2024 regressions are recovered). Both Q4 windows end
     on 31 December; 2025 returns to normal. Per-row state, quarter-batch row-fill and
-    seasonal lookup fallback remain undecided, and generation cannot be dated from
-    the archive (731 fetch timestamps all 2026-12-07; Hijri frozen). Closing it needs
-    an external generation record or a fresh copy captured with its boundary page.
+    seasonal lookup fallback remain undecided. **ARENA-009** supplies external
+    Internet Archive service brackets: 6/6 in-window captures identical, 0/44 outside;
+    2023 onset within 146 days (2023-07-13 distinct → 2023-12-06 identical), 2024
+    onset within **11 days** (2024-09-26 distinct → 2024-10-07 identical), stop within
+    **23 days** (2024-12-16 identical → 2025-01-08 distinct); 44/44 comparable
+    captures agree with the export. This dates *service*, not authorship; generation
+    still cannot be dated from the archive (731 fetch timestamps all 2026-12-07;
+    hijri frozen as served in 2026). Closing the cause needs an external generation
+    record or a fresh copy captured with its boundary page.

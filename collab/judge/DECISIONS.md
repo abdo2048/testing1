@@ -753,6 +753,113 @@ beside «جاـ١٧,٥°» (shafaq) and «جاـ١٨°» (general); item ١ on t
 ±5 min «للتمكين للوقت» margin. The OCR text layer is confirmed and §16 stands. **Q6 is
 closed.** This verifies the documentary record; it is not a card and carries no score.
 
+## ARENA-009 — promoted with corrections, 11/12
+
+R1 pass · E1 1 · F1 2 · S1 2 · I1 2 · C1 2
+
+**What the card adds.** ARENA-008 established the Q4 كاترين ≡ الطور row copy in the
+Authority's served HTML but could not date it: every saved page carries the single
+2026-12-07 harvest timestamp, and the `hijri` column is frozen for those years. ARENA-009
+turns to a third-party archive instead of the Authority's own pages. The Internet Archive
+holds **52 exact-URL CDX captures** of `praytimes.aspx` (a 53rd carries `?utm_source=chatgpt.com`),
+of which **50 parse into a city/time table**; two are empty pages (2026-09-30, 2026-10-30),
+and 2023-07-13 was stored as a "Temporarily Offline" notice on first fetch and as a real page
+on retry. **Six of the six captures whose rendered date falls inside a Q4 copy window are
+digit-identical for the pair (6/6 = 100 %), and 0 of 44 outside any window are identical.**
+The captures bracket the copy in the service itself:
+
+| edge | before | after | bracket |
+|---|---|---|---|
+| 2023 Q4 onset (export 2023-10-01) | 2023-07-13 distinct | 2023-12-06 identical | 146 days, contains 10-01 |
+| 2024 onset (export 2024-10-02) | 2024-09-26 distinct | 2024-10-07 identical | **11 days**, contains 10-02 |
+| 2024 → 2025 stop (export 2025-01-01) | 2024-12-16 identical | 2025-01-08 distinct | **23 days**, contains 01-01 |
+
+The card keeps the limit visible: this dates **service**, not authorship. The crawler
+could only capture the page's default "today", so the archive cannot be asked for
+2023-10-01, 2023-11-15 or 2024-10-02; the brackets are consistency checks on the export,
+and the first identical day still comes from the export. Fidelity is also load-bearing:
+44/44 comparable captures agree with the export on every row of their rendered date, so a
+copy introduced by the claimant's pipeline would have to reproduce the Authority's page on
+44 dates and then add one duplicated row on two of them.
+
+**The judge checked independently.** A fresh CDX query returned the same **52 exact-URL
+rows** as committed `a9_cdx.json` (timestamps identical); a prefix query returned 53 rows,
+the extra one being `20260106160317` with `?utm_source=chatgpt.com`, confirming the card's
+count. Independent fetches confirmed the 2023-12-06 capture's 82 data rows, the 44/44
+agreement, and the bracket arithmetic (146 / 11 / 23 days, each containing its boundary
+date). The page-shape claim also checked: 8 cells through 2024-01-28, 9 cells from
+2024-05-24 carrying a Hijri column (absent in 2022 and 2023).
+
+**Corrections (E1 1).**
+
+1. **"82 of 82" is not the script's unit and is not traceable to its output.** On
+   2023-12-06 the page has 82 data rows, but the export has 81 city labels that date: the
+   page repeats «الطور» as two identical rows and spells «ديرب نجم» as «ديارب نجم». The
+   script matches labels, so its JSON records `page_rows` 80 and `page_equal_export` 80.
+   The judge mapped the two unmatched rows by hand: «ديارب نجم»'s six values equal export
+   «ديرب نجم» and the duplicated «الطور» row equals its twin, so **the substance is true**
+   (every page row's values match an export row), but the card's "82 of 82" should be
+   replaced by the script's actual counts, with the extra rows named. The script's stdout
+   also hardcodes "agreeing on all 80 rows" while row counts range 77–82; it should say
+   "all matched rows" or print the true total. The 44/44 result itself is in the JSON
+   (`page_equal_export == page_rows` on every comparable capture).
+2. **"four days before the last distinct day" is five days.** 2024-09-26 → 2024-10-01 is
+   5 days (and 2024-10-07 is 5 days after 2024-10-02). The 11-day bracket itself is
+   correct; only the prose conversion is off by one.
+3. **2022 exclusion is right in substance, sharper in wording.** Export 2022 is منوف for
+   the full year plus 78 cities for 2022-01-01 → 01-31. The archived 2022-03-05 page does
+   not carry منوف at all (79 rows, one label «الخامس عشر من مايو»), so there is no common
+   city-date to compare that day; 2022-04-04 is the only 2022 capture containing a city
+   the export has that date, and it agrees (1/1). Saying "only one city-date exists to
+   compare" is fine as a statement about comparable rows, not about export rows.
+
+**R1 note.** The script aborts under Windows' default locale at line 116 because line 104
+opens the gzip CSV without `encoding="utf-8"`, turning the Arabic labels into mojibake
+while the source literals stay Arabic. Under `PYTHONUTF8=1` / `python -X utf8` it runs to
+completion and prints the card's numbers: **50 usable, 2 unusable, 6 of 6 inside a copy
+window, 0 of 44 outside, 44 captures agreeing**. Same class as the QWEN-001 R1 note
+(house rule: never print non-ASCII; set explicit encoding), so the gate passes. One
+detail: a fresh replay differs from the committed JSON in one of 50 capture records —
+`20240911010359` is stored in the committed JSON as rendered date 2024-09-12 with
+2024-09-12 values, whereas both the fresh replay and a live fetch of that capture now
+render 2024-09-11 and agree with the 2024-09-11 export. It is out-of-window either way and
+changes none of the headline counts. Arena should add `encoding="utf-8"` to the
+`gzip.open` call.
+
+- **F1 2:** five named refuting observations (an in-window distinct capture; an
+  out-of-window identical capture; a capture disagreeing with the export on its rendered
+  date; a real page at either empty capture or 2023-07-13 that changes the counts; an
+  in-window rendering before the export onset).
+- **S1 2:** measurement and interpretation are visibly separated; the card states that
+  the captures date service, not authorship, and that the archive cannot be queried for
+  arbitrary dates.
+- **I1 2:** external Internet Archive captures — different data and starting point from
+  the Authority's raw pages and from the judge's harvest.
+- **C1 2:** dates §19.12 externally (three brackets, one 11 days wide), supplies an
+  Authority-served witness for the Q4 pair, and adds a render-time qualifier to §17.5.
+
+**ARENA-008 corrections accepted.** The corrections committed in `c26eea1` (collision
+base rate 25.1 % = 89/354; 9 other 5/6 days in 2024; 32 non-copy long runs; 233 pair-years
+over 92 distinct pairs; `data/raw/esa/` wording as untracked in a clone; script printing
+its own totals and probing the raw directory) are accepted as prose fixes; ARENA-008's
+score remains 11/12.
+
+**What changes in the record.** `FINDINGS.md` §19.12 gains the external brackets, the
+service-versus-authorship distinction and the witness for 2023-12-06; the ARENA-008
+"generation undatable" sentence is superseded **for service** but stands for authorship.
+§17.5 gains the render-time qualifier from the flagged addendum below. No shipped
+deliverable changed.
+
+**Addendum (flagged not claimed by the card; verified by the judge).** Archived pages
+show computed data-date Hijri labels for 2024–2025: the judge fetched 2024-05-24
+«16 ذو القعدة 1445», 2024-09-24 «21 ربيع الأول 1446», 2024-12-02 «30 جمادى الأولى 1446»,
+2025-02-12 «13 شعبان 1446» and 2026-06-12 «26 ذو الحجة 1447». In the 2026 export the
+2022–2025 rows are the frozen default «30 ربيع الأول 1448». So D-012's regime statement
+describes the export **as served in the 2026 harvest**; the site served computed
+data-date Hijri on those 2024–2025 pages, and the behaviour changed somewhere between
+2025-02-12 and 2026-12-07. The 1,461 static / 708 computed counts are unchanged; D-016
+records the render-time qualifier.
+
 ## Project-level decisions
 
 Recorded here because they constrain what anyone may claim.
@@ -891,3 +998,23 @@ states the PDF page, journal page, section and item, quotes the surrounding word
 says explicitly what the glyph does *not* contain (Q6: «جاـ١٩°» has no ٠٫٥). Such a
 closure verifies the record and is not scored as a card: no E1/F1/S1/I1/C1 claim is made
 for it, and the claimant is credited for locating the passage, not for reading it.
+
+**D-015 — Imsak and suhoor are out of scope; do not open a resource to obtain them.**
+Owner directive, 2026-12-19: *"imsak/suhoor are not needed … whenever we face them in any
+resource, don't bother yourself to handle that resource/matter just to get imsak and
+suhoor, people doesn't look for them and we don't need them."* Consequence: the remaining
+~80 city Ramadan 1447 insakiyyas in `1447/` are not to be extracted; **Q3 is closed as
+not pursued** (out of scope, not failed); a resource whose only new content would be
+imsak/suhoor is skipped for that reason. The Cairo §14 extraction, the printed 2027
+workbook's −20/−120 rows already checked, and every finding already written stand; no
+existing record is deleted. This is a scope rule, not a finding about the Authority.
+
+**D-016 — A schema field's regime is dated by both data date and serving time.** ARENA-009's
+archive captures show that the site served computed data-date Hijri on 2024–2025 pages
+(verified by the judge: 2024-05-24 «16 ذو القعدة 1445», 2024-09-24 «21 ربيع الأول 1446»,
+2024-12-02 «30 جمادى الأولى 1446», 2025-02-12 «13 شعبان 1446»), while the 2026 harvest
+returns the frozen default «30 ربيع الأول 1448» on those same dates. D-012's two-regime
+counts (1,461 static dates 2022–2025, 708 computed dates from 2026-01-01) stand for the
+export **as served in the 2026 harvest**; the site's switch between the two behaviours is
+bracketed between 2025-02-12 and 2026-12-07. When describing any archived field, name the
+serving time as well as the row date.
