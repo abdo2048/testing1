@@ -47,8 +47,8 @@ number, so nothing is left standing against the record.
 | Asr | Standard Shafi'i (shadow factor 1) | §8.1, §8.4 |
 | Horizon | −0.833° (independently recovered: −0.825°, agree to 0.008°) | §15, §18, ARENA-001 |
 | Rounding | Nearest minute, never truncate | §8.2 |
-| Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values = 116,149 rows on القاهرة's 1,470 dates; Meeus; full 2022–2026 export 698,874 monotone values) | §12.3, D-017 |
-| Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 8,946 missing-city values − 1,980 Cairo-date-set values) | §12.11, D-019 |
+| Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values = 116,149 rows on القاهرة's 1,470 dates; Meeus; full 2022–2026 export 116,483 raw rows / 698,898 values, strict-monotone 116,479 / 698,874; includes 4 non-monotone Sallum rows) | §12.3, D-017 |
+| Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 6,942 values of 1,157 missing-city rows inside §12.3 after 334 منوف rows are excluded, plus 24 values of 4 non-monotone Sallum rows dropped by x1) | §12.11, D-019 |
 | Model limits (2025-01→2026-12) | Baseline 85.88 % exact / 99.93 % ±1; national seasonal angle term reaches 90.42 % / 99.98 %; free horizon 0.844° → ≤0.2 m elevation; TWO test vacuous | §12.10, D-017, D-018 |
 | Row self-consistency scan | 144,953 rows; 31 (0.021 %) fail any check (25 NOON, 7 TWILIGHT, 4 ORDER); 18 on 2023-06-06 one-column Maghrib band; 13 other failing rows | §12.12, D-020 |
 | Per-city fit, clean era | 81.20 % exact, 99.778 % ±1 (79 cities) | §12.3, §19.7 |
