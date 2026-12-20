@@ -3,13 +3,13 @@
 Handoff note so a new session (or another model) can continue without re-doing the investigation.
 **`FINDINGS.md` is the full report; this file is the "where we are".**
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ---
 
 ## 0. TL;DR of the whole project
 
-ESA's official prayer times are **not a secret method**. They are the textbook Egyptian calculation (Fajr 19.5°, Isha 17.5°, Shafi Asr, real per-city coordinates, solar noon for Dhuhr, minute rounding) — reproducible with a good ephemeris to **99.67 % within ±1 minute** and **80.24 % exactly** over 696,894 archived values.
+ESA's official prayer times are **not a secret method**. They are the textbook Egyptian calculation (Fajr 19.5°, Isha 17.5°, Shafi Asr, real per-city coordinates, solar noon for Dhuhr, minute rounding), with the sun's declination **and equation of time evaluated at each prayer's own instant** rather than once at noon — reproducible with a good ephemeris to **99.82 % within ±1 minute** and **88.62 % exactly** over 696,894 archived values, and to **96.12 % exactly / 99.998 % within ±1 minute** on the Authority's held-out 2027 calendar.
 
 The last minute is closed in public, not in secret: the open-source **Mihrab Methods** engine reports ESA **99.373 % exact "by the method alone"** plus **1,056 correction entries** to reach 100 % for **2026 only**. That correction list *is* the "100 % match" people brag about.
 
@@ -26,7 +26,7 @@ We tested that engine against our own archive (it never had it): **100.000 % on 
 | ESA archive harvest | **DONE** — 1,804 dates, 116,483 values, 82 cities, **2022-01-01 → 2026-12-09, zero gaps** |
 | Dar al-Ifta | **DONE** — 20 Wayback snapshots (2025-04 → 2026-11), **20/20 identical to ESA**, 0 differ |
 | Solar inversion | **DONE** — recovered real coordinates, 19.50°/17.49°, DST transitions, from the data alone |
-| Reconstruction accuracy | **DONE** — 80.24 % exact / **99.667 % within ±1 min** (696,894 values = 116,149 rows on Cairo's 1,470 dates, Meeus; see §4 for per-prayer and composition) |
+| Reconstruction accuracy | **DONE** — **88.62 % exact / 99.82 % within ±1 min** (696,894 values = 116,149 rows on Cairo's 1,470 dates, Meeus), v2 fitted tier; **87.36 / 99.80** physical tier with no free parameters. Held out on the 2027 calendar: **96.12 / 99.998** (164,250 values). v1 (declination at noon) was **80.24 / 99.667** and remains the correct score for that model — see §4 and D-023 |
 | Data-quality incident | **QC PASSED (2026-12-13)** — 24 live re-fetches × 81 cities = 1,944 rows, **0 cells differ** from the archive; the 18 cities really are wrong on the live site May–Dec 2023 |
 | Mihrab / cairoprayertime | **TESTED (2026-12-08)** — 100.000 % on certified 2026; 88.648 % exact / 99.82 % within ±1 outside it |
 | `mihrab-methods` vs our 2022–2025 data | **DONE** — see §4b; corrections do **not** generalise |
@@ -189,6 +189,8 @@ Reconstruction over 696,894 values, 2022–2026, Meeus ephemeris, era-specific c
 334 single-city `منوف` rows / 2,004 values outside Cairo's date set are excluded, while
 the four non-monotone Sallum 2023-06-12..15 rows are included — FINDINGS §12.3, D-017):
 
+**v1 — declination evaluated once, at local noon** (`scripts/eras.mjs`):
+
 | Prayer | Exact | Within ±1 min |
 |---|---|---|
 | Fajr | 75.2 % | 99.31 % |
@@ -199,15 +201,33 @@ the four non-monotone Sallum 2023-06-12..15 rows are included — FINDINGS §12.
 | Isha | 71.0 % | 99.35 % |
 | **All** | **80.24 %** | **99.667 %** |
 
-Interpretation: exact-minute reproduction is capped by minute quantisation + a sub-minute ephemeris difference. **Judge any claim on "within ±1 min", not "exact".**
+**v2 — declination and equation of time at each prayer's own instant** (`scripts/eras_v2.mjs`,
+fitted tier: horizon −0.845°, one global latitude bias +0.020°):
 
-**Per-city fit, clean era (2024-01-01 → 2026-12-09), all 79 cities** (`scripts/city_fit.mjs`): **81.20 % exact / 99.778 % within ±1 min**, and every city fits **19.5° / 17.5°** to within ±0.03°. This is the fairest headline, because the 2022–2023 era contains ESA's own coordinate bugs. Dhuhr's 94.7 % is the practical ceiling — its parameter was fitted from Dhuhr itself.
+| Prayer | Exact | Within ±1 min | 2027 held out, exact |
+|---|---|---|---|
+| Fajr | 86.6 % | 99.74 % | 96.88 % |
+| Sunrise | 88.7 % | 99.91 % | 96.89 % |
+| Dhuhr | **94.7 %** | 99.92 % | 97.66 % |
+| Asr | 88.3 % | 99.85 % | 91.75 % |
+| Maghrib | 87.6 % | 99.80 % | 96.83 % |
+| Isha | 85.9 % | 99.71 % | 96.71 % |
+| **All** | **88.62 %** | **99.82 %** | **96.12 %** (164,250 values) |
 
-### 4a. Residual physics — why ~80 % is the ceiling
+The physical tier — horizon −0.833°, latitude bias 0, no free parameters — scores
+**87.36 % / 99.80 %** on the same sample and **94.01 % / 99.998 %** held out.
 
-A model off by `r` seconds disagrees with the rounded minute only when the true instant lies within `r` s of a half-minute boundary: probability ≈ `r/60`. With 8–15 s residuals that predicts 75–87 % exact — exactly what is observed. The biases are **seconds** (fajr −4 s, sunrise −4 s, dhuhr 0, asr +4 s, maghrib +8 s, isha +8 s), so nothing is systematically wrong.
+Interpretation: exact-minute reproduction is still capped by minute quantisation, so **judge any claim on "within ±1 min", not "exact"** — but the v1 exact rate was never a ceiling. It was the score of a model that read the sun's declination too early in the day (§4a).
 
-**The "+1/+2 min Maghrib safety margin" hypothesis is NOT supported.** The 1975 Al-Azhar article documents such a margin historically (add 5 min to Maghrib, subtract 5 from Sunrise), but the modern site does not do it: sunrise's bias is −4 s and its ±1 histogram is symmetric (11,657 : 11,653). A one-sided Maghrib margin would have lengthened the apparent day, forced the latitude fit low, and produced a matching +5 min bias in sunrise. Sunrise and Maghrib cannot both be right if the margin exists — and both are right. The real asymmetry is only ~8 s, the size of an unspecified last-digit convention.
+**Per-city fit, clean era (2024-01-01 → 2026-12-09), all 79 cities** (`scripts/city_fit.mjs`): **81.20 % exact / 99.778 % within ±1 min**. Use its per-city *coordinates* as an independent reference; do **not** use its per-city *angles* (19.52° / 17.53°) as recovered parameters — they are inflated about 0.02° to absorb the noon approximation, and under the corrected model the nominal 19.5° / 17.5° scores better with 158 fewer parameters.
+
+### 4a. Residual physics — the evaluation instant, not the rounding boundary
+
+The earlier reading of this section was that 80 % was a ceiling imposed by minute rounding: a model off by `r` seconds disagrees with the rounded minute only when the true instant lies within `r` s of a half-minute boundary, probability ≈ `r/60`, and 8–15 s residuals predict the 75–87 % observed. The arithmetic is right and the diagnosis was wrong: the residual was that large *because* the model read the declination once at noon and reused it for all six prayers. Between Fajr and Dhuhr in Cairo the declination moves about a quarter of a degree, worth one to three minutes of clock time.
+
+Evaluating the declination at each prayer's own instant moves 80.24 % → 86.62 % on the same sample, and **Dhuhr does not move at all** (94.65 % → 94.65 %) — the control that shows only the evaluation instant changed. Refreshing the equation of time at the event instant as well adds a further ~0.8 pt in-sample and 1.51 pts on 2027. Under the corrected model the inverted horizon returns Fajr −19.513° / Isha −17.510°, and the per-city spread is 0.0067°, so elevation is ruled out as it was before.
+
+**The "+1/+2 min Maghrib safety margin" hypothesis remains NOT supported.** The 1975 Al-Azhar article documents such a margin historically (add 5 min to Maghrib, subtract 5 from Sunrise), but the modern site does not do it: sunrise's bias is −4 s and its ±1 histogram is symmetric (11,657 : 11,653). A one-sided Maghrib margin would have lengthened the apparent day, forced the latitude fit low, and produced a matching +5 min bias in sunrise. Sunrise and Maghrib cannot both be right if the margin exists — and both are right.
 
 ### 4b. Mihrab Methods vs our archive (2026-12-08)
 

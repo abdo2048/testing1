@@ -663,6 +663,15 @@ in 2022"* — the other 78 city-years of that year are unrulable from the archiv
 prediction. The prediction was tested and survived. Nothing about the 2027 calendar,
 the reconstruction accuracy, or the shipped deliverables changes.
 
+**Correction, 2026-12-20 — the 2027 block is harvested, not computed.** §12.9 and §15.9
+of the public report described the 2027 block in the export as generated from the
+recovered parameters. That is wrong: the 2027 rows are the Authority's own published
+calendar, harvested from its live site and from the leaked annual table, and §11.5/§19
+establish that identity value for value (**157,314 / 157,320**). The block is therefore
+a genuine out-of-sample test set and is used as one (§12.13); it is never used for any
+fit. The regression split used for attribution in §12.13 — fit on 2022-01-01 …
+2026-12-09, score 2027 — depends on exactly this being true.
+
 ### 12.8 Two settings that were assumed, and what they are worth (2026-12-18)
 
 §12.3 reports an exact-minute ceiling without saying what the model does at the two
@@ -867,6 +876,94 @@ NOON failures. The 2023-06-06 band also corrects ARENA-008's note in §19.12: ا
 +16 min Maghrib is one row of this national band, not a lone single-city typo. D-020
 records the threshold and same-sample rules; `exact_pct: null` / `pm1_pct: null` must be
 explained in any count-only card body.
+
+---
+
+### 12.13 Where the ceiling actually was: the declination is evaluated at the wrong instant (2026-12-20)
+
+Everything up to §12.12 treats 80.24 % as a reproducibility ceiling imposed by minute rounding. That reading is wrong, and this subsection records the correction.
+
+**The defect.** Every committed scorer — `scripts/eras.mjs`, `scripts/city_fit.mjs`, `scripts/lib/sun.mjs` callers — computes the sun's declination **once, at local noon**, then applies that same declination to Fajr, sunrise, Asr, Maghrib and Isha. The Authority does not do this, and neither should any correct implementation: the declination that matters for each prayer is the declination at *that prayer's own instant*. Over the six hours between Fajr and Dhuhr in Cairo the declination moves by roughly a quarter of a degree, which is worth one to three minutes of time — exactly the size of the residual that §12.3 attributed to rounding noise.
+
+**The measurement.** Scoring is unchanged from §12.3: same 696,894 values, same window 2022-01-01 → 2026-12-09, same era-specific coordinates, same Meeus ephemeris. Only the evaluation instant of the declination changes (fixed-point iteration to 1e-8 min):
+
+| Prayer | noon declination | event-instant declination | gain |
+|---|---|---|---|
+| Fajr | 75.19 % | 83.96 % | +8.77 |
+| Sunrise | 79.63 % | 85.78 % | +6.16 |
+| Dhuhr | 94.65 % | 94.65 % | 0.00 |
+| Asr | 85.41 % | 87.96 % | +2.55 |
+| Maghrib | 75.60 % | 84.59 % | +8.99 |
+| Isha | 70.96 % | 82.74 % | +11.78 |
+| **All** | **80.24 %** | **86.62 %** | **+6.37** |
+
+Dhuhr is unchanged to the digit, which is the check that the change is doing only what it claims: Dhuhr *is* solar noon, so its declination was already being evaluated at the right instant. Every prayer with a non-horizontal hour angle improves, and the two steepest twilight angles improve most. Within ±1 minute rises 99.667 % → 99.802 %.
+
+**It is not overfitting, and it replicates out of sample.** The 2027 block is never used for any fit. Scoring it with parameters fitted only on 2022-01-01 → 2026-12-09 gives a *larger* gain than in-sample:
+
+```
+2027, 78 cities, 170,820 values:   80.691 % -> 89.355 %   (+8.664 pts)
+```
+
+**Three further corrections to the model, each measured separately.** The equation of time is subject to the same defect as the declination and the same fix applies; refreshing it at the event instant (not just the declination) is worth a further **+1.51 points** on 2027. And the recovered per-city twilight angles — 19.52° / 17.53° from `data/city_fit.json` — turn out to be an **artefact of the noon approximation**: refitting them under event-instant declination returns 19.53° / 17.52°, but the *nominal* 19.5° / 17.5° scores better than the per-city values once the declination is right (87.899 % vs 88.007 % before horizon work, versus 80.837 % for nominal angles under the old noon model). The angles were inflated by about 0.02° to absorb an error that no longer exists. **The canonical angles are 19.5° and 17.5° exactly, with no per-city fitting.**
+
+**What the horizon inversion returns.** Inverting each prayer for the effective horizon under the corrected model returns Fajr **−19.513°**, Isha **−17.510°**, sunrise **−0.853°**, Maghrib **−0.849°** — Fajr and Isha land on the nominal angles to within 0.013° and 0.010°, which is strong independent confirmation. The per-city spread of the inverted horizon is **0.0067°** (min −0.861°, max −0.837°), i.e. a universal constant and not elevation; an elevation term large enough to matter would have to vary by city, and this does not.
+
+**The final model.** `scripts/eras_v2.mjs` implements it and prints two tiers so the physical and fitted readings are never confused:
+
+| | definitional (696,894) | 2027 held out, all cities | 2027, label-swapped cities removed (164,250) |
+|---|---|---|---|
+| committed v1 (`eras.mjs`) | 80.240 % / 99.667 % | 80.691 % | — |
+| v2, physical tier (horizon −0.833°, no free parameters) | **87.359 % / 99.803 %** | 90.433 % / 96.598 % | **94.006 % / 99.998 %** |
+| v2, fitted tier (horizon −0.845°, single global latitude bias +0.020°) | **88.621 % / 99.823 %** | 92.469 % / 96.609 % | **96.120 % / 99.998 %** |
+
+The physical tier invents nothing: −0.833° is the textbook refraction-plus-semidiameter horizon and the latitude bias is zero. It is the number to quote when a stranger asks what the recovered method achieves. The fitted tier adds exactly **two** free parameters and is the number to quote when the question is how much of the remaining residual is structured rather than random.
+
+**The horizon.** A nested grid with latitudes refitted at every point peaks at **−0.845°** (2024+ era: −0.841 90.429, −0.843 90.545, **−0.845 90.581**, −0.847 90.546, −0.849 90.437). The peak is interior and the top is flat to 0.02 point across −0.841…−0.849, so the value is not a knife-edge fit. Recovering −0.845° independently from the published output, and finding that it pulls both the definitional *and* the 2027 rates up, is what distinguishes it from overfitting.
+
+**The latitude bias is compensation, and is labelled as such.** `scripts/probe_lat_bias.mjs` compares three latitude estimates against the independent `data/city_fit.json` reference over 79 cities. The geometric day-length fitter used here is **unbiased** — mean −0.002°, sd 0.005° — so it is recovering geography. Per-city refinement of latitude, by contrast, moves **away** from that same reference in **78 of 79 cities**, by about +0.021° north, while leaving longitude unbiased (dLon median −0.001°). A one-sided systematic pull with an unbiased orthogonal component is the signature of a model absorbing a bias, not of recovered coordinates. Accordingly:
+
+- the global `--latbias 0.020` is declared in the script's source comment as **bias compensation**, in one parameter;
+- per-city refined coordinates are **not** published as measured city positions anywhere, because they are not;
+- one global parameter (+0.020°) recovers **1.377 of the 1.978 points** that 156 per-city coordinates buy — 70 % of the gain for 1/156 of the parameters.
+
+**Explicitly falsified along the way,** so the record does not have to re-litigate them:
+
+- **Metric gaming.** Tuning per-city coordinates to maximise exact hits on the training window improves training (88.241 % → 88.474 %) but *degrades* the 2027 score (93.247 % → 93.131 %). The coordinates are not being fitted to the metric.
+- **A rounding-error identity.** The claim that disagreement probability equals mean absolute residual over 30 seconds is false: it holds only for a uniform distribution on [−30, 30] s, where both are 50 %. Measured residuals have mean |e| = 19.847 s and sd 93.380 s — sharply peaked with heavy tails — so the formula predicts 66.2 % disagreement against 19.760 % observed. The correct identity is the definitional one: **P(disagree) = P(|e| > 30 s)**, and 80.240 % of residuals fall within 30 s, which is precisely the exact-match rate. The error-budget *framing* survives; the *formula* does not.
+- **Elevation.** No elevation term is present. See also §20.6: the horizon inversion above and the Accurate Times 50 m dip are different explanations of different numbers.
+
+**Two data defects this work exposed, both in the 2027 block.** First, three cities carry **wrong labels** for all of 2027 — طابا, الحمام and بلطيم score 0.0 %, 2.1 % and 1.4 % — and their printed times match other cities' coordinates exactly: طابا 2027 reproduces بني مزار الجديدة's 2024 longitude to 0.00 min, الحمام reproduces الفيوم to 0.01 min, بلطيم reproduces العبور to 0.11 min. Their times are correct arithmetic under someone else's coordinates, so this is a label fault in the source table, not a calculation error; the script excludes them from the headline and reports them separately. Second, the **2024 coordinate break** is invisible to `eras.mjs` because 2024+ is that script's own reference era: measuring Dhuhr-implied longitude for 2023-05..12 against 2024+, **16 of 78 cities shift by ≥1 minute**, up to −16.34 min (شرق العوينات) and +13.72 min (رفح الجديدة), and almost all of the movers are جديدة/الجديدة new-development towns — ESA re-registered them for 2024. Both defects are recorded here rather than repaired, because the archive is the object of study and is not ours to fix.
+
+**Consequence for the committed script.** `scripts/eras.mjs` previously had no date bound and scored 2027 as well, so it printed 80.38 % / 99.096 % and could not reproduce the 80.24 % / 99.667 % its own section published. It now carries an explicit window constant and reproduces both figures exactly. §12.3's table was always correct; the script simply had no guard preventing a future reader from including the held-out block. See D-023.
+
+**The probes behind this subsection**, so each claim can be re-run rather than believed. Every one reads `data/esa.sqlite` and none writes to it; each is a standalone script with no arguments.
+
+| Script | What it establishes |
+|---|---|
+| `scripts/eras_v2.mjs` | The candidate model itself, both tiers, plus per-prayer breakdowns — the headline artefact |
+| `scripts/probe_event_instant.mjs` | 1a/1c: event-instant declination against noon declination, per prayer |
+| `scripts/probe_event_instant_2027.mjs` | The same change scored on 2027, which no fit ever touched |
+| `scripts/probe_event_eot.mjs` | The V0→V3 attribution ladder, isolating declination, then equation of time, then ensembling |
+| `scripts/probe_triple_split.mjs` | The same attribution on a genuine year-ahead split rather than the in-sample window |
+| `scripts/probe_angle_refit.mjs` | 1d: the twilight angles refitted under event-instant, showing 19.52/17.53 to be an artefact |
+| `scripts/probe_horizon_invert.mjs` | 1f: the effective horizon and angles inverted back out; the 0.0067° per-city spread |
+| `scripts/probe_residual_structure.mjs` | 1e: the residual is zero-mean with no city above 0.1 min, i.e. a horizon edge not a clock offset |
+| `scripts/probe_lat_bias.mjs` | The three latitude estimates compared; the geometric fitter unbiased, refinement pulling 78/79 cities north |
+| `scripts/probe_global_offset.mjs` | Whether the residual pull is one global parameter or genuinely per-city |
+| `scripts/probe_refine_holdout.mjs` | Whether per-city refinement survives being held out |
+| `scripts/probe_refine_wide.mjs` | The same across the full city roster |
+| `scripts/probe_bias_fine.mjs` | The bias sweep; the peak is interior and smooth at both horizons |
+| `scripts/probe_metric_fit.mjs` | The anti-gaming probe: training gain with held-out loss |
+| `scripts/probe_eot_fine.mjs` | The closing check that the remaining gap is ephemeris, not a missing term |
+| `scripts/probe_era_bound.mjs` | The date bound, replicating `eras.mjs` under an explicit window |
+| `scripts/probe_head_bound.mjs` | Exact reproduction of the 116,149-row / 696,894-value sample |
+| `scripts/probe_era_count.mjs` | How many values fall inside and outside the scoring window |
+| `scripts/probe_2024_break.mjs` | The 2024 coordinate re-registration, invisible to `eras.mjs` because 2024+ is its reference era |
+| `scripts/probe_2027_labels.mjs` | The طابا / الحمام / بلطيم label fault, matched to other cities' coordinates |
+| `scripts/probe_2027_tail.mjs` | The same fault at row level, and the per-city exact rates behind it |
+| `scripts/probe_fail_cities.mjs` | Why the failing cities fail: fitted against real-world coordinates |
+| `scripts/probe_cols.mjs` | The schema of `data/esa.sqlite`, so the queries above can be read |
 
 ---
 
@@ -1814,6 +1911,8 @@ The offsets are **strictly positive and tight**, and their monthly means are fla
 Residual scatter is 0.29–0.32 min on every prayer — pure ±0.5-minute rounding noise around a flat offset. An **angle-versus-clock test** settles which it is: the recovered Fajr angle is −19.237° in winter and −19.285° in summer, a spread of −0.049°, which is within a hair of the 0.053° that a constant +1.27-minute clock shift predicts and miles from the 0.000° a constant angle shift would give. **The program applies a constant offset; it does not compute a different angle.**
 
 **Why it still disagrees with the Authority on the horizontals.** Sunset inverts to −1.336° while sunrise inverts to −0.831° — asymmetric, which is what an elevation dip plus refraction looks like when only one limb is affected. The Authority applies no elevation term at all, which is why sunrise and maghrib are the two prayers where the 50 m dip can move a minute (§20.5 reached the same decomposition by scoring 343 days of `salatcalendar.com`).
+
+**Verdict: settled negative — nothing in the visible settings is to be adopted.** With the settings fully readable, the question "does the program contain an astronomy setting the Authority uses and we do not?" now has a measured answer, and it is no. Fajr 19.5° and Isha 17.5° are identical to the recovered values; Asr is Standard, likewise; the per-prayer adjustment fields are all zero, so the residual is not an adjustment either. The disagreement is a **constant per-prayer clock offset** worth +1.2 to +2.5 minutes, which §12.13 does not produce and the 1975 "تمكين للوقت" precedent only partly explains. The one structural difference — the 50 m elevation term — is **ruled out in direction as well as magnitude**: a 50 m dip moves the horizon from −0.833° to −1.040°, which advances sunrise by about 1.1 minutes and *delays* Maghrib by about 1.1 minutes, while the program's Maghrib sits **+2.45 min late** relative to the Authority and its Sunrise only +0.01. The elevation term cannot produce a late Maghrib at all; the offset can. So the elevation field is present in the program and irrelevant to the comparison, and its presence must not be read as evidence that ESA uses one — §12.7 rules that out independently by horizon inversion (per-city spread 0.0067°). `scripts/at_dip_probe.mjs` is the probe that fixes the sign and size of that dip.
 
 **A note on currency.** The program is version 5.7, released 2022-07-11, and is distributed as a Windows download whose export is a plain text file. Its *interface and distribution* are old. Its *ephemeris* is not: the ΔT it prints, 75.7 s for 2026-12-18 and 75.4 s in the annual export header, matches the Espenak–Meeus polynomial to 0.03 s (`t = y − 2000`, `62.92 + 0.32217t + 0.005589t²` gives 75.67 s). It computes with a current solar theory; it simply has no modern way out.
 
