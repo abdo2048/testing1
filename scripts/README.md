@@ -58,6 +58,12 @@ needed to run the model.** Grouped by subject:
 `probe_fail_cities.mjs` · `probe_residual_structure.mjs` · `probe_2024_break.mjs` ·
 `probe_2022_rows.mjs`
 
+**Numerical robustness of the solver itself**
+`probe_v21_checks.mjs` — Dhuhr at the true transit, a ΔT term in the ephemeris, and
+the `acos` domain / iteration cap, each re-scored rather than argued (`FINDINGS.md`
+§12.15, D-026). Answers "does this line move a published minute?"; the answer for all
+three is no, at the rounding floor.
+
 **The 2027 held-out set**
 `probe_2027_extent.mjs` · `probe_2027_labels.mjs` · `probe_2027_tail.mjs` ·
 `probe_jan2027.mjs`

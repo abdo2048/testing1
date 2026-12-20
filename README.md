@@ -12,7 +12,10 @@ the sun's declination and equation of time taken **at each prayer's own instant*
 rather than once at noon. Reconstructed from the numbers alone, it reproduces
 **88.62 % of the 696,894 values in the era-scored sample exactly and 99.82 %
 within one minute** — and, held out entirely, **96.12 % of the Authority's own
-2027 calendar exactly, 99.998 % within one minute**. The 0.18 % that remain
+2027 calendar exactly, 99.998 % within one minute** on the 164,250 values whose
+city labels are sound (**92.47 % / 96.61 %** keeping all 170,820, because three
+of the 2027 city blocks are published with another city's coordinates — that
+defect is measured and named in §12, not smoothed away). The 0.18 % that remain
 outside ±1 minute are not rounding noise: they are documented service defects,
 and they are counted below. This event-instant model is the **canonical model**
 (`scripts/eras_v2.mjs`); the older noon-evaluated model reaches 80.24 % and is
@@ -54,7 +57,10 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   2022–2026 era. A corrected evaluation instant then pushes the era-aware
   reconstruction from **80.24 % to 88.62 % exact** with no free parameter added,
   and the per-city twilight angles collapse back to the nominal 19.5° / 17.5°
-  they were fitted to absorb.
+  they were fitted to absorb. "No free parameter" is a statement about the
+  *global* physical constants — horizon and zero latitude bias — not about the
+  coordinates: longitude and latitude are still fitted per city per era from the
+  Authority's own output, as any reconstruction must be.
 - **A leaked 2027 annual table is the Authority's own calendar**, value for
   value: **157,314 of 157,320 values identical to the live site**, compared
   directly with no model in between. Scored as a forward prediction — the
