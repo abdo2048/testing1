@@ -12,6 +12,7 @@ What git tracks instead:
 | `data/export/observations.csv.gz` | 2.9 MB | All 146,669 rows, 15 columns, UTF-8 CSV gzipped. |
 | `data/export/days.csv.gz` | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
 | `data/export/runs.csv.gz` | <1 KB | Harvest runs and their stats (6). |
+| `data/export/observations.sha256` | <1 KB | Content digest of the observations table, compared by `--verify` when no live database exists (CI, fresh clone). Refreshed by `sync_db_export.mjs`. |
 | `data/schema.sql` | <1 KB | Table definitions, index included. |
 
 That is 8.4 MB → 2.9 MB of gzipped text, and it is a **lossless** round trip.
@@ -30,7 +31,10 @@ node scripts/rebuild_db.mjs --verify
 
 `--verify` builds a throwaway database from the export and compares a SHA-256
 digest of the six time columns of every row against the live file. If the
-export is stale the script exits non-zero and says so.
+export is stale the script exits non-zero and says so. On a machine without the
+live database it compares against `data/export/observations.sha256` instead;
+`node scripts/rebuild_db.mjs --write-digest` refreshes that file from the live
+database if you ever need to rebuild it by hand.
 
 ## Rebuilding from nothing
 

@@ -13,13 +13,15 @@
 //                temp 11 C, deltaT 67 s
 //   Table A2.1 - sunrise/sunset at Greenwich meridian, 0 UT, lat +-35
 //
-// Usage: node scripts/probe_spa_selfcheck.mjs
-// Writes data/spa_selfcheck.md
+// Usage: node scripts/probe_spa_selfcheck.mjs [--check]
+// Writes data/spa_selfcheck.md; --check asserts only and writes nothing (CI).
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { jdFromDate, spaSun, spaEvents, spaAtJD } from './lib/spa.mjs';
 
+const CHECK = process.argv.includes('--check');
+const failures = [];
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const out = [];
 const say = (s = '') => { out.push(s); console.log(s); };
@@ -62,6 +64,7 @@ for (const [y, m, d, ut, jd] of A41) {
   say(`${String(y).padStart(6)}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}  ${String(ut).padStart(6)}   ${jd.toFixed(6).padStart(12)}   ${got.toFixed(6).padStart(12)}   ${(diff >= 0 ? '+' : '') + diff.toExponential(1)}`);
 }
 say(`exact (|diff| < 1e-6 d): ${n41}/16, max |diff| ${Math.abs(max41).toExponential(1)} d`);
+if (n41 !== 16) failures.push(`Table A4.1: ${n41}/16 Julian Days exact, expected 16/16`);
 say('');
 
 // ---------- 2. Table A5.1: the worked example -------------------------------
@@ -102,6 +105,7 @@ for (const [name, got, exp, tol, unit] of A51) {
   say(`${name.padEnd(44)}  ${String(exp).padStart(16)}  ${got.toFixed(9).padStart(16)}  ${(diff >= 0 ? '+' : '') + diff.toFixed(9).padStart(12)}  ${tol} ${unit}   ${ok ? 'OK' : 'FAIL'}`);
 }
 say(`${n51}/${A51.length} quantities within tolerance`);
+if (n51 !== A51.length) failures.push(`Table A5.1: ${n51}/${A51.length} quantities within tolerance`);
 say('note: L/Theta/lambda/R agree to the 6th decimal (diff <= 2e-6 deg = 0.007 arcsec, 2e-7 AU);');
 say('this is the printed precision of the report tables and is 600x below the 4.2 arcsec');
 say('RMS scale of the D-029 Meeus-vs-SPA comparison, so it does not affect any D-029 conclusion.');
@@ -115,12 +119,15 @@ const A51ev = [
   ['sunrise', ev.sunrise, 13 + 12 / 60 + 43.46 / 3600, '13:12:43.46'],
   ['sunset', ev.sunset, 24 + 20 / 60 + 19.19 / 3600, '00:20:19.19 (next day)'],
 ];
+let maxEv = 0;
 for (const [name, got, exp, label] of A51ev) {
   let d = (got - exp) % 24;          // compare on the clock circle (sunset may wrap a day)
   if (d > 12) d -= 24;
   if (d < -12) d += 24;
+  maxEv = Math.max(maxEv, Math.abs(d * 3600));
   say(`${name.padEnd(8)} expected ${label.padEnd(20)} computed ${hms(got)}   diff ${(d >= 0 ? '+' : '') + (d * 3600).toFixed(2)} s`);
 }
+if (maxEv > 1) failures.push(`Table A5.1 events: max |diff| ${maxEv.toFixed(2)} s, tolerance 1 s`);
 say('');
 
 // ---------- 3. Table A2.1: sunrise/sunset at Greenwich, 0 UT ----------------
@@ -131,6 +138,7 @@ const A21 = [
   [1996, 7, 5, -35, 7 + 8 / 60 + 15.4 / 3600, 17 + 1 / 60 + 4.5 / 3600],
   [2004, 12, 4, -35, 4 + 38 / 60 + 57.1 / 3600, 19 + 2 / 60 + 2.5 / 3600],
 ];
+let maxA21 = 0;
 for (const dT of [0, 60]) {
   say(`--- deltaT = ${dT} s ---`);
   say('date             lat   sunrise SPA      diff (s)   sunset SPA       diff (s)');
@@ -138,12 +146,25 @@ for (const dT of [0, 60]) {
     const e = spaEvents(y, m, d, lat, 0, dT, 0, -0.8333);
     const dsr = (e.sunrise - sr) * 3600;
     const dss = (e.sunset - ss) * 3600;
+    maxA21 = Math.max(maxA21, Math.abs(dsr), Math.abs(dss));
     say(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}  ${String(lat).padStart(4)}   ${hms(e.sunrise).padStart(12)}   ${(dsr >= 0 ? '+' : '') + dsr.toFixed(2).padStart(7)}   ${hms(e.sunset).padStart(12)}   ${(dss >= 0 ? '+' : '') + dss.toFixed(2).padStart(7)}`);
   }
 }
 say('');
 say('A2.1 tolerance: the report compares SPA against Almanac values at 1-minute resolution;');
 say('SPA-vs-SPA agreement at the sub-second level is the check (max |diff| well under 1 s).');
+// The report's A2.1 rows are Almanac values at 1-minute resolution: 1 s is generous.
+if (maxA21 > 1) failures.push(`Table A2.1: max |diff| ${maxA21.toFixed(2)} s, tolerance 1 s`);
 
-writeFileSync(join(ROOT, 'data', 'spa_selfcheck.md'), out.join('\n') + '\n', 'utf8');
-console.log(`\nwrote data/spa_selfcheck.md (${out.length} lines)`);
+if (CHECK) {
+  if (failures.length) {
+    for (const f of failures) console.error(`FAIL ${f}`);
+    process.exitCode = 1;
+  } else {
+    console.log('all SPA reference assertions passed');
+  }
+} else {
+  writeFileSync(join(ROOT, 'data', 'spa_selfcheck.md'), out.join('\n') + '\n', 'utf8');
+  console.log(`\nwrote data/spa_selfcheck.md (${out.length} lines)`);
+  if (failures.length) { for (const f of failures) console.error(`FAIL ${f}`); process.exitCode = 1; }
+}

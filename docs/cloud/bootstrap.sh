@@ -90,6 +90,6 @@ cat <<'EOF'
   node scripts/rebuild_db.mjs --verify    must print IDENTICAL
 
   Expected first lines of eras_v2:
-    physical  definitional  exact 87.359%  within1 99.803%
-    fitted    definitional  exact 88.621%  within1 99.823%
+    physical  definitional  exact 87.880%  within1 99.801%
+    fitted    definitional  exact 89.249%  within1 99.821%
 EOF

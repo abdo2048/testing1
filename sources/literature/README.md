@@ -20,6 +20,7 @@ original name. The full citation is in the table below and in `FINDINGS.md`.
 | `al-shafii-last-time-fajr-maghrib-jordan.pdf` | Zainab Salih Salim, "المعتمد في المذهب الشافعي في ضبط الوقت الأخير لصلاتي الفجر والمغرب (دراسة مقارنة)", Faculty of Sharia, Jordan. | The Shafi'i school's definition of the last time of Fajr and Maghrib — i.e. *why* 19.5°/17.5° rather than 18°/18°. |
 | `al-ghariani-libya-fajr-sadiq.pdf` | Ahmad Salama Muhammad al-Ghariani, "المقدمات الشرعية والفلكية لتدقيق المعايير الحسابية والرصدية للفجر الصادق", *المحلة العلمية لعلوم الشريعة*, Libya. | The **ṣādiq** criterion — the observational definition of true dawn that an angle is supposed to approximate. |
 | `daily-calendar-reliance-egypt.pdf` | Ahmad Abd al-Basit Fahmi Mahdi, "الاعتماد على التقويم اليومي في تحديد مواقيت الصلوات", Faculty of Arts, South Valley University, Egypt. | Contemporary Egyptian practice: how people actually consume the calendar. Context, not parameters. |
+| `2008-reda-andreas-nrel-spa.pdf` | I. Reda, A. Andreas, "Solar Position Algorithm for Solar Radiation Applications", NREL/TP-560-34302, revised January 2008. | The reference ephemeris that `scripts/lib/spa.mjs` ports and that `probe_spa_selfcheck.mjs` validates against Tables A4.1/A5.1/A2.1. A verification tool only (D-029, §12.18.3) — it is **not** the model's ephemeris (Meeus is), and it must not be used to claim ESA follows SPA. |
 
 ## `ocr/`
 
@@ -31,12 +32,16 @@ extracted page images.
 ocr/hussein-kamal-al-din-egypt-majallat_text.md
 ocr/daily-calendar-reliance-egypt_text.md
 ocr/al-shafii-last-time-fajr-maghrib-jordan_text.md
+ocr/2008-reda-andreas-nrel-spa_text.md
 ```
 
 **These are not the source.** They are a reading aid. Arabic OCR of justified
 1970s letterpress is unreliable on numerals — and numerals are exactly what this
 project extracts. Any number taken from these files must be confirmed against the
-PDF page it came from, and page images are retained for that purpose.
+PDF page it came from, and page images are retained for that purpose. The SPA
+report is English typeset, so its OCR is far more reliable, but the same rule
+applies: `scripts/lib/spa.mjs` is checked against the report's own tables by
+`probe_spa_selfcheck.mjs`, not against the OCR text.
 
 ## What this folder cannot support
 

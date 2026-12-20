@@ -20,23 +20,29 @@ Two jobs:
 
 The repository makes a specific factual claim, in public, in `README.md`:
 
-> reproduces **88.62 % of the 696,894 values in the era-scored sample exactly
+> reproduces **89.25 % of the 696,894 values in the era-scored sample exactly
 > and 99.82 % within one minute**
 
 A claim like that decays silently. Someone edits `scripts/lib/sun.mjs` to "clean
 it up", the number becomes 87.1, and the README is now a lie that nobody
 notices. The `verify` job makes that edit fail before it merges.
 
-It checks three things, in order, and each has a different failure meaning:
+It checks four things, in order, and each has a different failure meaning:
 
 1. **`rebuild_db.mjs --verify` prints `IDENTICAL`** — the archive in git is
-   self-consistent. Failure here means the exported CSVs and the working database
-   have diverged, usually because someone harvested and committed without running
-   `sync_db_export.mjs`.
-2. **`eras_v2.mjs` prints the recorded numbers** — the method is unchanged.
-   Failure here means the physics moved, which is a finding, not a build hiccup.
-3. **the working tree is clean after the run** — the scripts are deterministic
-   readers and must not write. Failure here means a script gained a side effect.
+   self-consistent. In CI there is no working database, so the check compares the
+   rebuilt content digest against the committed `data/export/observations.sha256`
+   (the same digest the live database produces locally). Failure here means the
+   exported CSVs and the recorded digest have diverged, usually because someone
+   harvested and committed without running `sync_db_export.mjs`.
+2. **`eras_v2.mjs` prints the recorded numbers** (including the Asr noon-shadow
+   line, D-030) — the method is unchanged. Failure here means the physics moved,
+   which is a finding, not a build hiccup.
+3. **`eras.mjs` still prints 80.240** — the v1 baseline has not moved.
+4. **`probe_spa_selfcheck.mjs --check` passes and the working tree is clean
+   after the run** — the SPA port still matches the NREL reference tables, and
+   the scripts are deterministic readers that must not write. Failure here means
+   a numerical regression or a script gained a side effect.
 
 ---
 
@@ -107,6 +113,21 @@ does not silently succeed. A month with no new data is worth knowing about.
 
 Public repository: **$0**. The job is a few metered minutes a month on a
 CPU-only runner, well inside the free allowance.
+
+If your plan's Actions minutes are exhausted (private repositories only; the
+Free plan includes 2,000 minutes a month, renewed on the billing cycle, not on
+1 January), pushes still work and no data is lost: the workflow simply does not
+run. Run the same checks locally in the meantime:
+
+```sh
+node scripts/rebuild_db.mjs --verify        # must print IDENTICAL
+node scripts/eras_v2.mjs                    # compare with the expected strings
+node scripts/eras.mjs                       # must print 80.240
+node scripts/probe_spa_selfcheck.mjs --check
+```
+
+When minutes return, trigger the workflow from the Actions tab
+(`workflow_dispatch`) and it re-checks the same commit.
 
 It needs one permission:
 

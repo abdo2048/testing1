@@ -71,7 +71,7 @@ residual by month, by published clock hour and by DST status, and the tail decom
 **D-030: Asr noon-shadow convention and SPA self-check**
 `probe_asr_convention.mjs` · `probe_spa_selfcheck.mjs`
 
-`probe_asr_convention.mjs` compares Asr error signatures under six declination conventions (`data/asr_convention.md`): noonAlt (noon declination for the shadow target, event declination for the hour angle; the v2.1 canonical convention) reaches 96.723 % (2026) / 96.584 % (2027) exact on the matched 75-city panel, vs event 92.423 / 91.751, noonAll 89.449 / 88.646, v1asr 88.712 / 87.890. `probe_spa_selfcheck.mjs` validates `lib/spa.mjs` against Tables A4.1 (16/16 exact), A5.1 (19/19 within tolerance) and A2.1 (sub-second) (`data/spa_selfcheck.md`), confirming the SPA port is faithful and reproducible; no change to D-029 conclusions.
+`probe_asr_convention.mjs` compares Asr error signatures under six declination conventions (`data/asr_convention.md`): noonAlt (noon declination for the shadow target, event declination for the hour angle; the v2.1 canonical convention) reaches 96.723 % (2026) / 96.584 % (2027) exact on the matched 75-city panel, vs event 92.423 / 91.751, noonAll 89.449 / 88.646, v1asr 88.712 / 87.890. `probe_spa_selfcheck.mjs` validates `lib/spa.mjs` against Tables A4.1 (16/16 exact), A5.1 (19/19 within tolerance) and A2.1 (sub-second) (`data/spa_selfcheck.md`), confirming the SPA port is faithful and reproducible; `--check` asserts the same tolerances, writes nothing, and exits nonzero on failure (run in CI). No change to D-029 conclusions.
 
 The first two dump the raw published rows behind the 0.044 % tail (`data/tail_rows.md`,
 `data/tail_2023_05.md`) and audit the archive for structurally impossible rows: 4 of

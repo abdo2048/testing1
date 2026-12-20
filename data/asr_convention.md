@@ -74,8 +74,9 @@ v1asr          116149    85.414% (n_exact 99207)     -0.009      0.346
 midnightAlt    116149    70.695% (n_exact 82111)     -0.010      0.439
 
 --- 4. does it matter whether the Authority took the noon declination at 12:00 or at the transit? ---
-asr event-time difference between altitude(decl@12:00) and altitude(decl@transit):
-  mean 0.004 min, max 0.016 min over 365 days of 2026 — indistinguishable at the published minute.
+asr event-time difference between altitude(decl@12:00) and altitude(decl@transit),
+  all 82 cities x 365 days of 2026 (n=29930): mean 0.004 min, max 0.028 min,
+  per-city max p50 0.015 / p95 0.020 min, rounded-minute changes 131 of 29930.
 
 --- 5. physical tier (horizon -0.833, latitude bias 0): the convention advantage is not tier-dependent ---
 window                     variant    n        exact %

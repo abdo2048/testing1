@@ -1,19 +1,23 @@
 #!/usr/bin/env node
 // Rebuild data/esa.sqlite from the committed plain-text export.
 //
-//   node scripts/rebuild_db.mjs [--out <path>] [--verify]
+//   node scripts/rebuild_db.mjs [--out <path>] [--verify] [--write-digest]
 //
 // `data/esa.sqlite` is a binary file that changes on every harvest, so the
 // canonical dataset in git is the gzip CSV export in `data/export/` plus the
 // schema in `data/schema.sql`. This script is the inverse map: CSV -> SQLite.
 // It is deterministic, so `--verify` reproduces the archive and compares a
-// SHA-256 digest of the six time columns against the live database.
+// SHA-256 digest of the six time columns against the live database. On a
+// machine without the live database (CI, a fresh clone) it compares against
+// the committed `data/export/observations.sha256` instead, so the check is
+// meaningful everywhere; `--write-digest` refreshes that file from the live
+// database.
 //
 // No dependencies beyond Node's own `node:sqlite` and `node:zlib`.
 
 import { DatabaseSync } from "node:sqlite";
 import { createReadStream } from "node:fs";
-import { readFileSync, existsSync, rmSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, rmSync, statSync } from "node:fs";
 import { createGunzip } from "node:zlib";
 import { createHash } from "node:crypto";
 import { StringDecoder } from "node:string_decoder";
@@ -29,6 +33,7 @@ const argv = process.argv.slice(2);
 const outArg = argv.indexOf("--out");
 const OUT = outArg >= 0 ? resolve(argv[outArg + 1]) : join(DATA, "esa.sqlite");
 const VERIFY = argv.includes("--verify");
+const WRITE_DIGEST = argv.includes("--write-digest");
 const FORCE = argv.includes("--force");
 
 const TABLES = ["observations", "days", "runs"];
@@ -95,6 +100,17 @@ const columnNames = (path) =>
   });
 
 async function main() {
+  if (WRITE_DIGEST) {
+    const live = join(DATA, "esa.sqlite");
+    if (!existsSync(live)) {
+      console.error(`no database at ${live} to take a digest from`);
+      process.exit(1);
+    }
+    const d = digest(live);
+    writeFileSync(join(EXPORT, "observations.sha256"), d + "\n");
+    console.log(`wrote data/export/observations.sha256  ${d}`);
+    return;
+  }
   if (existsSync(OUT) && !FORCE) {
     if (!VERIFY) {
       console.error(`refusing to overwrite ${OUT} (pass --force, or --verify to a temp file)`);
@@ -135,12 +151,24 @@ async function main() {
 
   if (VERIFY) {
     const live = join(DATA, "esa.sqlite");
+    const b = digest(target);
     if (!existsSync(live)) {
-      console.log("no live database to compare against; nothing verified");
+      // CI and fresh clones have no data/esa.sqlite. The committed digest is
+      // the same content hash taken from the live database, so the export is
+      // still verified rather than merely parsed.
+      const digestFile = join(EXPORT, "observations.sha256");
+      if (!existsSync(digestFile)) {
+        console.log("no live database and no committed digest; nothing verified");
+        return;
+      }
+      const want = readFileSync(digestFile, "utf8").trim().split(/\s+/)[0];
+      console.log(`expected ${want.slice(0, 16)}  (data/export/observations.sha256)`);
+      console.log(`rebuilt  ${b.slice(0, 16)}`);
+      console.log(want === b ? "IDENTICAL" : "MISMATCH — the export is stale");
+      process.exitCode = want === b ? 0 : 1;
       return;
     }
     const a = digest(live);
-    const b = digest(target);
     console.log(`live    ${a.slice(0, 16)}`);
     console.log(`rebuilt ${b.slice(0, 16)}`);
     console.log(a === b ? "IDENTICAL" : "MISMATCH — the export is stale");

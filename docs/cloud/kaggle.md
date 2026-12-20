@@ -121,10 +121,10 @@ time node scripts/eras_v2.mjs
 29 s. Expect, in order:
 
 ```
-physical  definitional  exact 87.359%   within1 99.803%
-fitted    definitional  exact 88.621%   within1 99.823%
-2027 held-out (label-swapped removed) physical 94.006 / 99.998
-2027 held-out (label-swapped removed) fitted   96.120 / 99.998
+physical  definitional  exact 87.880%   within1 99.801%
+fitted    definitional  exact 89.249%   within1 99.821%
+2027 held-out (label-swapped removed) physical 94.645 / 99.998
+2027 held-out (label-swapped removed) fitted   96.926 / 99.998
 ```
 
 The 2027 rows are the out-of-sample test: the model was fitted on

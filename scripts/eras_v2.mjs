@@ -1,7 +1,9 @@
 // scripts/eras_v2.mjs
 //
-// Canonical reconstruction, v2: **declination evaluated at each prayer's own
-// instant** instead of once at local noon.
+// Canonical reconstruction, v2.1: **declination evaluated at each prayer's own
+// instant** instead of once at local noon, **and the Asr noon-shadow target
+// evaluated at the noon declination** (D-030) while the Asr hour angle is still
+// solved at the event's own declination.
 //
 // This is the standard iterative solution every serious prayer-time engine uses
 // (including Accurate Times): solve the hour angle, take the declination at the

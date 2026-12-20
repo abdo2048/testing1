@@ -92,6 +92,8 @@ jobs:
           grep -q '695648/696894 = 99.821%' /tmp/eras.txt || { echo "::error::fitted within-1-min moved off 99.821%"; fail=1; }
           # 2027 held out, label-swapped cities removed
           grep -q '159201/164250 = 96.926%' /tmp/eras.txt || { echo "::error::held-out 2027 exact moved off 96.926%"; fail=1; }
+          # Asr convention (D-030): noon-shadow target, per-prayer fitted line
+          grep -q 'asr      def  92.049 /  99.841    2027  96.584 / 100.000' /tmp/eras.txt || { echo "::error::the Asr noon-shadow convention moved"; fail=1; }
           if [ "$fail" != 0 ]; then
             echo "A number changed. That is a finding, not a build hiccup."
             echo "Do not update the expected value to match without writing it up."
@@ -102,6 +104,11 @@ jobs:
         run: |
           node scripts/eras.mjs | tee /tmp/eras_v1.txt
           grep -q '80.240' /tmp/eras_v1.txt || { echo "::error::the v1 baseline moved off 80.240%"; exit 1; }
+
+      # Pure arithmetic, no archive needed: fails if the SPA port drifts from
+      # the NREL reference tables. --check writes nothing, so the tree stays clean.
+      - name: the SPA port matches the NREL reference tables
+        run: node scripts/probe_spa_selfcheck.mjs --check
 
       # The readers are deterministic. If a run dirtied the tree, a script
       # gained a side effect and the next clone will not match this one.

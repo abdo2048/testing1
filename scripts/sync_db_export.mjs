@@ -13,8 +13,9 @@
 // Run this after any harvest, before committing.
 
 import { DatabaseSync } from "node:sqlite";
-import { createWriteStream, existsSync, mkdirSync, statSync } from "node:fs";
+import { createWriteStream, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { createGzip } from "node:zlib";
+import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pipeline } from "node:stream/promises";
@@ -68,4 +69,22 @@ if (!existsSync(DB)) {
   process.exit(1);
 }
 for (const t of TABLES) await writeTable(t);
+
+// The content digest lets `rebuild_db.mjs --verify` check the export on a
+// machine without the live database (CI, a fresh clone). It MUST stay
+// identical to digest() in rebuild_db.mjs: same columns, same order, same
+// JSON encoding.
+{
+  const db = new DatabaseSync(DB, { readOnly: true });
+  const h = createHash("sha256");
+  for (const r of db.prepare(
+    "SELECT date, city_key, fajr, sunrise, dhuhr, asr, maghrib, isha FROM observations ORDER BY date, city_key"
+  ).all()) {
+    h.update(JSON.stringify([r.date, r.city_key, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha]));
+  }
+  db.close();
+  const d = h.digest("hex");
+  writeFileSync(join(EXPORT, "observations.sha256"), d + "\n");
+  console.log(`  observations.sha256  ${d}`);
+}
 console.log("\nnow run: node scripts/rebuild_db.mjs --verify   (must print IDENTICAL)");

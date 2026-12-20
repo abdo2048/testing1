@@ -108,12 +108,12 @@ second is the fitted tier. The four numbers to check against the record:
 
 | | definitional exact | definitional ±1 min | 2027 held-out exact | 2027 held-out ±1 min |
 |---|---|---|---|---|
-| physical (horizon −0.833°, bias 0) | 87.359 % | 99.803 % | 94.006 % | 99.998 % |
-| fitted (horizon −0.845°, bias +0.020°) | 88.621 % | 99.823 % | 96.120 % | 99.998 % |
+| physical (horizon −0.833°, bias 0) | 87.880 % | 99.801 % | 94.645 % | 99.998 % |
+| fitted (horizon −0.845°, bias +0.020°) | 89.249 % | 99.821 % | 96.926 % | 99.998 % |
 
 The 2027 columns are the ones computed **after removing the three label-swapped
 cities** (طابا, بلطيم, الحمام — see `FINDINGS.md` §12.12). Before removing them,
-the same numbers read 90.433 / 96.598 physical and 92.469 / 96.609 fitted: lower,
+the same numbers read 91.047 / 96.602 physical and 93.244 / 96.613 fitted: lower,
 and lower for one reason only, three rows whose published values belong to
 different cities.
 
@@ -133,7 +133,7 @@ node scripts/eras.mjs | tail -n 6
 This prints `80.240 %` exact / `99.667 %` within a minute. It is the model with
 the declination evaluated once at noon. Running it after Cell 4 is the entire
 argument in two commands: the same data, the same constants, one changed
-assumption, 8.4 points of exactness.
+assumption, 9.0 points of exactness.
 
 ---
 

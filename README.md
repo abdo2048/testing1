@@ -14,7 +14,7 @@ declination while the hour angle is solved at the event's own declination.
 Reconstructed from the numbers alone, it reproduces **89.25 % of the 696,894
 values in the era-scored sample exactly and 99.82 % within one minute** at the
 fitted horizon (−0.845°, latitude bias +0.020°), and **87.88 % / 99.80 %** at the
-physical horizon (−0.833°, zero bias) with no free parameter. Held out entirely,
+physical horizon (−0.833°, zero bias) with no free parameter. Held out from every fit,
 it reproduces **96.93 % of the Authority's own 2027 calendar exactly, 99.998 %
 within one minute** on the 164,250 values whose city labels are sound
 (**93.24 % / 96.61 %** keeping all 170,820, because three of the 2027 city

@@ -489,22 +489,33 @@ say('');
 // ---------- 4. noon-12:00 vs noon-at-transit declination for the asr altitude ----
 say('--- 4. does it matter whether the Authority took the noon declination at 12:00 or at the transit? ---');
 {
-  const cairo = tables.def.find((c) => c.city === 'القاهرة') || tables.def[0];
-  const lat0 = cairo.refLat + TIER.bias, lon0 = cairo.refLon;
-  let maxD = 0, sumD = 0, n = 0;
-  for (const date of tzByDate.keys()) {
-    if (date < '2026-01-01' || date > '2026-12-31') continue;
-    const [y, m, d] = ymd(date);
-    const tz = tzByDate.get(date);
-    const noon = solarNoonMin(y, m, d, lon0, tz);
-    const d12 = declAt(y, m, d, 720, tz);
-    const dtr = declAt(y, m, d, noon, tz);
-    const deltaAltMin = Math.abs(Hfun(asrAlt(lat0, d12), lat0, d12) - Hfun(asrAlt(lat0, dtr), lat0, dtr));
-    sumD += deltaAltMin; n++;
-    if (deltaAltMin > maxD) maxD = deltaAltMin;
+  let maxD = 0, sumD = 0, n = 0, flips = 0;
+  const perCityMax = [];
+  for (const c of tables.def) {
+    const lat0 = c.refLat + TIER.bias, lon0 = c.refLon;
+    let cMax = 0;
+    for (const date of tzByDate.keys()) {
+      if (date < '2026-01-01' || date > '2026-12-31') continue;
+      const [y, m, d] = ymd(date);
+      const tz = tzByDate.get(date);
+      const noon = solarNoonMin(y, m, d, lon0, tz);
+      const d12 = declAt(y, m, d, 720, tz);
+      const dtr = declAt(y, m, d, noon, tz);
+      const h12 = Hfun(asrAlt(lat0, d12), lat0, d12);
+      const htr = Hfun(asrAlt(lat0, dtr), lat0, dtr);
+      const deltaAltMin = Math.abs(h12 - htr);
+      sumD += deltaAltMin; n++;
+      if (deltaAltMin > maxD) maxD = deltaAltMin;
+      if (deltaAltMin > cMax) cMax = deltaAltMin;
+      if (Math.round(noon + h12) !== Math.round(noon + htr)) flips++;
+    }
+    perCityMax.push(cMax);
   }
-  say(`asr event-time difference between altitude(decl@12:00) and altitude(decl@transit):`);
-  say(`  mean ${fmtU(sumD / n)} min, max ${fmtU(maxD)} min over ${n} days of 2026 — indistinguishable at the published minute.`);
+  perCityMax.sort((a, b) => a - b);
+  const p95 = perCityMax[Math.floor(0.95 * (perCityMax.length - 1))];
+  say(`asr event-time difference between altitude(decl@12:00) and altitude(decl@transit),`);
+  say(`  all ${tables.def.length} cities x 365 days of 2026 (n=${n}): mean ${fmtU(sumD / n)} min, max ${fmtU(maxD)} min,`);
+  say(`  per-city max p50 ${fmtU(perCityMax[Math.floor(0.5 * (perCityMax.length - 1))])} / p95 ${fmtU(p95)} min, rounded-minute changes ${flips} of ${n}.`);
 }
 say('');
 
