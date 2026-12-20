@@ -1,22 +1,22 @@
 === city-specific era breakpoints: does per-city segmentation beat the global one? ===
 cities 82   global boundaries 2022-02-01, 2023-01-01, 2023-05-01, 2024-01-01
-accepted local boundaries: 18 across 17 cities
+accepted local boundaries: full fit (through 2026-12-09) 18 across 17 cities; early fit (through 2025-12-31) 18 across 17 cities
 
 --- tier physical (horizon -0.833, bias 0.000) ---
-window                global exact   local exact      delta     global w1   local w1
-detect  2022..2025      85.138%      85.167%   +153 (+0.029 pt)     99.744%     99.770%
-holdout 2026             94.909%      94.908%   -1 (-0.001 pt)    100.000%    100.000%
-holdout 2027 all         90.433%      90.435%   +3 (+0.002 pt)     96.598%     96.598%
-holdout 2027 clean       94.006%      94.008%   +3 (+0.002 pt)     99.998%     99.998%
-def     2022..2026       87.359%      87.381%   +153 (+0.022 pt)     99.803%     99.823%
+window                     global exact   local exact      delta     global w1   local w1
+detect  2022..2025             84.833%      84.863%   +162 (+0.030 pt)     99.743%     99.770%
+holdout 2026 (fit<=2025)       94.073%      94.074%   +1 (+0.001 pt)    100.000%    100.000%
+holdout 2027 all               90.433%      90.435%   +3 (+0.002 pt)     96.598%     96.598%
+holdout 2027 clean             94.006%      94.008%   +3 (+0.002 pt)     99.998%     99.998%
+def     2022..2026             87.359%      87.381%   +153 (+0.022 pt)     99.803%     99.823%
 
 --- tier fitted (horizon -0.845, bias 0.020) ---
-window                global exact   local exact      delta     global w1   local w1
-detect  2022..2025      86.102%      86.139%   +197 (+0.037 pt)     99.770%     99.795%
-holdout 2026             97.079%      97.079%   +1 (+0.001 pt)    100.000%    100.000%
-holdout 2027 all         92.469%      92.467%   -3 (-0.002 pt)     96.609%     96.609%
-holdout 2027 clean       96.120%      96.118%   -3 (-0.002 pt)     99.998%     99.998%
-def     2022..2026       88.621%      88.649%   +198 (+0.028 pt)     99.823%     99.842%
+window                     global exact   local exact      delta     global w1   local w1
+detect  2022..2025             85.890%      85.928%   +207 (+0.039 pt)     99.770%     99.795%
+holdout 2026 (fit<=2025)       96.470%      96.472%   +3 (+0.002 pt)    100.000%    100.000%
+holdout 2027 all               92.469%      92.467%   -3 (-0.002 pt)     96.609%     96.609%
+holdout 2027 clean             96.120%      96.118%   -3 (-0.002 pt)     99.998%     99.998%
+def     2022..2026             88.621%      88.649%   +198 (+0.028 pt)     99.823%     99.842%
 
 --- registry: accepted local boundaries, by how far they move ---
   early by 1-13 d  15

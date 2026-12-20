@@ -22,13 +22,17 @@
 //                >= 1 day. A rounding artefact cannot survive a median over 8+
 //                days, and 0.5 min is four times the 0.125 min that one minute of
 //                published rounding can produce.
-//   3. score     Rebuild both tables and score four windows:
-//                  detect   2022-01-01..2025-12-31   (where breakpoints were found)
-//                  holdout  2026-01-01..2026-12-31   (never used to detect)
-//                  holdout  2027-01-01..2027-12-31   (ESA's own block, never used)
-//                  def      2022-01-01..2026-12-09   (the definitional window)
+//   3. score     Two fits, each scored only on dates after its fit window:
+//                  early fit  through 2025-12-31, boundary detection also
+//                             through 2025-12-31:
+//                    detect   2022-01-01..2025-12-31   (in sample for this fit)
+//                    holdout  2026-01-01..2026-12-31   (true out-of-sample year)
+//                  full fit   through 2026-12-09:
+//                    holdout  2027-01-01..2027-12-31   (ESA's own block, all cities)
+//                    holdout  2027-01-01..2027-12-31   (clean 75-city panel)
+//                    def      2022-01-01..2026-12-09   (the definitional window)
 //                in both tiers. The registry is only worth adopting if the
-//                improvement survives the two held-out windows.
+//                improvement survives the genuinely held-out windows.
 //
 // The implied longitude comes from published Dhuhr, which is solar noon: it needs
 // no twilight angle and no horizon, so a step in it is a coordinate step and
@@ -116,54 +120,67 @@ for (const r of all) {
   byCity.get(r.city_key).push(r);
 }
 
-const registry = [];      // accepted local boundaries
-const perCityBounds = new Map(); // city -> array of 4 boundary dates (global by default)
+// Detection is run separately for the two fit cut-offs so the 2026 test year is
+// absent from both the boundary search and the coordinate fit, not only from one.
+function detectLocalBounds(cutoff) {
+  const reg = [];
+  const boundsMap = new Map();
+  for (const [city, rows] of byCity) {
+    const series = rows
+      .filter((r) => r.date <= cutoff)
+      .map((r) => ({ date: r.date, lon: lonFromDhuhr(r) }))
+      .filter((x) => Number.isFinite(x.lon))
+      .sort((a, b) => (a.date < b.date ? -1 : 1));
+    const bounds = BOUNDARIES.map((b) => b.at);
+    if (series.length < 60) { boundsMap.set(city, bounds); continue; }
 
-for (const [city, rows] of byCity) {
-  const series = rows.map((r) => ({ date: r.date, lon: lonFromDhuhr(r) }))
-    .filter((x) => Number.isFinite(x.lon))
-    .sort((a, b) => (a.date < b.date ? -1 : 1));
-  const bounds = BOUNDARIES.map((b) => b.at);
-  if (series.length < 60) { perCityBounds.set(city, bounds); continue; }
+    for (const b of BOUNDARIES) {
+      const lo = addDays(b.at, -40), hi = addDays(b.at, 40);
+      // window used for the two segment medians
+      const wlo = addDays(b.at, -60), whi = addDays(b.at, 60);
+      const win = series.filter((s) => s.date >= wlo && s.date <= whi);
+      if (win.length < 30) continue;
 
-  for (const b of BOUNDARIES) {
-    const lo = addDays(b.at, -40), hi = addDays(b.at, 40);
-    // window used for the two segment medians
-    const wlo = addDays(b.at, -60), whi = addDays(b.at, 60);
-    const win = series.filter((s) => s.date >= wlo && s.date <= whi);
-    if (win.length < 30) continue;
+      let best = null;
+      for (const cand of win) {
+        const before = win.filter((s) => s.date < cand.date);
+        const after = win.filter((s) => s.date >= cand.date);
+        if (before.length < 8 || after.length < 8) continue;
+        const mb = median(before.map((s) => s.lon));
+        const ma = median(after.map((s) => s.lon));
+        const cost = before.reduce((t, s) => t + Math.abs(s.lon - mb), 0)
+          + after.reduce((t, s) => t + Math.abs(s.lon - ma), 0);
+        if (!best || cost < best.cost) best = { date: cand.date, cost, mb, ma };
+      }
+      if (!best) continue;
 
-    let best = null;
-    for (const cand of win) {
-      const before = win.filter((s) => s.date < cand.date);
-      const after = win.filter((s) => s.date >= cand.date);
-      if (before.length < 8 || after.length < 8) continue;
-      const mb = median(before.map((s) => s.lon));
-      const ma = median(after.map((s) => s.lon));
-      const cost = before.reduce((t, s) => t + Math.abs(s.lon - mb), 0)
-        + after.reduce((t, s) => t + Math.abs(s.lon - ma), 0);
-      if (!best || cost < best.cost) best = { date: cand.date, cost, mb, ma };
+      const stepMin = (best.ma - best.mb) * 4;
+      const offBy = Math.abs(
+        (Date.parse(best.date) - Date.parse(b.at)) / 86400000
+      );
+      if (Math.abs(stepMin) >= 0.5 && offBy >= 1 && best.date >= lo && best.date <= hi) {
+        bounds[b.into - 1] = best.date;
+        reg.push({
+          city, era: ERAS[b.into].id, global: b.at, local: best.date,
+          offDays: Math.round((Date.parse(best.date) - Date.parse(b.at)) / 86400000),
+          stepMin, n: win.length,
+        });
+      }
     }
-    if (!best) continue;
-
-    const stepMin = (best.ma - best.mb) * 4;
-    const offBy = Math.abs(
-      (Date.parse(best.date) - Date.parse(b.at)) / 86400000
-    );
-    if (Math.abs(stepMin) >= 0.5 && offBy >= 1 && best.date >= lo && best.date <= hi) {
-      bounds[b.into - 1] = best.date;
-      registry.push({
-        city, era: ERAS[b.into].id, global: b.at, local: best.date,
-        offDays: Math.round((Date.parse(best.date) - Date.parse(b.at)) / 86400000),
-        stepMin, n: win.length,
-      });
-    }
+    boundsMap.set(city, bounds);
   }
-  perCityBounds.set(city, bounds);
+  return { reg, boundsMap };
 }
 
+const EARLY_CUTOFF = '2025-12-31';
+const FULL_CUTOFF = '2026-12-09';
+const earlyDetect = detectLocalBounds(EARLY_CUTOFF);
+const fullDetect = detectLocalBounds(FULL_CUTOFF);
+const registry = fullDetect.reg;
+const earlyRegistry = earlyDetect.reg;
+
 // ---- table builders --------------------------------------------------------
-const FIT_FROM = '2022-01-01', FIT_TO = '2026-12-09';
+const FIT_FROM = '2022-01-01';
 const TEST_FROM = '2027-01-01', TEST_TO = '2027-12-31';
 
 function fitLat(rs, lon, horizon) {
@@ -187,13 +204,13 @@ function fitLat(rs, lon, horizon) {
   return median(lats);
 }
 
-// local: use the city's own boundaries; global: use ERAS as shipped
-function buildTable(horizon, useLocal) {
+// local: use the city's own boundaries from the same cutoff; global: use ERAS as shipped
+function buildTable(horizon, useLocal, cutoff, localBounds) {
   const table = [];
   for (const [city, allRows] of byCity) {
-    const rs = allRows.filter((r) => r.date >= FIT_FROM && r.date <= FIT_TO);
+    const rs = allRows.filter((r) => r.date >= FIT_FROM && r.date <= cutoff);
     if (rs.length < 20) continue;
-    const bounds = perCityBounds.get(city) ?? BOUNDARIES.map((b) => b.at);
+    const bounds = (useLocal ? localBounds.get(city) : null) ?? BOUNDARIES.map((b) => b.at);
     const eraOf = useLocal
       ? (date) => {
         let idx = 0;
@@ -296,12 +313,14 @@ const TIERS = [
   { name: 'physical', horizon: -0.833, bias: 0 },
   { name: 'fitted', horizon: -0.845, bias: 0.020 },
 ];
-const WINDOWS = [
-  { name: 'detect  2022..2025', from: '2022-01-01', to: '2025-12-31', clean: false },
-  { name: 'holdout 2026       ', from: '2026-01-01', to: '2026-12-31', clean: false },
+const WINDOWS_EARLY = [
+  { name: 'detect  2022..2025 ', from: '2022-01-01', to: '2025-12-31', clean: false },
+  { name: 'holdout 2026 (fit<=2025)', from: '2026-01-01', to: '2026-12-31', clean: false },
+];
+const WINDOWS_FULL = [
   { name: 'holdout 2027 all   ', from: TEST_FROM, to: TEST_TO, clean: false },
   { name: 'holdout 2027 clean ', from: TEST_FROM, to: TEST_TO, clean: true },
-  { name: 'def     2022..2026 ', from: FIT_FROM, to: FIT_TO, clean: false },
+  { name: 'def     2022..2026 ', from: FIT_FROM, to: FULL_CUTOFF, clean: false },
 ];
 
 const out = [];
@@ -309,19 +328,26 @@ const say = (s = '') => { out.push(s); console.log(s); };
 
 say('=== city-specific era breakpoints: does per-city segmentation beat the global one? ===');
 say(`cities ${byCity.size}   global boundaries ${BOUNDARIES.map((b) => b.at).join(', ')}`);
-say(`accepted local boundaries: ${registry.length} across ${new Set(registry.map((r) => r.city)).size} cities`);
+say(`accepted local boundaries: full fit (through ${FULL_CUTOFF}) ${registry.length} across ${new Set(registry.map((r) => r.city)).size} cities; ` +
+  `early fit (through ${EARLY_CUTOFF}) ${earlyRegistry.length} across ${new Set(earlyRegistry.map((r) => r.city)).size} cities`);
 say('');
 
 for (const t of TIERS) {
-  const A = buildTable(t.horizon, false);
-  const B = buildTable(t.horizon, true);
+  const fullGlobal = buildTable(t.horizon, false, FULL_CUTOFF, fullDetect.boundsMap);
+  const fullLocal = buildTable(t.horizon, true, FULL_CUTOFF, fullDetect.boundsMap);
+  const earlyGlobal = buildTable(t.horizon, false, EARLY_CUTOFF, earlyDetect.boundsMap);
+  const earlyLocal = buildTable(t.horizon, true, EARLY_CUTOFF, earlyDetect.boundsMap);
   say(`--- tier ${t.name} (horizon ${t.horizon.toFixed(3)}, bias ${t.bias.toFixed(3)}) ---`);
-  say('window                global exact   local exact      delta     global w1   local w1');
-  for (const w of WINDOWS) {
+  say('window                     global exact   local exact      delta     global w1   local w1');
+  const rows = [
+    ...WINDOWS_EARLY.map((w) => [w, earlyGlobal, earlyLocal]),
+    ...WINDOWS_FULL.map((w) => [w, fullGlobal, fullLocal]),
+  ];
+  for (const [w, A, B] of rows) {
     const a = agg(A, w.from, w.to, t.horizon, t.bias, w.clean);
     const b = agg(B, w.from, w.to, t.horizon, t.bias, w.clean);
     const d = b.exact - a.exact;
-    say(`${w.name}   ${pct(a.exact, a.total).padStart(9)}%   ${pct(b.exact, b.total).padStart(9)}%   ` +
+    say(`${w.name.padEnd(25)}   ${pct(a.exact, a.total).padStart(9)}%   ${pct(b.exact, b.total).padStart(9)}%   ` +
       `${(d >= 0 ? '+' : '') + d} (${d >= 0 ? '+' : ''}${((d / a.total) * 100).toFixed(3)} pt)   ` +
       `${pct(a.w1, a.total).padStart(8)}%   ${pct(b.w1, b.total).padStart(8)}%`);
   }
@@ -341,7 +367,7 @@ for (const [b, n] of [...shiftHist.entries()].sort((x, y) => y[1] - x[1])) say(`
 say('');
 say(`  largest 10 by |days| (city identified by fitted 2024 longitude):`);
 const lonByCity = new Map();
-for (const c of buildTable(-0.845, false)) lonByCity.set(c.city, c.refLon);
+for (const c of buildTable(-0.845, false, FULL_CUTOFF, fullDetect.boundsMap)) lonByCity.set(c.city, c.refLon);
 for (const r of byShift.slice(0, 10)) {
   say(`    lon ${(lonByCity.get(r.city) ?? 0).toFixed(4)}  ${r.global} -> ${r.local}  ` +
     `${(r.offDays >= 0 ? '+' : '') + r.offDays} d  step ${r.stepMin >= 0 ? '+' : ''}${r.stepMin.toFixed(2)} min`);

@@ -20,9 +20,17 @@
 //   5. coordinate_transition     city's era-2023-05 longitude is itself unstable
 //   6. unexplained               nothing above applies
 //
-// Confidence is `confirmed` when an independent published fact establishes the class
-// (row order, the neighbouring days, the shape of the displacement), `likely` when the
-// class is the best available explanation, and `unknown` for `unexplained`.
+// Confidence vocabulary (D-029):
+//   high-confidence source-data anomaly signature
+//       the residual's shape (row order, adjacent days, shared date+prayer
+//       displacement across cities) is a high-confidence anomaly signature in
+//       the published source data; the exact generating mechanism is not
+//       independently documented by the Authority.
+//   likely
+//       the class is the best available explanation for the value.
+//   unresolved
+//       unexplained; kept as an open residual budget item, not assigned to a
+//       source-fault class.
 //
 // Outputs (UTF-8; Arabic city names appear only in the files, never on stdout):
 //   data/tail_classification.csv   one row per value
@@ -286,18 +294,19 @@ for (const t of tail) {
   const bucketN = bucket.get(`${t.date}|${t.prayer}`) ?? 0;
   const spread = eraUnstable.get(t.city)?.[t.era] ?? 0;
 
+  const HI = 'high-confidence source-data anomaly signature';
   if (t.struct.length) {
     t.cls = 'source_row_inconsistent';
-    t.conf = 'confirmed';
+    t.conf = HI;
     t.ev = `published row violates ${t.struct.join(', ')}`;
   } else if (hourOff <= 1.5) {
     t.cls = 'source_hour_displacement';
-    t.conf = neighboursSane === 2 ? 'confirmed' : 'likely';
+    t.conf = neighboursSane === 2 ? HI : 'likely';
     t.ev = `${hourK > 0 ? '+' : ''}${hourK} h displacement, ${hourOff.toFixed(2)} min off the hour`
       + (neighboursSane === 2 ? `; adjacent days within 2 min` : `; ${neighboursSane} adjacent day(s) sane`);
   } else if (bucketN >= 5) {
     t.cls = 'source_batch_fault';
-    t.conf = 'confirmed';
+    t.conf = HI;
     t.ev = `${bucketN} cities share this date+prayer displacement`;
   } else if (ae > 30) {
     t.cls = 'source_wrong_cell';
@@ -309,7 +318,7 @@ for (const t of tail) {
     t.ev = `city's ${t.era} implied longitude varies by ${spread.toFixed(2)} min inside the era`;
   } else {
     t.cls = 'unexplained';
-    t.conf = 'unknown';
+    t.conf = 'unresolved';
     t.ev = `no hour multiple, no batch, single city; neighbours ${neighboursSane}/2 sane`;
   }
 }
@@ -337,7 +346,9 @@ say();
 say('Window 2022-01-01..2026-12-09, fitted tier (horizon -0.845, latitude bias +0.020),');
 say(`residual e = model - published in minutes. Tail defined as |e| > ${TAIL} min.`);
 say();
-say(`values in the tail: **${tail.length}** of ${[...eMap.values()].reduce((s, v) => s + Object.keys(v.e).length, 0)}`);
+const nTail = tail.length;
+const nEval = [...eMap.values()].reduce((s, v) => s + Object.keys(v.e).length, 0);
+say(`values in the tail: **${nTail}** of ${nEval}`);
 say();
 say('## By class');
 say();
@@ -346,6 +357,30 @@ say('|---|---:|---:|---:|---|---:|---:|---|');
 for (const s of summary) {
   say(`| ${s.cls} | ${s.n} | ${s.share.toFixed(2)}% | ${s.sumAbs.toFixed(1)} | ${s.conf} | ${s.cities} | ${s.dates} | ${s.prayers} |`);
 }
+say();
+say('## Accounting of the tail');
+say();
+const nBatch = tail.filter((t) => t.cls === 'source_batch_fault').length;
+const nHour = tail.filter((t) => t.cls === 'source_hour_displacement').length;
+const nRow = tail.filter((t) => t.cls === 'source_row_inconsistent').length;
+const nWrong = tail.filter((t) => t.cls === 'source_wrong_cell').length;
+const nUnres = tail.filter((t) => t.cls === 'unexplained').length;
+const nHourHi = tail.filter((t) => t.cls === 'source_hour_displacement' && t.conf === 'high-confidence source-data anomaly signature').length;
+const nHourLik = tail.filter((t) => t.cls === 'source_hour_displacement' && t.conf === 'likely').length;
+const pc = (n) => `${n}/${nTail} = ${(100 * n / nTail).toFixed(2)}%`;
+const nFirst3 = nBatch + nHour + nRow;
+say(`- first three classes (batch fault + hour displacement + row inconsistent): ${pc(nFirst3)}`);
+say(`- plus likely wrong cell (residual over 30 min, not a whole-hour multiple): ${pc(nFirst3 + nWrong)}`);
+say(`- unresolved (unexplained): ${pc(nUnres)}`);
+say(`- total: ${nFirst3 + nWrong + nUnres}/${nTail} = ${(100 * (nFirst3 + nWrong + nUnres) / nTail).toFixed(2)}%`);
+say(`- by confidence label: high-confidence source-data anomaly signature ${tail.filter((t) => t.conf === 'high-confidence source-data anomaly signature').length}, likely ${tail.filter((t) => t.conf === 'likely').length}, unresolved ${tail.filter((t) => t.conf === 'unresolved').length}`);
+say(`  (within source_hour_displacement: ${nHourHi} high-confidence signature, ${nHourLik} likely because fewer than two adjacent days are sane)`);
+say();
+say('"High-confidence source-data anomaly signature" names the shape of the anomaly in the');
+say('published values (row order violated, adjacent days sane, or many cities sharing one');
+say('date+prayer displacement). It does not claim an independently documented Authority');
+say('mechanism. The 17 unexplained values remain unresolved and are not assigned to a');
+say('source-fault class; the الحمام 2022-01-01/13 pair is only a hypothesis.');
 say();
 say('## Largest 25 values');
 say();

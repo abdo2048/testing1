@@ -33,6 +33,7 @@ Only `lib/` is a real subdirectory, because it is imported rather than run.
 | File | Contents |
 |---|---|
 | `lib/sun.mjs` | Meeus solar ephemeris. `solar()`, `solarNoonMin()`, `latFromDayLength()`, `asrAltitude()`, `parseHM()`, `fmt()`. **Correct** Julian-epoch arithmetic (see the Arena bug note below). |
+| `lib/spa.mjs` | NREL Solar Position Algorithm (Reda & Andreas 2004), independent of `sun.mjs`: `jdFromDate()`, `spaAtJD()`, `spaSun()`, `spaEvents()`, `spaSolar()`. Validated against the report's Tables A4.1, A5.1 and A2.1; built for D-029's ephemeris comparison, not imported by the model. |
 | `lib/solar.mjs` | Lower-level solar position; `parseHM` lives here at line 108. |
 | `lib/esa.mjs` | The Authority's site session: `EsaSession`, `parseRows`, `to24`, `cityKey`, `monthKey`, `daysInMonth`. |
 
@@ -90,14 +91,37 @@ with the model where they differ.
 
 `probe_tail_classify.mjs` assigns **every** tail value, not just the four extremes, through
 an ordered decision list, and writes `data/tail_classification.csv` and `.md`: 304 values at
-|e| > 5 min, of which 93.7 % are named defects of the published table and 5.59 % are
-`unexplained`. The unexplained rows are listed individually, because a residual budget that
-hides its remainder is not a budget.
+|e| > 5 min, of which 285/304 = **93.75 %** carry a high-confidence source-data
+anomaly signature and 17/304 = 5.59 % are `unexplained` (adding the two likely
+`source_wrong_cell` values gives 287/304 = 94.41 %). The unexplained rows are listed
+individually, because a residual budget that hides its remainder is not a budget.
 
 `probe_city_era_breakpoints.mjs` tests the per-city era-breakpoint idea against the global
-`ERAS` dates on equal parameter counts. It finds 18 local boundaries across 17 cities and
-gains +198 definitional values — then scores **−3** on the 2027 hold-out. Recorded as a
+`ERAS` dates on equal parameter counts, re-detecting the boundaries inside each fit window.
+It finds 18 local boundaries across 17 cities and gains +162 physical / +207 fitted values
+on the detection window — then scores **+1** physical / **+3** fitted on the true 2026
+hold-out (fit through 2025-12-31 only) and **−3** on the 2027 hold-out. Recorded as a
 negative result, not adopted.
+
+**Two independent checks requested by D-029 (the annual harmonic; the ephemeris)**
+`probe_harmonic_transfer.mjs` · `probe_ephemeris_spa.mjs` · `probe_ephemeris_spa_score.mjs`
+
+`probe_harmonic_transfer.mjs` tests whether the annual harmonic of the residual transfers
+across years without refitting, on one matched 75-city panel and 27,373 city-days per
+prayer, fitted tier, with a 2,000-draw city-cluster bootstrap: amplitude and peak phase
+per prayer, year-to-year contrasts with CIs, and 2026→2027 / 2027→2026 monthly-mean
+prediction against a constant (`data/harmonic_transfer.md`). Only Asr's ~0.11 min
+harmonic transfers (RMSE 0.012–0.013 vs 0.076–0.082, correlation 0.994–0.995); Dhuhr is
+the control and fails. Not adopted.
+
+`probe_ephemeris_spa.mjs` compares `lib/sun.mjs` (Meeus) with `lib/spa.mjs` on identical
+coordinates, dates and time conventions: 8,764 solar positions and 131,460 event times on
+21,910 city-days, with seconds, rounded-minute flips and a topocentric-geometry closure
+check (`data/ephemeris_spa.md`). `probe_ephemeris_spa_score.mjs` refits the coordinate
+tables with each engine and scores the forward 2026 and 2027 clean 75-city panels with
+paired minute-agreement counts (`data/ephemeris_spa_score.md`). Meeus is retained: the
+difference is ~1 s RMS, and the paired score change has mixed sign and is negligible
+(+34 values on 2027, −303 on 2026 of 164,250 / 164,238).
 
 **Numerical robustness of the solver itself**
 `probe_v21_checks.mjs` — Dhuhr at the true transit, a ΔT term in the ephemeris, and

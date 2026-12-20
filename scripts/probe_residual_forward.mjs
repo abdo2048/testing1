@@ -26,7 +26,9 @@
 // Reported per prayer: n, mean, median, RMSE, RMSE with |e| > 2 min removed, and the
 // share of sub-half-minute residuals (which recovers the exact-match rate independently).
 // Then forward-only breakdowns by month, by published clock hour, by DST status, and by
-// city, plus the all-city / clean-city split on 2027.
+// city. Per-prayer tables are printed separately for ALL cities and for the clean 75-city
+// panel (the three 2027 label-swapped cities excluded), with n and the outlier-filtered
+// denominator shown; the same split is used for the descriptive harmonic tables.
 //
 // Usage: node scripts/probe_residual_forward.mjs
 import { DatabaseSync } from 'node:sqlite';
@@ -313,9 +315,12 @@ for (const t of TIERS) {
 
   console.log(`cities: fitA ${tA.length}, fitB ${tB.length}`);
   console.log('');
-  perPrayerTable('1. in-sample 2022-01-01..2026-12-09 (reproduces D-027; self-check)', inSample);
-  perPrayerTable('2. forward 2027-01-01..2027-12-31 (ESA held-out block, nothing refitted)', forward);
-  perPrayerTable('3. forward-1y 2026 (fit ended 2025-12-31)', forward1y);
+  const fwdClean = forward.filter((r) => r.clean);
+  const fwd1yClean = forward1y.filter((r) => r.clean);
+  perPrayerTable('2. forward 2027-01-01..2027-12-31 (ESA held-out block, ALL 78 cities)', forward);
+  perPrayerTable('2b. forward 2027 CLEAN cities only (75 cities; 3 label-swapped cities excluded)', fwdClean);
+  perPrayerTable('3. forward-1y 2026 (fit ended 2025-12-31, ALL 78 cities)', forward1y);
+  perPrayerTable('3b. forward-1y 2026 CLEAN cities only (same 75-city panel)', fwd1yClean);
 
   // ---- in-sample RMSE by era: the coordinate-driven part of the excess dispersion ----
   console.log('--- in-sample rmse<2 by era (min): where the excess over the floor sits ---');
@@ -345,7 +350,6 @@ for (const t of TIERS) {
   console.log('');
 
   // ---- forward by month, clean cities only: does the seasonal shape survive? ----
-  const fwdClean = forward.filter((r) => r.clean);
   console.log('--- 2027 forward, CLEAN cities only: mean residual by month (min) ---');
   console.log('month      ' + K.map((k) => k.slice(0, 6).padStart(8)).join(''));
   for (const m of months) {
@@ -385,14 +389,15 @@ for (const t of TIERS) {
       const sst = pts.reduce((t, p) => t + (p.v - mtot) ** 2, 0);
       const sse = pts.reduce((t, p, j) => t + (p.v - fit[j]) ** 2, 0);
       const r2 = sst > 0 ? 1 - sse / sst : 0;
-      const sentence = amp < 0.05 ? 'below noise' : (r2 < 0.3 ? 'present, poorly determined' : 'present and significant');
+      const sentence = amp < 0.05 ? 'amplitude < 0.05 min' : 'amplitude >= 0.05 min (descriptive only)';
       console.log(`${k.padEnd(9)} ${n3(amp).padStart(12)}  ${n3(r2).padStart(6)}  ${n3(amp / 4.66).padStart(6)}  ${sentence}`);
     }
-    console.log('  (amplitude in minutes of clock time; "as-deg" divides by the measured 4.66 min/degree)');
+    console.log('  (descriptive fit to 12 monthly means; amplitude in minutes of clock time; "as-deg" divides by the measured 4.66 min/degree)');
+    console.log('  (no p-value here: monthly means reuse repeated city observations; see probe_harmonic_transfer.mjs)');
     console.log('');
   };
-  harmonicTable('2027 forward, CLEAN cities: first annual harmonic of the monthly mean', forward.filter((r) => r.clean));
-  harmonicTable('2026 forward-1y, all cities: first annual harmonic of the monthly mean', forward1y);
+  harmonicTable('2027 forward, CLEAN cities: first annual harmonic of the monthly mean', fwdClean);
+  harmonicTable('2026 forward-1y, CLEAN cities: first annual harmonic of the monthly mean', fwd1yClean);
 
   // ---- forward breakdown by published clock hour ----
   console.log('--- 2027 forward: mean residual by published clock hour (min) ---');
@@ -446,7 +451,7 @@ for (const t of TIERS) {
   console.log('--- 2027 forward: all-city vs clean-city ---');
   for (const [lab, rows] of [
     ['all   ', forward],
-    ['clean ', forward.filter((r) => !CORRUPT_2027.includes(r.city))],
+    ['clean ', fwdClean],
   ]) {
     const cells = K.map((k) => {
       const a = rows.filter((r) => r.prayer === k);

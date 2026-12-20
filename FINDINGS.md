@@ -1142,7 +1142,7 @@ under the shipped engine is flat, symmetric and within a quarter-minute of the
 quantisation floor in every prayer — which is a stronger statement about v2 than the
 project could make before.
 
-### 12.17 The forward test: the residual stays flat out of sample, and two candidate improvements fail transfer (2026-12-20)
+### 12.17 The forward test: the residual stays flat out of sample, and two candidate improvements fail transfer (2026-12-20; corrected in D-029)
 
 A third external review made one objection that §12.16 could not answer about itself.
 `probe_residual_structure.mjs` fits its per-city per-era coordinates on 2022-01-01..
@@ -1151,7 +1151,9 @@ calculation is incorrect. The concern is that fitting longitude and latitude on 
 can make the residuals look more centred on that same dataset." That is correct, and it
 applies to every mean in §12.16. The same review asked for an exhaustive classification of
 the tail, and proposed per-city era breakpoints as the most promising remaining accuracy
-gain. All three are measured here.
+gain. All three are measured here. Where this section's first version mixed samples or
+used a physical-tier table for a fitted-tier claim, the D-029 corrections are applied in
+place below and documented in §12.18.
 
 **The forward probe.** `scripts/probe_residual_forward.mjs` builds the coordinate table on
 a fit window and scores a window that shares no dates with it, using the same `buildTable`,
@@ -1165,44 +1167,79 @@ disagreements, including the 2024 reversion that falls on 1 November.
 The probe validates itself twice. Its in-sample means reproduce §12.16 to the fourth
 decimal — fajr **+0.013**, sunrise **+0.007**, dhuhr **−0.000**, asr **−0.013**, maghrib
 **−0.008**, isha **+0.000** on 696,894 values — and its forward 2027 run reproduces the
-shipped headline exactly, **92.469 %** all-city and **96.120 %** clean.
+shipped headline exactly, **92.469 %** all-city (170,820 values) and **96.120 %** clean
+(164,250 values). It now prints separate ALL-city and clean 75-city tables, each with
+its denominator.
 
-**Forward, the residual is flat.** 2027, fitted tier, clean cities, 28,470 values per
-prayer:
+**Forward, the residual is flat.** 2027, fitted tier (horizon −0.845, latitude bias
++0.020), **ALL 78 cities**, 28,470 values per prayer:
 
-| prayer | mean | median | rmse excl \|e\|>2 | exact |
-|---|---:|---:|---:|---:|
-| fajr | +0.005 | +0.007 | 0.295 | 93.43 |
-| sunrise | −0.011 | −0.003 | 0.295 | 93.17 |
-| dhuhr | −0.005 | −0.000 | 0.291 | 93.91 |
-| asr | −0.006 | +0.000 | 0.306 | 88.22 |
-| maghrib | −0.002 | +0.006 | 0.294 | 93.10 |
-| isha | −0.016 | −0.009 | 0.297 | 92.99 |
+| prayer | n | mean | median | rmse (\|e\|≤2; n) | \|e\|≤0.5 | exact |
+|---|---:|---:|---:|---:|---:|---:|
+| fajr | 28,470 | −0.105 | +0.007 | 0.327 (27,784) | 93.43 | 93.428 |
+| sunrise | 28,470 | −0.093 | −0.003 | 0.326 (27,631) | 93.16 | 93.165 |
+| dhuhr | 28,470 | −0.085 | −0.000 | 0.328 (27,619) | 93.91 | 93.906 |
+| asr | 28,470 | −0.081 | +0.000 | 0.334 (27,599) | 88.22 | 88.219 |
+| maghrib | 28,470 | −0.079 | +0.006 | 0.323 (27,600) | 93.10 | 93.102 |
+| isha | 28,470 | −0.069 | −0.009 | 0.322 (27,550) | 92.99 | 92.993 |
 
-Every mean is inside ±0.016 min, and **every RMSE is within 0.018 min of the
-1/√12 = 0.2887 min quantisation floor**. The 2026 forward year is cleaner still: means
-+0.018 / +0.001 / +0.004 / +0.001 / +0.008 / −0.011, RMSE 0.290–0.301, **all 28,468 values
-inside |e| ≤ 2**, exact 96.909 / 97.253 / 97.984 / 92.402 / 97.281 / 96.993. There is no
-common clock offset, and there is none in either direction: no prayer is late on average
-and none is early.
+Overall n = 170,820, mean −0.086, exact 92.469 %. The all-city offset is the three
+label-swapped 2027 cities (`طابا`, `الحمام`, `بلطيم`) contaminating the mean.
+
+**2027, fitted tier, CLEAN 75 cities** (the three label-swapped cities excluded), 27,375
+values per prayer, 164,250 total, all values inside |e| ≤ 2:
+
+| prayer | n | mean | median | rmse (n) | \|e\|≤0.5 | exact |
+|---|---:|---:|---:|---:|---:|---:|
+| fajr | 27,375 | +0.005 | +0.003 | 0.295 (27,375) | 96.88 | 96.880 |
+| sunrise | 27,375 | −0.011 | −0.009 | 0.295 (27,375) | 96.89 | 96.891 |
+| dhuhr | 27,375 | −0.005 | −0.007 | 0.291 (27,375) | 97.66 | 97.662 |
+| asr | 27,375 | −0.006 | −0.007 | 0.306 (27,375) | 91.75 | 91.748 |
+| maghrib | 27,375 | −0.002 | −0.002 | 0.294 (27,375) | 96.83 | 96.826 |
+| isha | 27,375 | −0.016 | −0.016 | 0.297 (27,375) | 96.71 | 96.712 |
+
+Overall n = 164,250, mean −0.006, exact 96.120 %.
+
+**2026 forward-1y** (fit ends 2025-12-31), fitted tier. ALL 78 cities, 28,468 per prayer,
+170,808 total, mean +0.003: means +0.018 / +0.001 / +0.004 / +0.001 / +0.008 / −0.011;
+rmse 0.293 / 0.291 / 0.290 / 0.301 / 0.291 / 0.291; all 28,468 inside |e| ≤ 2 for every
+prayer; exact 96.909 / 97.253 / 97.984 / 92.402 / 97.281 / 96.993. CLEAN 75 cities (same
+panel), 27,373 per prayer, 164,238 total, mean +0.003: means and rmse identical to three
+decimals; all 27,373 inside |e| ≤ 2; exact 96.891 / 97.220 / 97.969 / 92.423 / 97.253 /
+96.942.
+
+Every clean mean is inside ±0.016 min, and **every clean RMSE is within 0.018 min of the
+1/√12 = 0.2887 min quantisation floor**. There is no common clock offset, and there is
+none in either direction: no prayer is late on average and none is early. Writing
+σ_obs² = σ_round² + σ_model², with σ_round = 0.2887 min, the observed 0.291–0.306 leaves
+an implied residual model component of about 2.2–6.1 s. The preferred wording is
+therefore: **The forward residual RMSE is close to the ideal minute-rounding benchmark.
+The data provide no evidence of a meaningful common timing offset, although a small
+residual model-error component of a few seconds cannot be ruled out.**
 
 **The reviewer's qualification is right in sample and too pessimistic out of sample.** The
 review asked that the result be worded as "residuals approximately centred, but their
 dispersion exceeds the ideal minute-rounding reference", on the strength of the in-sample
 0.098–0.265 min excess. That wording is correct for the in-sample figures and would
-understate the forward ones. Splitting the in-sample RMSE by era shows where the excess
-comes from:
+understate the forward ones. Splitting the in-sample RMSE by era (fitted tier, rmse<2)
+shows where the excess comes from:
 
 | era | fajr | sunrise | dhuhr | asr | maghrib | isha | n |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 2022-01 | 0.312 | 0.313 | 0.300 | 0.312 | 0.316 | 0.312 | 14,694 |
-| 2023-01..04 | 0.344 | 0.327 | **0.294** | 0.320 | 0.316 | 0.327 | 58,320 |
-| 2023-05..12 | **0.450** | 0.380 | 0.316 | 0.365 | **0.441** | **0.494** | 119,070 |
-| 2024+ | 0.377 | 0.362 | 0.304 | 0.324 | 0.365 | 0.376 | 504,810 |
+| 2022-01 | 0.307 | 0.318 | 0.300 | 0.308 | 0.321 | 0.308 | 14,694 |
+| 2023-01..04 | 0.336 | 0.317 | **0.294** | 0.319 | 0.304 | 0.321 | 58,320 |
+| 2023-05..12 | **0.450** | 0.381 | 0.316 | 0.372 | **0.447** | **0.499** | 119,070 |
+| 2024+ | 0.371 | 0.351 | 0.304 | 0.323 | 0.355 | 0.372 | 504,810 |
+
+(The physical tier differs only in the fourth decimal of some cells: 2022-01 0.312 / 0.313
+/ 0.300 / 0.312 / 0.316 / 0.312; 2023-01..04 0.344 / 0.327 / 0.294 / 0.320 / 0.316 /
+0.327; 2023-05..12 0.450 / 0.380 / 0.316 / 0.365 / 0.441 / 0.494; 2024+ 0.377 / 0.362 /
+0.304 / 0.324 / 0.365 / 0.376. The earlier version of this table accidentally printed the
+physical tier under a fitted-tier heading.)
 
 Dhuhr — the prayer that needs no horizon and no twilight angle — sits at 0.294–0.316 in
 every era, essentially on the floor throughout. The horizon-dependent prayers inflate to
-0.45–0.49 in exactly the era whose boundary §12.16 showed to be a three-week staggered
+0.45–0.50 in exactly the era whose boundary §12.16 showed to be a three-week staggered
 rollout. So the in-sample excess is the latitude fit absorbing era-boundary slop on rows
 whose true coordinates changed mid-era. It is a property of the published table, it is
 absorbed only because the fit sees those rows, and **it does not transfer**: out of sample
@@ -1211,28 +1248,24 @@ the one the review proposed — *no common offset and almost no dispersion beyon
 quantisation survives out of sample* — while the in-sample excess remains real and is
 explained rather than denied.
 
-**One structure does survive, and it is small.** A first annual harmonic fitted to the
-clean 2027 monthly means is present in every prayer except Dhuhr, at R² ≈ 0.98–0.99:
-
-| prayer | 2027 amplitude | 2027 R² | 2026 amplitude | 2026 R² | as degrees |
-|---|---:|---:|---:|---:|---:|
-| fajr | 0.071 min | 0.985 | 0.084 min | 0.987 | 0.015° |
-| sunrise | 0.059 | 0.990 | 0.068 | 0.985 | 0.013° |
-| dhuhr | 0.008 | 0.227 | 0.007 | 0.273 | 0.002° |
-| asr | **0.131** | **0.992** | **0.125** | **0.991** | 0.028° |
-| maghrib | 0.064 | 0.991 | 0.072 | 0.986 | 0.014° |
-| isha | 0.076 | 0.981 | 0.080 | 0.982 | 0.017° |
-
-Three things follow. First, the retired §12.10 term was 0.083° on Fajr and 0.047° on Isha;
-what remains is **0.015° and 0.016°**, one to two orders smaller, which is why withdrawing
-the term was right and why restoring it would still be wrong. Second, Dhuhr's 0.008 min at
-R² 0.23 is the control: the method does not manufacture annual harmonics, so the others are
-in the data. Third, **Asr is roughly double every other prayer** and is the only one whose
-monthly mean changes sign across the year. That is consistent with sensitivity rather than
-with a separate defect — the Shafi'i altitude `atan(1/(1+tan|φ−δ|))` responds to a
-declination perturbation more strongly than a fixed depression angle does — but the
-mechanism has not been demonstrated, so it is recorded as an open question and not as a
-finding.
+**One structure does survive, and it is the annual harmonic.** Under the fitted tier, on
+the same 75-city panel and matched days, the first annual harmonic of the residual is
+small for five prayers (amplitudes 0.014–0.033 min) and about 0.11 min for Asr, peaking in
+early October (day-of-year 276–278); Dhuhr is the control. A city-cluster bootstrap and a
+year-to-year transfer test (2026 → 2027 and back, no refit) show that only **Asr**
+transfers reliably: its cross-year monthly-mean RMSE is 0.012–0.013 min against 0.076–0.082
+for a constant prediction (correlation 0.994–0.995, bootstrap gain CI excludes zero),
+whereas Fajr, Sunrise, Maghrib and Isha have amplitudes that do not reproduce across years
+and Dhuhr fails transfer. The earlier version of this paragraph quoted larger amplitudes
+(0.06–0.13 min for all prayers); those were the **physical** tier and compared the 2027
+clean panel against the 2026 all-city panel. The controlled comparison is in §12.18, and
+it withdraws the 0.015°/0.016° "what remains" sentence: on the fitted tier the non-Asr
+amplitudes are 0.014–0.033 min (0.003–0.007°), and only Asr's 0.11 min (≈0.025°) is a
+stable, transferable annual pattern. The retired §12.10 term (0.083° Fajr, 0.047° Isha) was
+still one to two orders of magnitude larger, so withdrawing that term remains right; no
+angle is changed by this observation. Asr's larger amplitude is consistent with the
+sensitivity of the Shafi'i altitude `atan(1/(1+tan|φ−δ|))` to declination, but the
+mechanism is not demonstrated and is recorded as an open question.
 
 **The tail, exhaustively classified.** `scripts/probe_tail_classify.mjs` places every value
 in the tail with an ordered decision list (a structurally impossible row is a source fault
@@ -1243,23 +1276,30 @@ once the threshold is stated.
 
 | class | values | share | sum \|e\| | confidence | cities | dates |
 |---|---:|---:|---:|---|---:|---:|
-| `source_batch_fault` | 256 | 84.21 % | 2763.0 | confirmed | 25 | 6 |
-| `source_hour_displacement` | 25 | 8.22 % | 1500.7 | confirmed/likely | 22 | 3 |
-| `source_row_inconsistent` | 4 | 1.32 % | 2402.3 | confirmed | 1 | 4 |
+| `source_batch_fault` | 256 | 84.21 % | 2763.0 | high-confidence source-data anomaly signature | 25 | 6 |
+| `source_hour_displacement` | 25 | 8.22 % | 1500.7 | high-confidence source-data anomaly signature / likely | 22 | 3 |
+| `source_row_inconsistent` | 4 | 1.32 % | 2402.3 | high-confidence source-data anomaly signature | 1 | 4 |
 | `source_wrong_cell` | 2 | 0.66 % | 99.6 | likely | 2 | 2 |
-| `unexplained` | 17 | 5.59 % | 122.4 | unknown | 3 | 4 |
+| `unexplained` | 17 | 5.59 % | 122.4 | unresolved | 3 | 4 |
 
-**93.7 % of the tail is assigned to a named defect of the published table**, and 17 values
-are not. Those seventeen are the honest budget: one corrupted `شرم الشيخ` row on 2023-06-24
-carrying all six prayers with mixed signs (+14.69 isha, +12.48 maghrib, +5.10 dhuhr, −5.47
-fajr); one isolated `بدر` maghrib on 2023-08-15 at +8.62; and `الحمام` on 2022-01-01 and
-2022-01-13, where all six prayers sit within 0.9 min of a constant **−6.2 min**, about
-1.55° of longitude. The classifier left the `الحمام` pair unexplained because its
-coordinate class requires a city's implied longitude to *vary* within an era, and this is a
-constant offset on two isolated dates. It is better named a within-era coordinate offset of
-two days than left in a bucket that says nothing. The review's point stands on its own
-terms: proving the four extremes are source errors is not the same as proving the whole tail
-is, and 5.59 % of it is still unassigned.
+**The accounting is exact:** the first three classes hold **285/304 = 93.75 %**; adding
+the 2 `source_wrong_cell` values gives **287/304 = 94.41 %**; the remaining **17/304 =
+5.59 %** are unexplained. 93.75 + 0.66 + 5.59 = 100 %. "High-confidence source-data
+anomaly signature" names the shape of the anomaly in the published values (row order
+violated, adjacent days sane, or many cities sharing one date+prayer displacement); it
+does not claim an independently documented Authority mechanism, and within
+`source_hour_displacement` four values are only `likely` because fewer than two adjacent
+days are sane. The 17 unexplained values are the honest budget: one corrupted `شرم الشيخ`
+row on 2023-06-24 carrying all six prayers with mixed signs (+14.69 isha, +12.48 maghrib,
++5.10 dhuhr, −5.47 fajr); one isolated `بدر` maghrib on 2023-08-15 at +8.62; and `الحمام`
+on 2022-01-01 and 2022-01-13, where all six prayers sit within 0.9 min of a constant
+**−6.2 min**, about 1.55° of longitude. The classifier left the `الحمام` pair unexplained
+because its coordinate class requires a city's implied longitude to *vary* within an era;
+this is a constant offset on two isolated dates. It is better described as a within-era
+coordinate-offset hypothesis of two days than left in a bucket that says nothing, but it
+stays unresolved unless independent Authority documentation proves the mechanism. The
+review's point stands on its own terms: proving the four extremes are source errors is not
+the same as proving the whole tail is, and 5.59 % of it is still unassigned.
 
 **Per-city era breakpoints are worth nothing out of sample.** The review's priority 2 —
 its "most promising accuracy opportunity" — was tested rather than argued about.
@@ -1269,35 +1309,228 @@ longitude on either side, accepting a move only if it exceeds **0.5 min of time*
 four times what a single minute of rounding can produce) and lands at least a day from the
 global date. The test is fair by construction: both tables carry the same parameter count,
 five eras of one longitude and one latitude per city, so nothing is bought by adding
-freedom — only the assignment of rows to eras changes.
+freedom — only the assignment of rows to eras changes. The breakpoints are re-detected
+inside each fit window (through 2025-12-31 for the 2026 hold-out; through 2026-12-09 for
+the 2027 hold-out); both windows accept **18 local boundaries across 17 cities**, almost
+all the new-town cohort at the 2023-05 boundary, mostly **+2 days** (2023-05-01 →
+2023-05-03), with later moves at +9, +15 and +17 days and two one-day moves at the 2024
+boundary. Fitted tier:
 
-It found **18 local boundaries across 17 cities**, and they are almost all the new-town
-cohort at the 2023-05 boundary, mostly **+2 days** (2023-05-01 → 2023-05-03), with three
-later ones at +9, +15 and +17 days and two single-day moves at the 2024 boundary. The
-score:
+| window | global exact | local exact | delta (values) | global w1 | local w1 |
+|---|---:|---:|---:|---:|---:|
+| detect 2022..2025 (fit ≤ 2025) | 85.890 % | 85.928 % | **+207** (+0.039 pt) | 99.770 % | 99.795 % |
+| **holdout 2026 (fit ≤ 2025)** | 96.470 % | 96.472 % | **+3** (+0.002 pt) | 100.000 % | 100.000 % |
+| holdout 2027 all (fit ≤ 2026-12-09) | 92.469 % | 92.467 % | **−3** (−0.002 pt) | 96.609 % | 96.609 % |
+| holdout 2027 clean | 96.120 % | 96.118 % | **−3** (−0.002 pt) | 99.998 % | 99.998 % |
+| definitional 2022..2026 (fit ≤ 2026-12-09) | 88.621 % | 88.649 % | +198 (+0.028 pt) | 99.823 % | 99.842 % |
 
-| window | global exact | local exact | delta |
-|---|---:|---:|---:|
-| detect 2022..2025 | 86.102 | 86.139 | **+197** |
-| holdout 2026 | 97.079 | 97.079 | **+1** |
-| holdout 2027 all | 92.469 | 92.467 | **−3** |
-| holdout 2027 clean | 96.120 | 96.118 | **−3** |
-| definitional 2022..2026 | 88.621 | 88.649 | +198 |
-
-The whole gain sits inside the window in which the breakpoints were found, and it reverses
-on both hold-outs. This is overfitting in its textbook form, and it is the second candidate
-improvement this week — after the seasonal angle term — to look like a gain and fail
-transfer. **Not adopted.** `ERAS` keeps its four global dates, and the staggered rollouts
-stay recorded in §12.16 as a limitation of the published table rather than something the
-model pretends to repair.
+(The earlier table's 2026 row scored a table fitted through 2026-12-09 on 2026; the true
+hold-out above fits through 2025-12-31 only. Physical tier: detect 84.833 → 84.863
+(+162), holdout 2026 94.073 → 94.074 (+1), 2027 all 90.433 → 90.435 (+3), 2027 clean
+94.006 → 94.008 (+3), definitional 87.359 → 87.381 (+153). Every tier tells the same
+story.) The whole gain sits inside the window in which the breakpoints were found, and it
+reverses on both hold-outs. This is overfitting in its textbook form, and it is the second
+candidate improvement this week — after the seasonal angle term — to look like a gain and
+fail transfer. **Not adopted.** `ERAS` keeps its four global dates, and the staggered
+rollouts stay recorded in §12.16 as a limitation of the published table rather than
+something the model pretends to repair.
 
 **What this costs and what it does not.** No model code changed, no printed value moved,
-and the five headline strings are unchanged. `eras_v2.mjs` and `eras.mjs` are as they were,
-and v1's 80.240 / 99.667 remains the true score of the v1 model. What the project can now
-say is narrower and firmer: the residual is flat and symmetric **out of sample**, its
-dispersion out of sample is within a fiftieth of a minute of the quantisation floor, 93.7 %
-of the tail is a named defect of the published table with 5.59 % still unassigned, and the
-one accuracy idea that survived the week's screening did not survive the hold-out.
+and the headline strings are unchanged. `eras_v2.mjs` and `eras.mjs` are as they were, and
+v1's 80.240 / 99.667 remains the true score of the v1 model. What the project can now say
+is narrower and firmer: the residual is flat and symmetric **out of sample**, its
+dispersion out of sample is within a fiftieth of a minute of the quantisation floor, 93.75 %
+of the tail carries a high-confidence source-data anomaly signature with 5.59 % still
+unresolved, and the one accuracy idea that survived the week's screening did not survive
+the hold-out.
+
+### 12.18 D-029: corrections to the D-028 record, a controlled harmonic test, and an independent ephemeris (2026-12-20)
+
+A third external review (Review #3) did three things: it found reporting errors in D-028 and
+§12.17, it asked for the annual harmonic to be tested on a properly matched panel, and it
+asked for the Meeus solar ephemeris in `scripts/lib/sun.mjs` to be checked against an
+independent high-precision implementation. This section answers all three. **No model,
+parameter, threshold or era date was changed, and every headline score is identical to
+D-028.**
+
+#### 12.18.1 Corrections to the D-028 record
+
+Where this section's earlier version or the D-028 decision entry said something the data do
+not support, the correction is stated here and applied in place in §12.17.
+
+1. **Sample mixing in the forward tables.** D-028 printed one fitted-tier forward table in
+   which the all-city means (which carry the three label-swapped 2027 cities `طابا`,
+   `الحمام` and `بلطيم`) and the clean denominator were mixed. The two panels are now
+   printed separately and with their own denominators: **all-city 78 cities, 28,470 values
+   per prayer, 170,820 total, 92.469 % exact**; **clean 75 cities, 27,375 per prayer,
+   164,250 total, 96.120 % exact** (2027). For the 2026 forward-1y window: all-city 28,468
+   per prayer (170,808), clean 27,373 per prayer (164,238), both mean +0.003.
+2. **The 2026 breakpoint score was not a hold-out.** The first version of
+   `probe_city_era_breakpoints.mjs` fitted the coordinate table through 2026-12-09 and then
+   scored 2026 with it, so 2026 rows had been seen. The true hold-out fits through
+   **2025-12-31** only. With that correction the fitted-tier gain on 2026 is **+3 values
+   (96.470 → 96.472 %, +0.002 pt)** rather than the larger number the earlier table showed;
+   the physical tier gains **+1** (94.073 → 94.074 %). The registry finds the same **18 local
+   boundaries across 17 cities** in both fit windows (through 2025-12-31 and through
+   2026-12-09). The conclusion that the breakpoints do not transfer is unchanged, and the
+   apparent in-window gain (+207 fitted, +162 physical) is now correctly separated from the
+   hold-out rows.
+3. **Tail accounting and wording.** The tail at |e| > 5.0 min is 304 values (|e| > 4.9 gives
+   305; the difference is one value at e = 4.983). Classes: `source_batch_fault` 256,
+   `source_hour_displacement` 25, `source_row_inconsistent` 4 → **285/304 = 93.75 %**;
+   plus `source_wrong_cell` 2 → **287/304 = 94.41 %**; `unexplained` **17/304 = 5.59 %**;
+   93.75 + 0.66 + 5.59 = 100 %. The word "confirmed" is withdrawn: the label in
+   `data/tail_classification.md` and `.csv` is **high-confidence source-data anomaly
+   signature** (four of the 25 displacement values are only `likely` because fewer than two
+   adjacent days are sane; by confidence label: high-confidence 281, likely 6, unresolved
+   17). The `الحمام` 2022-01-01/01-13 pair (a common −6.2 min) remains a
+   coordinate-offset **hypothesis** only, not an assignment; the 17 unexplained values stay
+   unresolved.
+4. **Harmonic tier and panel.** D-028 quoted physical-tier harmonic amplitudes (2027 fajr
+   0.071, asr 0.131 min, …) against a 2026 all-city panel. Those figures were the wrong
+   tier and the wrong pairing for a per-prayer residual statement. On the fitted tier and
+   the matched clean panel the non-Asr amplitudes are **0.014–0.033 min**, and only Asr
+   reproduces across years (below). The sentence suggesting a 0.015°/0.016° common seasonal
+   "what remains" is withdrawn.
+5. **Terminology.** Where D-028 called a residual structure "confirmed", the evidence is a
+   measurement on the Authority's published tables; the record now states the measured
+   effect, its interval and the limit of what it proves (below).
+
+#### 12.18.2 The annual harmonic on a matched panel
+
+`scripts/probe_harmonic_transfer.mjs` tests the residual annual harmonic without changing
+any angle or model parameter. **Panel:** the 75 clean cities present in both 2026 and 2027
+(2027 has 75 clean cities; 79 clean historic cities exist, and the matched panel keeps the
+75 present in both years). **Matched days:** 27,373 city-days in each year; two 2027
+city-days (`مدينة 15 مايو` on 03-20 and 05-26) have no 2026 counterpart and are dropped
+from both. **Tier:** fitted (horizon −0.845°, latitude bias +0.020°), residual e = model −
+published in minutes. **Fit:** per prayer, the first annual harmonic
+`a0 + a1 cos(2π doy/L) + b1 sin(2π doy/L)` with L = 365.2422, on the matched individual
+city-days; 2026 uses the table fitted through 2025-12-31 and 2027 the table fitted through
+2026-12-09. **Test:** predict the other year's monthly means with no refit, both
+directions; constant-prediction baseline is the fitting-year intercept a0. **Uncertainty:**
+95 % city-cluster bootstrap intervals, B = 2000, seed 20261220. **Angles: untouched.**
+
+Fitted first-harmonic amplitude and peak day-of-year:
+
+| prayer | 2026 amp (min) | 2026 peak DOY | 2027 amp (min) | 2027 peak DOY | R² monthly (2026 / 2027) |
+|---|---:|---:|---:|---:|---:|
+| fajr | 0.033 | 157.6 | 0.020 | 182.1 | 0.957 / 0.930 |
+| sunrise | 0.024 | 154.3 | 0.014 | 159.0 | 0.924 / 0.854 |
+| dhuhr (control) | 0.008 | 27.3 | 0.008 | 308.7 | 0.243 / 0.227 |
+| **asr** | **0.108** | **277.5** | **0.115** | **275.6** | **0.988 / 0.990** |
+| maghrib | 0.028 | 7.9 | 0.020 | 350.6 | 0.922 / 0.881 |
+| isha | 0.029 | 2.6 | 0.025 | 353.8 | 0.920 / 0.909 |
+
+Every amplitude's city-cluster bootstrap interval excludes zero — including Dhuhr's
+0.008 min — because a sinusoid fitted to any monthly noise has a positive amplitude.
+Amplitude alone is therefore not evidence; the discriminating test is **cross-year
+transfer**. Prediction of the other year's monthly means (harmonic RMSE / constant RMSE,
+gain with 95 % CI, correlation):
+
+| prayer | 2026 → 2027 | 2027 → 2026 |
+|---|---|---|
+| fajr | 0.018 / 0.019, +0.001 [−0.010, +0.013], r 0.885 | 0.018 / 0.027, +0.009 [+0.002, +0.013], r 0.895 |
+| sunrise | 0.014 / 0.016, +0.002 [−0.009, +0.010], r 0.924 | 0.015 / 0.022, +0.007 [0.000, +0.010], r 0.960 |
+| dhuhr | 0.015 / 0.014, **−0.001** [−0.002, +0.001], r 0.035 | 0.014 / 0.014, **−0.001** [−0.002, +0.001], r 0.110 |
+| **asr** | **0.013 / 0.082, +0.069 [+0.061, +0.072], r 0.995** | **0.012 / 0.076, +0.064 [+0.054, +0.068], r 0.994** |
+| maghrib | 0.014 / 0.018, +0.003 [−0.008, +0.012], r 0.855 | 0.014 / 0.023, +0.008 [+0.003, +0.012], r 0.886 |
+| isha | 0.009 / 0.019, +0.010 [−0.003, +0.016], r 0.925 | 0.009 / 0.022, +0.012 [+0.004, +0.015], r 0.932 |
+
+Only **Asr** shows a large, direction-consistent, interval-excluding-zero gain (about 0.11
+min ≈ 6.6 s ≈ 0.025° of altitude, peaking around day-of-year 276–278 in early October).
+Fajr, Sunrise, Maghrib and Isha show amplitudes of a few hundredths of a minute with gains
+that overlap zero in at least one direction; Dhuhr, the angle-free control, fails transfer
+both ways. Two further checks support the split: the 2026−2027 amplitude contrast for Asr
+is small and directionally consistent (+1.8 d phase difference, CI −7.1 to +8.7), while
+the non-Asr prayers do not hold a common phase or amplitude. **Recommendation: not
+adopted.** The canonical model keeps one fixed method for all prayers and years; Asr's
+annual pattern is recorded as a real residual structure and an open mechanistic question
+(sensitivity of `atan(1/(1+tan|φ−δ|))` to declination is plausible but not demonstrated).
+Adding a per-prayer seasonal correction would be a model change requiring its own
+validation and would not repair the non-Asr prayers.
+
+#### 12.18.3 Independent ephemeris: Meeus versus NREL SPA
+
+`scripts/lib/spa.mjs` is an independent port of the NREL Solar Position Algorithm (Reda &
+Andreas 2004), written from `34302.pdf` and not imported by the model or by `sun.mjs`. It is
+self-checked against the report's own tables: Table A4.1 Julian day exact, the A5.1 worked
+example, and Table A2.1 sunrise/sunset to about 0.3 s at ΔT = 0. `scripts/probe_ephemeris_spa.mjs`
+compares it with `scripts/lib/sun.mjs` holding coordinates, dates, timezone (+2) and solver
+conventions identical; sign convention is SPA minus Meeus.
+
+- **Solar position, 8,764 instants** (2,191 days × 4 UT hours): declination mean −1.337″,
+  RMS 4.199″, mean |Δ| 3.131″, p95 8.849″, max 13.275″ (2026-04-08 18 UT); equation of time
+  mean +0.568 s, RMS 1.108 s, mean |Δ| 0.934 s, p95 1.959 s, max 2.655 s (2026-05-09 18 UT).
+  With ΔT = 69.2 s the declination max is 12.199″ and equation-of-time max 2.657 s.
+- **Event times, 21,910 city-days** (10 locations × 2,191 days), **131,460 values**
+  (6 prayers): SPA minus Meeus mean −0.569 s, RMS 1.119 s, mean |Δ| 0.938 s, p95 1.994 s,
+  max 3.267 s; rounded-minute differences 2,066 of 131,460 = **1.572 %**. Per prayer the
+  RMS runs 1.057 s (fajr) to 1.181 s (isha); Dhuhr (1.108 s) matches the equation-of-time
+  difference, as expected.
+- **Geometric closure:** at the Meeus event instant the SPA topocentric geometric elevation
+  differs from the target altitude by 11–21″ RMS (max 48″; Asr 18.3″ RMS) and the Dhuhr
+  hour angle by 17.0″ RMS; 1″ ≈ 0.067 s, so this is the same sub-2-second difference seen
+  in the event times. ΔT sensitivity is tiny: SPA(69.2 s) versus SPA(0) moves the event
+  times by 0.011–0.036 s mean absolute, far below a minute; Cairo reference flips are 193
+  (sun vs SPA ΔT=0) and 188 (sun vs SPA ΔT=69.2) of 13,146 values, comparable to the
+  1.572 % population flip rate.
+
+- **Score test.** `scripts/probe_ephemeris_spa_score.mjs` refits the per-city coordinate
+  tables with each engine (the same fit algorithm, eras and fitted tier) and scores the
+  forward clean 75-city panel: 2026 fitted on 2022-01-01..2025-12-31, 2027 on
+  2022-01-01..2026-12-09. SPA is run at ΔT = 0 to match the JDE/UT convention `sun.mjs`
+  uses, with ΔT = 69.2 s as sensitivity.
+
+| window (clean 75 cities) | engine | n | mean e (min) | RMSE | exact |
+|---|---|---:|---:|---:|---:|
+| 2027 | Meeus | 164,250 | −0.006 | 0.296 | 96.120 % |
+| 2027 | SPA, ΔT = 0 | 164,250 | −0.012 | 0.296 | 96.141 % |
+| 2027 | SPA, ΔT = 69.2 s | 164,250 | −0.013 | 0.296 | 96.141 % |
+| 2026 | Meeus | 164,238 | +0.003 | 0.293 | 96.450 % |
+| 2026 | SPA, ΔT = 0 | 164,238 | −0.007 | 0.293 | 96.265 % |
+| 2026 | SPA, ΔT = 69.2 s | 164,238 | −0.007 | 0.293 | 96.269 % |
+
+Paired on identical values, switching Meeus → SPA (ΔT = 0) gains **+34** values on 2027
+(655 newly exact, 621 lost; 0.0207 pt) and loses **−303** on 2026 (914 newly exact, 1,217
+lost; −0.1845 pt); mean |e| moves by less than 0.0005 min in both windows (0.25439 →
+0.25444 and 0.25253 → 0.25284). ΔT = 69.2 s gives the same picture (+34 on 2027, −296 on
+2026), and ΔT = 0 → 69.2 s is net 0 (2027) and +7 (2026). Per-prayer exact scores move by
+hundredths to two tenths of a point in both directions (2027: fajr 96.880 → 96.997,
+sunrise 96.891 → 96.756, dhuhr 97.662 → 97.666, asr 91.748 → 91.861, maghrib 96.826 →
+96.939, isha 96.712 → 96.625; SPA ΔT = 69.2 is within 0.03 pt of SPA ΔT = 0). **No
+consistent improvement**: the sign is mixed across the two held-out years, the magnitude is
+at most 0.18 pt, the RMSE does not move, and `sun.mjs`'s mean residual is nearer zero.
+**Recommendation: keep Meeus; the SPA port is a verification tool, not a replacement.**
+
+#### 12.18.4 Reproducibility, sample counts, and what did not change
+
+Every number above is regenerated by a script from the tracked archive export:
+
+| command | output |
+|---|---|
+| `node scripts/probe_residual_forward.mjs` | all-city and clean 75-city forward 2026/2027 tables; era RMSE (stdout) |
+| `node scripts/probe_harmonic_transfer.mjs` | `data/harmonic_transfer.md` (27,373 matched city-days; B=2000, seed 20261220) |
+| `node scripts/probe_ephemeris_spa.mjs` | `data/ephemeris_spa.md` (8,764 instants; 21,910 city-days; 131,460 values) |
+| `node scripts/probe_ephemeris_spa_score.mjs` | `data/ephemeris_spa_score.md` (forward clean 75-city 2026/2027) |
+| `node scripts/probe_city_era_breakpoints.mjs` | `data/city_era_breakpoints.md` (true 2026 hold-out; 18 boundaries/17 cities) |
+| `node scripts/probe_tail_classify.mjs` | `data/tail_classification.md`, `.csv` (304 values; accounting) |
+
+**Sample counts in one place.** 2027 clean panel: 75 cities × 365 days × 6 = 164,250 values
+(27,375 per prayer); 2027 all-city: 78 × 365 × 6 = 170,820 (28,470 per prayer). 2026 clean:
+27,373 per prayer = 164,238; 2026 all-city: 28,468 per prayer = 170,808. Harmonic matched
+panel: 27,373 city-days per year (× 6 = 164,238 values per year).
+Ephemeris comparison: 8,764 solar-position instants, 131,460 event values.
+
+**What did not change.** `scripts/eras_v2.mjs` and `scripts/eras.mjs` are untouched. The
+canonical model remains v2 (D-025): declination and equation of time at each prayer's own
+instant, Fajr 19.5° / Isha 17.5° nominal, Shafi'i Asr, flat horizon, nearest minute, Dhuhr =
+solar noon + 0, no weather term, one fixed method for all years. Both tiers remain as
+printed: physical (horizon −0.833°, bias 0) and fitted (horizon −0.845°, bias +0.020°). The
+CI headline strings are unchanged: 608797/696894 = 87.359 %, 695519/696894 = 99.803 %,
+617594/696894 = 88.621 %, 695660/696894 = 99.823 %, 157877/164250 = 96.120 %. v1 remains
+80.240 % exact / 99.667 % within ±1 minute. No candidate experiment in this section was
+promoted into the model.
 
 ## 13. Third-party reproductions — what "100 % match" actually means
 
@@ -2414,3 +2647,5 @@ interested party is worth less than the arithmetic above it.
 
 - **2026-12-20** — **The residual under v2 carries no seasonal signal, and the §12.10 seasonal angle term does not survive the transfer to the shipped engine (§12.16, D-027).** A second external review asked four questions. All four are measured, and one of them withdraws a claim the project was making. **The residual probe was rebuilt** because it still computed transit as `solarNoonMin` plus the noon declination and never refreshed the equation of time at the event instant — a v1-style engine wearing v2's label. It now mirrors `eras_v2.score()` line for line, and the six per-prayer mean residuals on 696,894 values come out flat: fitted **fajr +0.0132, sunrise +0.0074, dhuhr −0.0004, asr −0.0127, maghrib −0.0085, isha +0.0004** minutes, with no clock-hour structure within ±0.08 min and no DST dependence. **The long-standing "~8 s evening bias" (RESUME open question 6) is therefore closed as a non-finding:** it is not a constant offset in any prayer, and the one large hour cell — Asr at 17:00, −2.32 min over 33,801 values — is the single published date 2023-05-31, when twenty cities printed Asr one hour late. Excluding |e| > 2 min, every prayer's RMSE sits **0.10–0.27 min above** the 1/√12 = 0.2887 min quantisation floor, with Dhuhr the tightest at 0.0980. The tail is **305 values = 0.044 %**, and a row-consistency audit finds **4 structural impossibilities in 116,483 rows** of the definitional window (all four the السلوم Isha rows printed as 12:00–12:01) against **0 in 28,470 rows of 2027**. **The seasonal term is withdrawn from the method:** §12.10's SEASN 85.88 → 90.42 was fitted against a noon-declination engine, and through the shipped engine the same four coefficients *lose* **30,617** definitional and **9,831** held-out 2027 values, while a refit on the shipped engine also fails to transfer (+438 physical, −536 fitted). No prayer's national daily-mean residual carries a first annual harmonic above **R² 0.05** (Isha is 0.0005), so there is no seasonal signal left to model. **Era boundaries verified rather than assumed:** 78 of 82 cities show a ≥ 0.25 min longitude step month to month, which is why `ERAS` exists; 2024-01-01 is a clean single-day switch (18 cities), 2023-01 rolled out over four days, and 2023-05 scattered across twenty-plus dates from 04-30 to 05-25 — the mechanical explanation of the eleven-city 2023-05 residual cluster that D-027 records as a limitation of the published table, not of the fit. No model code changed and no printed value moved.
 - **2026-12-20** — **The residual stays flat out of sample, the tail is 93.7 % assigned to named defects, and per-city era breakpoints fail the hold-out (§12.17, D-028).** A third external review made one objection that §12.16 could not answer about itself — its residual means were computed on the same rows whose coordinates were fitted on them — and proposed one accuracy improvement. Both are now measured. **The forward probe** (`scripts/probe_residual_forward.mjs`) builds the table on a fit window and scores windows sharing no dates with it. It validates itself twice: its in-sample means reproduce §12.16 to the fourth decimal (+0.013 / +0.007 / −0.000 / −0.013 / −0.008 / +0.000 on 696,894 values) and its forward 2027 run reproduces the shipped **92.469 %** all-city and **96.120 %** clean exactly. Out of sample the residual is flat: 2027 clean means **+0.005 / −0.011 / −0.005 / −0.006 / −0.002 / −0.016** min with RMSE excluding |e| > 2 of **0.291–0.306**, every prayer within **0.018 min** of the 0.2887 floor; and 2026 gives means +0.018 / +0.001 / +0.004 / +0.001 / +0.008 / −0.011 with **all 28,468 values inside |e| ≤ 2** and exact 96.909 / 97.253 / 97.984 / 92.402 / 97.281 / 96.993. **The reviewer's qualification is right in sample and too pessimistic forward:** the in-sample excess is 0.098–0.265 min, but splitting it by era shows Dhuhr pinned at 0.294–0.316 in every era while the horizon-dependent prayers inflate to 0.45–0.49 in exactly the 2023-05..12 era whose boundary was a three-week staggered rollout — the excess is the latitude fit absorbing era-boundary slop, and it does not transfer. **One small structure survives** and it is not the retired term: a first annual harmonic of 0.071 min (fajr) to 0.131 min (asr) at R² 0.98–0.99 on both forward years, i.e. 0.013–0.028° against §12.10's 0.083°/0.047°, with Dhuhr's 0.008 min at R² 0.23 as the control that the method manufactures nothing. Asr is double every other prayer and the only one whose monthly mean changes sign — recorded as an open question, not a finding, and no seasonal term is reintroduced. **The tail is exhaustively classified** (`probe_tail_classify.mjs`, `data/tail_classification.csv` / `.md`): **304 values at |e| > 5.0 min** (§12.16's 305 used |e| > 4.9; the one difference is a 4.983 value), of which `source_batch_fault` 256 (84.21 %), `source_hour_displacement` 25 (8.22 %), `source_row_inconsistent` 4, `source_wrong_cell` 2, and **`unexplained` 17 (5.59 %)** — one corrupted row at شرم الشيخ 2023-06-24, one isolated بدر maghrib, and الحمام on two 2022 dates where all six prayers sit at a constant −6.2 min. **93.7 % of the tail is a named defect of the Authority's table and 5.59 % is not.** **Per-city era breakpoints are not adopted:** on equal parameter counts the search found 18 local boundaries across 17 cities (mostly the new-town cohort at +2 days on 2023-05-01) and gained **+197** on the detection window, **+1** on 2026, and **−3** on the 2027 hold-out — overfitting, and the second candidate improvement this week after the seasonal term to fail transfer. `RESUME.md` open questions 2 and 6 are corrected to withdraw the "~8 s PM bias". No model code changed, `ERAS` keeps its four global dates, the five CI strings are unchanged, and v1's 80.240 / 99.667 remains its true score.
+
+- **2026-12-20** — **D-029: D-028 reporting errors corrected; the annual harmonic transfers for Asr only; Meeus agrees with NREL SPA to ~1 s and the SPA swap buys no score; no model change (§12.17, §12.18).** A third external review found reporting errors in D-028 and asked for two controlled tests. **Corrections** (applied in §12.17 and stated in §12.18.1): the clean-city forward denominator is **27,375 per prayer (164,250)**, all-city **28,470 (170,820)**; the 2026 breakpoint score was not a hold-out — the true fit ≤ 2025-12-31 gives **+3** fitted (96.470 → 96.472 %) and **+1** physical (94.073 → 94.074 %), with 18 boundaries / 17 cities in both fit windows and 2027 −3; the tail is **304** at |e| > 5, **285/304 = 93.75 %** high-confidence source-data anomaly signature, +2 likely wrong-cell = 287/304 = 94.41 %, **17/304 = 5.59 %** unresolved, "confirmed" withdrawn, `الحمام` pair a hypothesis only; confidence labels high-confidence 281, likely 6, unresolved 17; the physical-tier harmonic amplitudes and the 0.015°/0.016° "what remains" sentence are withdrawn as wrong tier/panel. **Harmonic** (`probe_harmonic_transfer.mjs`, `data/harmonic_transfer.md`): fitted tier, 75 clean cities present in both years, 27,373 matched city-days/year, first annual harmonic per prayer on individual city-days, L = 365.2422, no refit across years, B = 2000 city-cluster bootstrap seed 20261220. Amplitudes 2026/2027: fajr 0.033/0.020, sunrise 0.024/0.014, dhuhr 0.008/0.008 (control), **asr 0.108/0.115**, maghrib 0.028/0.020, isha 0.029/0.025 min; all amplitude CIs exclude zero including Dhuhr, so transfer is the test. Only **Asr** transfers: 26→27 RMSE 0.013 vs 0.082 (gain +0.069 [+0.061, +0.072], r 0.995), 27→26 0.012 vs 0.076 (+0.064 [+0.054, +0.068], r 0.994); Dhuhr −0.001 both ways; the rest overlap zero or sit at its edge. Not adopted; Asr's ≈0.11 min ≈ 6.6 s ≈ 0.025° early-October residual recorded as an open mechanistic question. **Independent ephemeris** (`scripts/lib/spa.mjs`, NREL SPA Reda & Andreas 2004 checked against Tables A4.1/A5.1/A2.1; `probe_ephemeris_spa.mjs`, `data/ephemeris_spa.md`): 8,764 instants, declination RMS 4.199″ (max 13.275″), EqT RMS 1.108 s (max 2.655 s); 21,910 city-days / 131,460 event values, SPA−Meeus mean −0.569 s, RMS 1.119 s, mean |Δ| 0.938 s, p95 1.994 s, max 3.267 s, rounded-minute flips **2,066 (1.572 %)**, geometry closure 11–21″ RMS; ΔT 69.2 vs 0 shifts events 0.011–0.036 s. Score test (`probe_ephemeris_spa_score.mjs`, `data/ephemeris_spa_score.md`, forward clean 75-city, each engine refits its own tables): 2027 Meeus **96.120 %** vs SPA(ΔT=0) **96.141 %** (paired +34), 2026 Meeus **96.450 %** vs SPA **96.265 %** (−303); SPA ΔT=69.2 gives +34 / −296; RMSE unchanged at 0.293–0.296; the sign is mixed, so **Meeus is retained** and the SPA port stays as a verification tool. `scripts/README.md` documents the new probes; `scripts/eras_v2.mjs`, `scripts/eras.mjs`, parameters, thresholds and the five CI strings are untouched, both tiers stand, and v1's 80.240 / 99.667 remains its true score.
