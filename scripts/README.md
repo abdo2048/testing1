@@ -17,8 +17,8 @@ already happened.
 
 | Script | What it does | Run it as |
 |---|---|---|
-| **`eras_v2.mjs`** | **The model.** Both tiers (physical / fitted), definitional + held-out 2027 scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
-| **`eras.mjs`** | The v1 baseline (declination at noon). Prints 80.240 / 99.667. Kept because it is the "before" in the before/after. | `node scripts/eras.mjs` |
+| **`eras_v2.mjs`** | **The model — canonical since D-025.** Both tiers (physical / fitted), definitional + held-out 2027 scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
+| **`eras.mjs`** | The v1 baseline (declination at noon). Prints 80.240 / 99.667. **Not canonical**; kept because it is the "before" in the before/after, and because the CI gate asserts its figure has not moved. | `node scripts/eras.mjs` |
 | **`rebuild_db.mjs`** | Rebuilds `data/esa.sqlite` from the committed gzip CSV. Deterministic. | `node scripts/rebuild_db.mjs --verify` must print `IDENTICAL` |
 | **`harvest_esa.mjs`** | Fetches the Authority's calendar through its ASP.NET postback into `data/raw/` + `data/esa.sqlite`. Resume-safe. | `node scripts/harvest_esa.mjs --from=2024-01 --to=2024-12` (also `--workers=3 --delay=350`) |
 | **`reconstruct.mjs`** | The original reconstruction / worked example. Good for a single city and a single day. | `node scripts/reconstruct.mjs` |

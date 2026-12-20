@@ -191,7 +191,7 @@ function scoreWithAngleSource(ev, source) {
 }
 
 const cases = [
-  ['A  noon decl   + per-city angles fit at noon   (current canonical)', false, 'fitNoon'],
+  ['A  noon decl   + per-city angles fit at noon   (v1, superseded by D-025)', false, 'fitNoon'],
   ['B  noon decl   + per-city angles fit at event  ', false, 'fitEv'],
   ['C  noon decl   + nominal 19.5 / 17.5           ', false, 'nominal'],
   ['D  event decl  + per-city angles fit at noon   ', true, 'fitNoon'],

@@ -14,7 +14,9 @@ rather than once at noon. Reconstructed from the numbers alone, it reproduces
 within one minute** — and, held out entirely, **96.12 % of the Authority's own
 2027 calendar exactly, 99.998 % within one minute**. The 0.18 % that remain
 outside ±1 minute are not rounding noise: they are documented service defects,
-and they are counted below.
+and they are counted below. This event-instant model is the **canonical model**
+(`scripts/eras_v2.mjs`); the older noon-evaluated model reaches 80.24 % and is
+kept only as the before-half of that comparison.
 
 The interesting part is what happens when you test that claim against sources
 the reconstruction never saw.

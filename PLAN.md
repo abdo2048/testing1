@@ -119,6 +119,6 @@ Target: state exactly how ESA computes each prayer, with residual histograms —
 - Phase 1 ESA harvest — **DONE**: 1,804 dates, 116,483 values, 82 cities, 2022-01-01 → 2026-12-09, zero gaps.
 - Phase 2 Dar al-Ifta history — **DONE**: 20 Wayback snapshots, 20/20 identical to ESA.
 - Phase 3 provider spot-checks — **DONE**: Aladhan 64.5-90.3%, adhan 84-88%, misrquran 86.1%, all +/-1 min.
-- Phase 4 reverse-engineering — **DONE**: Meeus inversion, textbook method confirmed (19.50/17.49, Shafi), accuracy 88.62% exact / 99.82% within +/-1 min with the declination and equation of time taken at each prayer's own instant (v1, noon-evaluated: 80.24% / 99.667%), and 96.12% / 99.998% held out on the 2027 calendar; 2023 coordinate incident found.
+- Phase 4 reverse-engineering — **DONE**: Meeus inversion, textbook method confirmed (19.50/17.49, Shafi), accuracy 88.62% exact / 99.82% within +/-1 min with the declination and equation of time taken at each prayer's own instant — the canonical model since D-025 (v1, noon-evaluated: 80.24% / 99.667%) — and 96.12% / 99.998% held out on the 2027 calendar; 2023 coordinate incident found.
 - Phase 5 deliverables — **DONE 2026-12-13**: `reports/qc.md`, `reports/reverse-engineering.md`, `reports/dar-alifta.md` all written (stranger-readable, self-contained); `FINDINGS.md` §0–§15; `RESUME.md` current.
 - NEW TASK: test mihrab-methods against 2022-2025 archive — **DONE 2026-12-08**, see RESUME.md §4b.

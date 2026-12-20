@@ -5,7 +5,7 @@
 *Project: reverse-engineering the Egyptian General Authority of Survey (ESA) prayer-time calendar.*
 *Document written 2026-12-13. All figures recomputed from the tracked export on that date. §11.5 and §11.6 added 2026-12-17, when the Authority's own 2027 calendar became available for direct comparison. §§12.6–12.8, the printed-sheet closure and the Dhuhr check added 2026-12-19. §8.5 and the evaluation-instant correction added 2026-12-20, raising exact reproduction from 80.24 % to 88.62 %.†*
 
-<small>† The 80.24 % figure was always arithmetically correct; it was the score of a model that evaluated the sun's declination once, at noon, and reused it for all six prayers. Evaluating it at each prayer's own instant — which is what the Authority does — raises exactness by more than eight points without adding a single parameter (§8.5).</small>
+<small>† The 80.24 % figure was always arithmetically correct; it was the score of a model that evaluated the sun's declination once, at noon, and reused it for all six prayers. Evaluating it at each prayer's own instant — which is what the Authority does — raises exactness by more than eight points without adding a single parameter (§8.5). That corrected model is the canonical one; the noon model is retained here as the before-half of the comparison.</small>
 
 ---
 
@@ -348,7 +348,7 @@ The equation of time is subject to the same defect, and refreshing it at the eve
 
 ### 8.5 Final accuracy, and what the residual is
 
-`scripts/eras_v2.mjs` prints two tiers, so a physical reading and a tuned reading are never confused:
+`scripts/eras_v2.mjs` prints two tiers, so a physical reading and a tuned reading are never confused. It is the canonical model; the first row is the superseded one, kept for scale:
 
 | | 696,894 scored values | 2027 held out, all cities | 2027 held out, the three mislabelled cities removed |
 |---|---|---|---|
