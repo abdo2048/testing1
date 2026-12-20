@@ -1,0 +1,119 @@
+# `scripts/` — a map, not a folder hierarchy
+
+There are ~119 scripts here and they are **deliberately flat**. Moving them into
+`lib/`, `probes/`, `harvest/` would have broken the 54 script paths cited across
+`FINDINGS.md`, `RESUME.md`, `collab/`, and `reports/` — and a citation whose path
+404s is worse than an untidy directory. So the structure is *this file*: the
+directory stays flat, and the map below says what each tier is for.
+
+Read the tier you need, not the directory.
+
+---
+
+## Tier 1 — the runnable spine
+
+Five scripts do the actual work. Everything else is evidence-gathering that has
+already happened.
+
+| Script | What it does | Run it as |
+|---|---|---|
+| **`eras_v2.mjs`** | **The model.** Both tiers (physical / fitted), definitional + held-out 2027 scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
+| **`eras.mjs`** | The v1 baseline (declination at noon). Prints 80.240 / 99.667. Kept because it is the "before" in the before/after. | `node scripts/eras.mjs` |
+| **`rebuild_db.mjs`** | Rebuilds `data/esa.sqlite` from the committed gzip CSV. Deterministic. | `node scripts/rebuild_db.mjs --verify` must print `IDENTICAL` |
+| **`harvest_esa.mjs`** | Fetches the Authority's calendar through its ASP.NET postback into `data/raw/` + `data/esa.sqlite`. Resume-safe. | `node scripts/harvest_esa.mjs --from=2024-01 --to=2024-12` (also `--workers=3 --delay=350`) |
+| **`reconstruct.mjs`** | The original reconstruction / worked example. Good for a single city and a single day. | `node scripts/reconstruct.mjs` |
+
+**If you are new and want to see it work:** `node scripts/rebuild_db.mjs --verify`
+then `node scripts/eras_v2.mjs`. That is the whole project in two commands.
+
+## Tier 2 — library
+
+Only `lib/` is a real subdirectory, because it is imported rather than run.
+
+| File | Contents |
+|---|---|
+| `lib/sun.mjs` | Meeus solar ephemeris. `solar()`, `solarNoonMin()`, `latFromDayLength()`, `asrAltitude()`, `parseHM()`, `fmt()`. **Correct** Julian-epoch arithmetic (see the Arena bug note below). |
+| `lib/solar.mjs` | Lower-level solar position; `parseHM` lives here at line 108. |
+| `lib/esa.mjs` | The Authority's site session: `EsaSession`, `parseRows`, `to24`, `cityKey`, `monthKey`, `daysInMonth`. |
+
+## Tier 3 — probes, grouped by what they settled
+
+`probe_*.mjs` are one-shot measurements, each of which produced a number quoted in
+`FINDINGS.md`. They are kept so that number can be re-derived. **None of them is
+needed to run the model.** Grouped by subject:
+
+**The central finding (event-instant vs noon)**
+`probe_event_instant.mjs` · `probe_event_instant_2027.mjs` · `probe_event_eot.mjs` ·
+`probe_eot_fine.mjs` · `probe_one_method.mjs`
+
+**Horizon, latitude bias, angles**
+`probe_horizon_invert.mjs` · `probe_lat_bias.mjs` · `probe_bias_fine.mjs` ·
+`probe_angle_refit.mjs` · `probe_metric_fit.mjs` · `probe_global_offset.mjs`
+
+**Era segmentation and freeze-invariance**
+`probe_era_bound.mjs` · `probe_era_count.mjs` · `probe_triple_split.mjs` ·
+`probe_refine_holdout.mjs` · `probe_refine_wide.mjs` · `probe_head_bound.mjs`
+
+**Where the model fails, and why**
+`probe_fail_cities.mjs` · `probe_residual_structure.mjs` · `probe_2024_break.mjs` ·
+`probe_2022_rows.mjs`
+
+**The 2027 held-out set**
+`probe_2027_extent.mjs` · `probe_2027_labels.mjs` · `probe_2027_tail.mjs` ·
+`probe_jan2027.mjs`
+
+## Tier 4 — external comparison
+
+Each of these measures *somebody else's* calculation against the Authority's, which
+is how the project shows its reconstruction is not overfitted.
+
+| Script | Compares against |
+|---|---|
+| `compare_mihrab.mjs` | Mihrab Methods engine — 100.000 % on 2026 via 1,056 corrections, 88.6 % on our archive |
+| `salatcalendar_vs_esa.mjs`, `salatcalendar_harvest.mjs`, `salcal_probe.py` | IAC's consumer calculator (§20.5) |
+| `compare.mjs`, `cities.mjs`, `offsets.mjs`, `rounding.mjs`, `seasonal.mjs`, `variants.mjs` | `adhan` library variants (§11) |
+| `at_reproduce.mjs`, `at_dip_probe.mjs` | Accurate Times 5.7 (§20.6) |
+| `daralifta.mjs`, `dar_*.mjs` | Dar al-Ifta |
+| `misrquran_vs_esa.mjs`, `probe_misrquran*.mjs` | Misr Quran |
+| `aladhan_vs_esa.mjs`, `check_api_engine.mjs` | Public APIs |
+| `bolbol_check.mjs` | Bolbol 2015's own derivation |
+| `hijri_audit.mjs` | The archive's `hijri` column (proves it is a page-timestamp artefact) |
+
+## Tier 5 — one-off forensics
+
+`pdf685_*.mjs|py` (17 files), `iac_*.py` (6), `emskaya_*.py|mjs` (5),
+`dar_wayback_*.mjs`, and the singletons `q.mjs`, `probe2.mjs`, `batchdates.mjs`,
+`debug_lat.mjs`, `diag_residuals.mjs`, `verify_harvest.mjs`, `qc_refetch.mjs`,
+`list_cities.mjs`, `inspect_db.mjs`, `analyze_city.mjs`, `gen_2027_cairo.mjs`,
+`leak_vs_esa_2027*.mjs`, `pdf685_*`.
+
+These are the trail of working out *what a file even is*. They are narrow, some
+are Windows-only, and several are superseded by a later `_2`/`_3`/`_final`
+version. **Keep them; do not tidy them.** `pdf685_dbg.py`, `pdf685_dbg2.py` and
+`pdf685_dbg3.py` differ by exactly the hypothesis that was being tested that hour,
+and that is the history of the extraction.
+
+## Dependencies
+
+Two runtimes, no exotic packages.
+
+- **Node ≥ 22.5** — 48 of the scripts use `node:sqlite`, which landed in 22.5.
+- **Python 3.11** with `numpy` and `Pillow` only. No scipy, no astropy.
+
+`scripts/package.json` declares two real npm dependencies, used by Tier 4 only:
+`adhan` and `mihrab-methods`. Install with `npm install` **inside `scripts/`**;
+no Tier-1 script needs them.
+
+## Known bug, documented not repaired
+
+`collab/arena/scripts/a4_model_limits.py:51` and `x1_headline.py:48` carry
+`toordinal() + 1721424.5 + 0.5` — a 12-hour Julian-epoch shift. `lib/sun.mjs` is
+correct. The bug is in the claimant's folder, so it is recorded and left in place
+rather than silently edited.
+
+## Naming
+
+`probe_<question>.mjs` — one measurement, named for the question.
+`<target>_vs_esa.mjs` — a comparison against the Authority.
+`pdf685_<step>` — forensics on the 2027 table.
+`_<name>` — scratch, gitignored by the `scripts/_*` rule.

@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
-const p = 'E:/egyptian general authority of survey prayer time/1447/القاهرة2_ocr.html';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const p = join(ROOT, '1447', 'القاهرة2_ocr.html');
 const html = readFileSync(p, 'utf8');
 
 const rows = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map(m =>

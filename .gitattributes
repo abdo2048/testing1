@@ -8,6 +8,7 @@
 *.js      text eol=lf
 *.py      text eol=lf
 *.json    text eol=lf
+*.ipynb   text eol=lf
 *.sql     text eol=lf
 *.txt     text eol=lf
 *.html    text eol=lf
@@ -27,3 +28,7 @@
 # Export files are the archive. Keep them out of the language statistics bar.
 data/export/*.csv.gz  linguist-generated=true
 data/scan/**          linguist-generated=true
+
+# Machine transcriptions, not authored prose. They are derived from the scans in
+# sources/literature/ and a human reading is the authority, not these files.
+sources/literature/ocr/**  linguist-generated=true

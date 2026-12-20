@@ -28,10 +28,13 @@ the reconstruction never saw.
 | `FINDINGS.md` | The full evidence trail, §1–§20. The primary record. |
 | `reports/` | Four self-contained reports written for a reader who has not seen the rest. Start with `reverse-engineering.md`. |
 | `RESUME.md` | The "where we are" handoff: state, current numbers, open questions. |
-| `data/export/` | **The archive**, as gzipped CSV — 144,953 city-days, 2022-01-01 → 2027-12-31. |
+| `data/export/` | **The archive**, as gzipped CSV — 146,669 city-days, 2022-01-01 → 2027-12-31. |
 | `data/schema.sql` | The table definitions the export rebuilds into. |
 | `data/scan/1447/` | Reading copies of 81 photographed Ramadan 1447 sheets. |
 | `scripts/` | Every number in the project comes from a script here. |
+| `sources/` | The outside material everything rests on: the Authority's own 2027 table, its press pages and Facebook cards, the Accurate Times 5.7 exports, and the literature. Read `sources/README.md` before citing any of it. |
+| `archive/` | Material the record **rejects**, kept so it can be rejected on evidence rather than by forgetting. Read `archive/README.md` first. |
+| `docs/` | Operational guides, including `docs/cloud/` for Colab, Kaggle and GitHub Actions. |
 | `collab/` | Three-agent collaboration: protocol, task board, claim cards. |
 
 `data/esa.sqlite` (the working database) is **not** tracked — it is a binary

@@ -17,7 +17,7 @@ from datetime import date, timedelta
 from collections import Counter, defaultdict
 
 SRC = r"C:\Users\Ad2048\AppData\Local\Temp\p685\all.txt"
-ROOT = r"E:\egyptian general authority of survey prayer time"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "pdf685.json")
 REP = r"C:\Users\Ad2048\AppData\Local\Temp\p685\extract_report.txt"
 
@@ -171,7 +171,7 @@ def main():
         }
 
     meta = {
-        "source": r"E:\egyptian general authority of survey prayer time\685.pdf",
+        "source": os.path.join(ROOT, "sources", "esa-2027-table", "685.pdf"),
         "pdf_pages": len(pages),
         "pdf_author": "shimaa",
         "pdf_creator": "Microsoft Excel 2019",

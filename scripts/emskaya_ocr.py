@@ -3,7 +3,7 @@ import json, os, subprocess, sys
 import numpy as np
 from PIL import Image
 
-SRC = r"E:\egyptian general authority of survey prayer time\1447\القاهرة2.jpg"
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "1447", "القاهرة2.jpg")
 TESS = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 TMP = r"C:\Users\Ad2048\AppData\Local\Temp\opencode\ems\cell.png"
 
@@ -59,6 +59,6 @@ for ri in range(len(H) - 1):
     rows.append(row)
     print(ri + 1, row, flush=True)
 
-out = r"E:\egyptian general authority of survey prayer time\data\emskaya_1447_cairo_ocr.json"
+out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "emskaya_1447_cairo_ocr.json")
 json.dump(rows, open(out, "w", encoding="utf8"), ensure_ascii=False, indent=1)
 print("wrote", out)

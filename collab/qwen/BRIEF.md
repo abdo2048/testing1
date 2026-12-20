@@ -43,7 +43,7 @@ largely unworked.
 Take **Q1** from `collab/TASKS.md`. It is the highest-value unclaimed task on
 the board.
 
-`some resources/` holds the printed material, none of it read closely for this
+`sources/` holds the printed material, none of it read closely for this
 purpose. Filenames are Arabic — do not retype them into a PowerShell command
 line (they arrive as mojibake); glob them in Python or use `Get-ChildItem`.
 

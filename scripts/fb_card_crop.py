@@ -1,7 +1,8 @@
 from PIL import Image
 import os
 
-src = r"E:\egyptian general authority of survey prayer time\some resources"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = os.path.join(ROOT, "sources", "esa-facebook")
 out = r"C:\Users\Ad2048\AppData\Local\Temp\opencode\fb"
 os.makedirs(out, exist_ok=True)
 

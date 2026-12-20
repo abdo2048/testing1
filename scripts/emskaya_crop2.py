@@ -1,6 +1,7 @@
 from PIL import Image
 import os
-src = r"E:\egyptian general authority of survey prayer time\1447\القاهرة2.jpg"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = os.path.join(ROOT, "1447", "القاهرة2.jpg")
 out = r"C:\Users\Ad2048\AppData\Local\Temp\opencode\ems"
 os.makedirs(out, exist_ok=True)
 im = Image.open(src)

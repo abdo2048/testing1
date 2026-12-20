@@ -1,35 +1,36 @@
 # Why data/esa.sqlite is not in git
 
-`data/esa.sqlite` is the working database: 144,953 city-days, 58 MB, and it
-rewrites itself on every harvest. Committing it would mean a 58 MB binary in
-every clone and a diff nobody can read on every change.
+`data/esa.sqlite` is the working database: 146,669 city-days across 2,191 dates
+and 6 harvest runs, 59 MB, and it rewrites itself on every harvest. Committing
+it would mean a 59 MB binary in every clone and a diff nobody can read on every
+change.
 
 What git tracks instead:
 
 | File | Size | What it is |
 |---|---|---|
-| `data/export/observations.csv.gz` | 2.8 MB | All 144,953 rows, 15 columns, UTF-8 CSV gzipped. |
-| `data/export/days.csv.gz` | 22 KB | The fetch ledger: one row per calendar date fetched. |
-| `data/export/runs.csv.gz` | <1 KB | Harvest runs and their stats. |
+| `data/export/observations.csv.gz` | 2.9 MB | All 146,669 rows, 15 columns, UTF-8 CSV gzipped. |
+| `data/export/days.csv.gz` | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
+| `data/export/runs.csv.gz` | <1 KB | Harvest runs and their stats (6). |
 | `data/schema.sql` | <1 KB | Table definitions, index included. |
 
-That is 8.4 MB → 2.8 MB of gzipped text, and it is a **lossless** round trip.
+That is 8.4 MB → 2.9 MB of gzipped text, and it is a **lossless** round trip.
 Verify it yourself:
 
 ```sh
 node scripts/sync_db_export.mjs    # write the export from the live database
 node scripts/rebuild_db.mjs --verify
-#   observations   144953 rows
-#   days             2169 rows
-#   runs                5 rows
+#   observations   146669 rows
+#   days             2191 rows
+#   runs                6 rows
 #   live    <sha256>
 #   rebuilt <sha256>
 #   IDENTICAL
 ```
 
 `--verify` builds a throwaway database from the export and compares a SHA-256
-digest of the eight identifying columns of every row against the live file. If
-the export is stale the script exits non-zero and says so.
+digest of the six time columns of every row against the live file. If the
+export is stale the script exits non-zero and says so.
 
 ## Rebuilding from nothing
 
@@ -44,10 +45,10 @@ Then everything that reads the archive works unchanged, because it all opens
 
 ## If you need the raw HTML
 
-`data/raw/` held one gzipped page per date — 2,169 files, 37 MB — and is not
-tracked either. It is a cache, not evidence: every page is re-fetchable because
-the Authority still serves any date through the calendar postback. The parsed
-result is what the export contains. To regenerate:
+`data/raw/` held one gzipped page per date — 2,191 files, 37 MB — and is not
+tracked either. It is a cache, not evidence: every page is re-fetched from the
+Authority's calendar postback, which still serves any date. The parsed result is
+what the export contains. To regenerate:
 
 ```sh
 node scripts/harvest_esa.mjs --from 2024-01 --to 2024-12
