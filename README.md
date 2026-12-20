@@ -61,6 +61,13 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   cities want more than 100 m. Inverting the horizon under the corrected model
   gives a per-city spread of **0.0067°**, against the ~0.3° a 1,000 m elevation
   would demand. The fitted national horizon is **−0.845°**.
+- **One method, every year, no weather term.** Coordinates fitted on 2025 alone
+  score **90.10 %** on 2025 and **90.25 %** on the *unseen* 2026 — the held-out
+  year beats the fitted year, so there is nothing being retuned annually; fitted
+  on 2024 the next three years sit flat at 84.8 / 84.9 / 83.0 %. The implied
+  horizon wobbles by a median of only **0.0021°** within a year, where real
+  atmospheric variation would move it 0.05–0.1°, so the refraction is a fixed
+  constant and a bad year is a **data** problem, not a method change.
 - **Dhuhr is solar noon, nothing else.** Across 28,470 values it matches the
   sunrise–sunset midpoint with mean deviation **−0.0 min**, and Friday is not
   special (mean 0.004 vs 0.0 min) — there is no Jumu'ah adjustment.
