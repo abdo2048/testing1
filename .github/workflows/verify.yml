@@ -69,12 +69,19 @@ jobs:
             }'
 
       # The archive in git is data/export/*.csv.gz + data/schema.sql.
-      # data/esa.sqlite is a 59 MB binary and is not tracked.
-      - name: rebuild the database from the committed export
-        run: node scripts/rebuild_db.mjs --verify | tee /tmp/rebuild.txt
+      # data/esa.sqlite is a 59 MB binary and is not tracked, but the
+      # calculation engine (eras_v2.mjs) opens it, so a fresh checkout has to
+      # materialise it before anything else reads the database.
+      - name: build the working database from the committed export
+        run: node scripts/rebuild_db.mjs --force
 
+      # With data/esa.sqlite now present, --verify rebuilds a throwaway copy
+      # and compares it against the live database AND the committed digest, so
+      # this proves the export reproduces the database deterministically.
       - name: the export reproduces the database
         run: |
+          set -euo pipefail
+          node scripts/rebuild_db.mjs --verify | tee /tmp/rebuild.txt
           if ! grep -q '^IDENTICAL$' /tmp/rebuild.txt; then
             echo "::error::the committed export is stale — run node scripts/sync_db_export.mjs and commit data/export/"
             exit 1
@@ -82,6 +89,7 @@ jobs:
 
       - name: the model still prints the recorded numbers
         run: |
+          set -euo pipefail
           node scripts/eras_v2.mjs | tee /tmp/eras.txt
           fail=0
           # physical tier, definitional sample
@@ -100,10 +108,10 @@ jobs:
             exit 1
           fi
 
-      - name: the v1 baseline still prints 80.240
+      - name: the v1 baseline still prints 80.24%
         run: |
           node scripts/eras.mjs | tee /tmp/eras_v1.txt
-          grep -q '80.240' /tmp/eras_v1.txt || { echo "::error::the v1 baseline moved off 80.240%"; exit 1; }
+          grep -q '80.24%' /tmp/eras_v1.txt || { echo "::error::the v1 baseline moved off 80.24%"; exit 1; }
 
       # Pure arithmetic, no archive needed: fails if the SPA port drifts from
       # the NREL reference tables. --check writes nothing, so the tree stays clean.

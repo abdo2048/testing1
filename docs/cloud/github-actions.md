@@ -29,20 +29,23 @@ notices. The `verify` job makes that edit fail before it merges.
 
 It checks four things, in order, and each has a different failure meaning:
 
-1. **`rebuild_db.mjs --verify` prints `IDENTICAL`** — the archive in git is
-   self-consistent. In CI there is no working database, so the check compares the
-   rebuilt content digest against the committed `data/export/observations.sha256`
-   (the same digest the live database produces locally). Failure here means the
-   exported CSVs and the recorded digest have diverged, usually because someone
-   harvested and committed without running `sync_db_export.mjs`.
+1. **The working database is built and `rebuild_db.mjs --verify` prints
+   `IDENTICAL`.** The engine opens `data/esa.sqlite`, which is not tracked, so
+   the job first materialises it with `rebuild_db.mjs --force`, then verifies
+   that this just-built database reproduces the committed export byte-for-byte
+   (a throwaway rebuild is compared against the live database and the committed
+   `data/export/observations.sha256`). Failure here means the exported CSVs and
+   the recorded digest have diverged, usually because someone harvested and
+   committed without running `sync_db_export.mjs`.
 2. **`eras_v2.mjs` prints the recorded numbers** (including the Asr noon-shadow
    line, D-030) — the method is unchanged. Failure here means the physics moved,
    which is a finding, not a build hiccup.
-3. **`eras.mjs` still prints 80.240** — the v1 baseline has not moved.
+3. **`eras.mjs` still prints 80.24%** — the v1 baseline has not moved.
 4. **`probe_spa_selfcheck.mjs --check` passes and the working tree is clean
    after the run** — the SPA port still matches the NREL reference tables, and
-   the scripts are deterministic readers that must not write. Failure here means
-   a numerical regression or a script gained a side effect.
+   the scripts are deterministic readers that must not write (the built
+   `data/esa.sqlite` is gitignored, so a clean checkout stays clean). Failure
+   here means a numerical regression or a script gained a side effect.
 
 ---
 
@@ -65,6 +68,12 @@ disagreeing is how this repository would lose its credibility.
 
 **`ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite`** — `actions/setup-node` was given a
 version below 22.5. The workflow pins 22; do not lower it.
+
+**On a fresh checkout everything runs** because the verify job first materialises
+`data/esa.sqlite` with `node scripts/rebuild_db.mjs --force`, then verifies it
+reproduces the committed export before handing it to the calculation engine.
+Previously the engine failed on `data/esa.sqlite` missing after verification
+succeeded on a throwaway temp file; that is fixed.
 
 ---
 
@@ -120,9 +129,10 @@ Free plan includes 2,000 minutes a month, renewed on the billing cycle, not on
 run. Run the same checks locally in the meantime:
 
 ```sh
-node scripts/rebuild_db.mjs --verify        # must print IDENTICAL
-node scripts/eras_v2.mjs                    # compare with the expected strings
-node scripts/eras.mjs                       # must print 80.240
+node scripts/rebuild_db.mjs --force        # build data/esa.sqlite (idempotent)
+node scripts/rebuild_db.mjs --verify       # must print IDENTICAL
+node scripts/eras_v2.mjs                   # compare with the expected strings
+node scripts/eras.mjs                      # must print 80.24%
 node scripts/probe_spa_selfcheck.mjs --check
 ```
 

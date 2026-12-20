@@ -12,7 +12,7 @@ What git tracks instead:
 | `data/export/observations.csv.gz` | 2.9 MB | All 146,669 rows, 15 columns, UTF-8 CSV gzipped. |
 | `data/export/days.csv.gz` | 22 KB | The fetch ledger: one row per calendar date fetched (2,191). |
 | `data/export/runs.csv.gz` | <1 KB | Harvest runs and their stats (6). |
-| `data/export/observations.sha256` | <1 KB | Content digest of the observations table, compared by `--verify` when no live database exists (CI, fresh clone). Refreshed by `sync_db_export.mjs`. |
+| `data/export/observations.sha256` | <1 KB | Observations / model-input digest (the six prayer-time columns of every row), compared by `--verify` when no live database exists (CI, fresh clone). Refreshed by `sync_db_export.mjs`. |
 | `data/schema.sql` | <1 KB | Table definitions, index included. |
 
 That is 8.4 MB → 2.9 MB of gzipped text, and it is a **lossless** round trip.
@@ -35,6 +35,13 @@ export is stale the script exits non-zero and says so. On a machine without the
 live database it compares against `data/export/observations.sha256` instead;
 `node scripts/rebuild_db.mjs --write-digest` refreshes that file from the live
 database if you ever need to rebuild it by hand.
+
+That digest covers exactly the columns the calculations read (`date`,
+`city_key`, and the six prayer times) — an **observations / model-input
+digest**, not a full database-integrity checksum. It deliberately ignores the
+`days` and `runs` ledgers and any other column, because those are harvesting
+metadata rather than model inputs. A whole-archive checksum can be added later
+if you also want to guarantee metadata and provenance reproducibility.
 
 ## Rebuilding from nothing
 

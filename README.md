@@ -74,7 +74,10 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   directly with no model in between. Scored as a forward prediction — the
   parameters fitted only on 2022–2026, asked to produce 2027 unaided — the same
   method lands at **96.93 % exact / 99.998 % ±1** on 164,250 values, i.e. at its
-  own fitted noise floor rather than below it.
+  own fitted noise floor rather than below it. 2027 is a **forward validation
+  set**, not an untouched blind test: the historical coordinates and parameters
+  were fitted without 2027, but 2027 was used *once* during v2.1 Asr method
+  selection (D-030). The next independent validation is the 2028 calendar.
 - **The horizon is flat.** Any elevation term is rejected: a free horizon fits
   at **0.844°** (p10 0.841, p90 0.847), implying ≤ 0.2 m of height, and 0 of 78
   cities want more than 100 m. Inverting the horizon under the corrected model
