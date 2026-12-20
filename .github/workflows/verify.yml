@@ -1,0 +1,164 @@
+name: verify
+
+# Two jobs, two purposes.
+#
+#   verify  — the archive is self-consistent and the model still prints the
+#             numbers the README quotes. Runs on every push and pull request.
+#   harvest — fetch new Authority data, resync the export, commit it back.
+#             Manual or monthly. Resume-safe.
+#
+# `verify` exists because a published number decays silently. Someone edits
+# lib/sun.mjs to "clean it up", exactness drops to 87.1, and README.md is now a
+# lie nobody notices. This job makes that edit fail before it merges.
+#
+# If `verify` reports a changed number, do NOT update the expected value here to
+# match. Find the commit that moved it. If the change is genuine, write it up in
+# FINDINGS.md with a decision in collab/judge/DECISIONS.md, and update the
+# expected value here and in README.md together.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'First month to harvest (YYYY-MM). Leave blank to resume from the ledger.'
+        required: false
+        default: ''
+      to:
+        description: 'Last month to harvest (YYYY-MM). Leave blank for everything up to today.'
+        required: false
+        default: ''
+  schedule:
+    # First of the month, 04:00 UTC — after the Authority publishes the new
+    # month, at an hour when its ASP.NET postback is least likely to time out.
+    - cron: '0 4 1 * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 48 scripts use the built-in node:sqlite, which requires Node >= 22.5.
+  # Lowering this breaks the first database read.
+  NODE_VERSION: '22'
+
+jobs:
+  verify:
+    name: archive and model are unchanged
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: node version is new enough for node:sqlite
+        run: |
+          node -e '
+            const [a, b] = process.versions.node.split(".").map(Number);
+            if (!(a > 22 || (a === 22 && b >= 5))) {
+              console.error("node " + process.versions.node + " is below 22.5 — node:sqlite is missing");
+              process.exit(1);
+            }'
+
+      # The archive in git is data/export/*.csv.gz + data/schema.sql.
+      # data/esa.sqlite is a 59 MB binary and is not tracked.
+      - name: rebuild the database from the committed export
+        run: node scripts/rebuild_db.mjs --verify | tee /tmp/rebuild.txt
+
+      - name: the export reproduces the database
+        run: |
+          if ! grep -q '^IDENTICAL$' /tmp/rebuild.txt; then
+            echo "::error::the committed export is stale — run node scripts/sync_db_export.mjs and commit data/export/"
+            exit 1
+          fi
+
+      - name: the model still prints the recorded numbers
+        run: |
+          node scripts/eras_v2.mjs | tee /tmp/eras.txt
+          fail=0
+          # physical tier, definitional sample
+          grep -q '608797/696894 = 87.359%' /tmp/eras.txt || { echo "::error::physical exact moved off 87.359%"; fail=1; }
+          grep -q '695519/696894 = 99.803%' /tmp/eras.txt || { echo "::error::physical within-1-min moved off 99.803%"; fail=1; }
+          # fitted tier, definitional sample
+          grep -q '617594/696894 = 88.621%' /tmp/eras.txt || { echo "::error::fitted exact moved off 88.621%"; fail=1; }
+          grep -q '695660/696894 = 99.823%' /tmp/eras.txt || { echo "::error::fitted within-1-min moved off 99.823%"; fail=1; }
+          # 2027 held out, label-swapped cities removed
+          grep -q '157877/164250 = 96.120%' /tmp/eras.txt || { echo "::error::held-out 2027 exact moved off 96.120%"; fail=1; }
+          if [ "$fail" != 0 ]; then
+            echo "A number changed. That is a finding, not a build hiccup."
+            echo "Do not update the expected value to match without writing it up."
+            exit 1
+          fi
+
+      - name: the v1 baseline still prints 80.240
+        run: |
+          node scripts/eras.mjs | tee /tmp/eras_v1.txt
+          grep -q '80.240' /tmp/eras_v1.txt || { echo "::error::the v1 baseline moved off 80.240%"; exit 1; }
+
+      # The readers are deterministic. If a run dirtied the tree, a script
+      # gained a side effect and the next clone will not match this one.
+      - name: scoring scripts write nothing
+        run: |
+          git status --porcelain
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::a script wrote to the working tree"
+            exit 1
+          fi
+
+  harvest:
+    name: harvest and resync
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The harvest commits its own output, so it needs the token to write.
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: fetch new dates from the Authority
+        env:
+          # Both inputs default to empty. Empty means "let the script decide":
+          # it resumes from the first date missing from the ledger, so re-running
+          # the same job twice fetches nothing the second time.
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          args=()
+          if [ -n "$FROM" ]; then args+=("--from=$FROM"); fi
+          if [ -n "$TO"   ]; then args+=("--to=$TO");     fi
+          node scripts/harvest_esa.mjs "${args[@]}"
+
+      - name: resync the tracked export
+        run: node scripts/sync_db_export.mjs
+
+      - name: the export still reproduces the database
+        run: |
+          node scripts/rebuild_db.mjs --verify | tail -n 3
+          node scripts/rebuild_db.mjs --verify | grep -q '^IDENTICAL$'
+
+      - name: commit only if the export actually changed
+        run: |
+          git add data/export
+          if git diff --cached --quiet; then
+            echo "no new data — nothing to commit"
+            exit 0
+          fi
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data: harvest through $(date -u +%Y-%m) [skip ci]"
+          git push
+
+      # data/esa.sqlite and data/raw/ are deliberately never committed:
+      # the first is a regenerable binary, the second is a re-fetchable cache.

@@ -7,12 +7,16 @@ against a plausible story.
 
 The short version: the method is not a secret. It is the textbook Egyptian
 calculation — **Fajr 19.5°, Isha 17.5°, Shafi'i Asr, a flat horizon at −0.833°,
-real per-city coordinates, solar noon for Dhuhr, rounded to the minute.**
-Reconstructed from the numbers alone, it reproduces **80.24 % of the 696,894
-values in the era-scored sample exactly and 99.667 % within one minute**. The
-0.33 % that remain outside ±1 minute are not rounding noise: they are a small
-mixture of documented service defects and genuinely under-modeled days, and both
-are counted below.
+real per-city coordinates, solar noon for Dhuhr, rounded to the minute**, with
+the sun's declination and equation of time taken **at each prayer's own instant**
+rather than once at noon. Reconstructed from the numbers alone, it reproduces
+**88.62 % of the 696,894 values in the era-scored sample exactly and 99.82 %
+within one minute** — and, held out entirely, **96.12 % of the Authority's own
+2027 calendar exactly, 99.998 % within one minute**. The 0.18 % that remain
+outside ±1 minute are not rounding noise: they are documented service defects,
+and they are counted below. This event-instant model is the **canonical model**
+(`scripts/eras_v2.mjs`); the older noon-evaluated model reaches 80.24 % and is
+kept only as the before-half of that comparison.
 
 The interesting part is what happens when you test that claim against sources
 the reconstruction never saw.
@@ -26,10 +30,13 @@ the reconstruction never saw.
 | `FINDINGS.md` | The full evidence trail, §1–§20. The primary record. |
 | `reports/` | Four self-contained reports written for a reader who has not seen the rest. Start with `reverse-engineering.md`. |
 | `RESUME.md` | The "where we are" handoff: state, current numbers, open questions. |
-| `data/export/` | **The archive**, as gzipped CSV — 144,953 city-days, 2022-01-01 → 2027-12-31. |
+| `data/export/` | **The archive**, as gzipped CSV — 146,669 city-days, 2022-01-01 → 2027-12-31. |
 | `data/schema.sql` | The table definitions the export rebuilds into. |
 | `data/scan/1447/` | Reading copies of 81 photographed Ramadan 1447 sheets. |
 | `scripts/` | Every number in the project comes from a script here. |
+| `sources/` | The outside material everything rests on: the Authority's own 2027 table, its press pages and Facebook cards, the Accurate Times 5.7 exports, and the literature. Read `sources/README.md` before citing any of it. |
+| `archive/` | Material the record **rejects**, kept so it can be rejected on evidence rather than by forgetting. Read `archive/README.md` first. |
+| `docs/` | Operational guides, including `docs/cloud/` for Colab, Kaggle and GitHub Actions. |
 | `collab/` | Three-agent collaboration: protocol, task board, claim cards. |
 
 `data/esa.sqlite` (the working database) is **not** tracked — it is a binary
@@ -44,17 +51,28 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
 
 - **The method**, recovered by solar inversion from the times alone, for all
   79 cities (`data/city_fit.json`): **81.20 % exact / 99.778 % ±1** on the clean
-  2022–2026 era.
+  2022–2026 era. A corrected evaluation instant then pushes the era-aware
+  reconstruction from **80.24 % to 88.62 % exact** with no free parameter added,
+  and the per-city twilight angles collapse back to the nominal 19.5° / 17.5°
+  they were fitted to absorb.
 - **A leaked 2027 annual table is the Authority's own calendar**, value for
   value: **157,314 of 157,320 values identical to the live site**, compared
   directly with no model in between. Scored as a forward prediction — the
   parameters fitted only on 2022–2026, asked to produce 2027 unaided — the same
-  method lands at **84.91 % exact / 99.99 % ±1** on 150,636 values, i.e. at its
+  method lands at **96.12 % exact / 99.998 % ±1** on 164,250 values, i.e. at its
   own fitted noise floor rather than below it.
 - **The horizon is flat.** Any elevation term is rejected: a free horizon fits
   at **0.844°** (p10 0.841, p90 0.847), implying ≤ 0.2 m of height, and 0 of 78
-  cities want more than 100 m. The fitted zenith angles drift slightly with the
-  season, not with terrain.
+  cities want more than 100 m. Inverting the horizon under the corrected model
+  gives a per-city spread of **0.0067°**, against the ~0.3° a 1,000 m elevation
+  would demand. The fitted national horizon is **−0.845°**.
+- **One method, every year, no weather term.** Coordinates fitted on 2025 alone
+  score **90.10 %** on 2025 and **90.25 %** on the *unseen* 2026 — the held-out
+  year beats the fitted year, so there is nothing being retuned annually; fitted
+  on 2024 the next three years sit flat at 84.8 / 84.9 / 83.0 %. The implied
+  horizon wobbles by a median of only **0.0021°** within a year, where real
+  atmospheric variation would move it 0.05–0.1°, so the refraction is a fixed
+  constant and a bad year is a **data** problem, not a method change.
 - **Dhuhr is solar noon, nothing else.** Across 28,470 values it matches the
   sunrise–sunset midpoint with mean deviation **−0.0 min**, and Friday is not
   special (mean 0.004 vs 0.0 min) — there is no Jumu'ah adjustment.

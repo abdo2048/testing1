@@ -17,7 +17,7 @@ import re, json, sys, os
 from collections import Counter
 
 SRC = r"C:\Users\Ad2048\AppData\Local\Temp\p685\all.txt"
-ROOT = r"E:\egyptian general authority of survey prayer time"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "pdf685.json")
 
 BIDI = dict.fromkeys(map(ord, "\u202a\u202b\u202c\u202d\u202e\u200e\u200f\ufeff\u0640"), None)
@@ -177,7 +177,7 @@ def main():
                         len(gaps), len(mism)))
 
     meta = {
-        "source": r"E:\egyptian general authority of survey prayer time\685.pdf",
+        "source": os.path.join(ROOT, "sources", "esa-2027-table", "685.pdf"),
         "pdf_pages": len(pages),
         "pdf_creator": "Microsoft Excel 2019",
         "pdf_author": "shimaa",

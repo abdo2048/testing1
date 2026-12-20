@@ -38,14 +38,24 @@ const ERAS = [
 ];
 const eraOf = (date) => ERAS.find((e) => date >= e.from && date <= e.to);
 
+// ---- scoring window ----
+// The published headline (80.24 % exact / 99.667 % ±1 over 696,894 values) is defined on
+// 2022-01-01 .. 2026-12-09, the dates the Authority has published and this project has
+// harvested. 2027 is a *held-out* block and must never enter the fit or the score here,
+// or the script silently stops reproducing its own headline (it printed 80.38 / 99.096
+// without this bound, because 2027's ±1 rate is far lower). See FINDINGS §12.3, D-017.
+const DEF_FROM = '2022-01-01';
+const DEF_TO = '2026-12-09';
+
 // ---- group by city ----
 const byCity = new Map();
 for (const r of rows) {
   if (!tzByDate.has(r.date)) continue; // 2022-02..12 single unknown city
+  if (r.date < DEF_FROM || r.date > DEF_TO) continue; // 2027 is held out
   if (!byCity.has(r.city_key)) byCity.set(r.city_key, []);
   byCity.get(r.city_key).push(r);
 }
-console.log('cities with tz-known rows:', byCity.size);
+console.log(`cities with tz-known rows: ${byCity.size}   (scoring window ${DEF_FROM}..${DEF_TO})`);
 
 const fit = (rs) => {
   const lons = [], lats = [];
