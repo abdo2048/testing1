@@ -75,6 +75,30 @@ one-day events — 2024-01-01 is clean, 2023-01 rolls out over four days, and 20
 spread over twenty-plus dates. `probe_seasonal_angles.mjs` is the transfer test for the
 §12.10 seasonal term, which does not survive it.
 
+**Out-of-sample tests: does anything actually generalise?**
+`probe_residual_forward.mjs` · `probe_tail_classify.mjs` · `probe_city_era_breakpoints.mjs`
+
+`probe_residual_forward.mjs` is the probe that answers the objection
+`probe_residual_structure.mjs` cannot answer about itself — that its residual means are
+computed on the same rows whose coordinates were fitted on them. It builds the table on a
+fit window and scores 2027 (nothing refitted) and 2026 (fit ending 2025-12-31), reporting
+per-prayer mean/median/RMSE, the RMSE split by era, by month, by published clock hour, by
+DST status and by city, and a first-annual-harmonic fit to the monthly means for both
+forward years (`FINDINGS.md` §12.17, D-028). Its in-sample column reproduces §12.16 and its
+forward column reproduces the shipped 92.469 / 96.120, so it can be trusted to disagree
+with the model where they differ.
+
+`probe_tail_classify.mjs` assigns **every** tail value, not just the four extremes, through
+an ordered decision list, and writes `data/tail_classification.csv` and `.md`: 304 values at
+|e| > 5 min, of which 93.7 % are named defects of the published table and 5.59 % are
+`unexplained`. The unexplained rows are listed individually, because a residual budget that
+hides its remainder is not a budget.
+
+`probe_city_era_breakpoints.mjs` tests the per-city era-breakpoint idea against the global
+`ERAS` dates on equal parameter counts. It finds 18 local boundaries across 17 cities and
+gains +198 definitional values — then scores **−3** on the 2027 hold-out. Recorded as a
+negative result, not adopted.
+
 **Numerical robustness of the solver itself**
 `probe_v21_checks.mjs` — Dhuhr at the true transit, a ΔT term in the ephemeris, and
 the `acos` domain / iteration cap, each re-scored rather than argued (`FINDINGS.md`
