@@ -58,6 +58,23 @@ needed to run the model.** Grouped by subject:
 `probe_fail_cities.mjs` · `probe_residual_structure.mjs` · `probe_2024_break.mjs` ·
 `probe_2022_rows.mjs`
 
+`probe_residual_structure.mjs` mirrors `eras_v2.score()` line for line, so its residual is
+the shipped model's residual and not an earlier engine's (`FINDINGS.md` §12.16, D-027): six
+per-prayer means, RMSE against the 1/√12 = 0.2887 min quantisation floor, tolerance shares,
+residual by month, by published clock hour and by DST status, and the tail decomposition.
+
+**The residual's shape, and the boundaries of the eras**
+`probe_tail_rows.mjs` · `probe_2023_05_tail.mjs` · `probe_coord_breaks.mjs` ·
+`probe_era_boundaries.mjs` · `probe_seasonal_angles.mjs`
+
+The first two dump the raw published rows behind the 0.044 % tail (`data/tail_rows.md`,
+`data/tail_2023_05.md`) and audit the archive for structurally impossible rows: 4 of
+116,483 in 2022–2026, 0 of 28,470 in 2027. The next two show that 78 of 82 cities change
+longitude by at least 0.25 min of time at an era boundary, and that the boundaries are not
+one-day events — 2024-01-01 is clean, 2023-01 rolls out over four days, and 2023-05 is
+spread over twenty-plus dates. `probe_seasonal_angles.mjs` is the transfer test for the
+§12.10 seasonal term, which does not survive it.
+
 **Numerical robustness of the solver itself**
 `probe_v21_checks.mjs` — Dhuhr at the true transit, a ΔT term in the ephemeris, and
 the `acos` domain / iteration cap, each re-scored rather than argued (`FINDINGS.md`

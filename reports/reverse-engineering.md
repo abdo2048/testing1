@@ -277,7 +277,7 @@ Things that are **not** in it, and were looked for specifically:
 - No fixed offset added to Maghrib (§9).
 - No fixed offset subtracted from Sunrise (§9).
 - No per-city angle variation (§6.1).
-- No Hanafi fallback, no hard seasonal switch. (There *is* a small, continuous seasonal drift in the fitted angles — a national term, not a per-city or per-month table. It is quantified in §12.6, and it is worth about 4.6 points of exact accuracy, which is why the compact five-parameter model does not include it.)
+- No Hanafi fallback, no hard seasonal switch. A continuous seasonal drift in the fitted angles *was* measured on an earlier engine — a national term, not a per-city or per-month table, quantified in §12.6 — but on the shipped engine, which evaluates the sun at each prayer's own instant, the drift disappears and a seasonal term becomes actively harmful. The compact five-parameter model does not include it, and should not.
 - No elevation/horizon-dip term. This was tested directly rather than assumed: with the horizon left free, the fit lands at **0.844°** (p10 0.841, p90 0.847), i.e. essentially the standard refraction-and-semidiameter value, implying **≤ 0.2 m** of mean city height — and **none of 78 cities** wants a height above 100 m. A 50 m dip would cost 24 points of exact accuracy. Details in §12.7.
 
 ---
@@ -589,7 +589,7 @@ So `ديرب نجم` (396 rows) and `منوف` (730 rows) exist only 2022–2023
 
 A handful of rows contain impossible values (±600 minutes, i.e. ten hours off) or are mis-dated. They account for part of the 0.33 % outside ±1 minute. They are in the archive as published — the archive's job is fidelity, not repair — and they are excluded from the accuracy statistics by the ±1 filter, not by deletion.
 
-### 12.6 Model limits I — a small national seasonal drift in the angles
+### 12.6 Model limits I — what the seasonal angle term turned out to be
 
 The five-parameter model per city is not the best-fitting description, and it is worth knowing in which direction it fails. Fitting extra freedoms on **2025-01-01 → 2026-12-09** (78 cities, 708 days, even days train / odd days held out, DST removed by detecting the 60-minute step on a model-free noon proxy) and scoring only on days the model never saw:
 
@@ -603,11 +603,11 @@ The five-parameter model per city is not the best-fitting description, and it is
 
 Two conclusions, both important.
 
-**The seasonal term is real but small and national.** One shared drift — Fajr angle `−0.083°·sin θ − 0.014°·cos θ`, Isha `+0.047°·sin θ + 0.008°·cos θ` — recovers almost all of what nine per-city parameters buy (90.42 % vs 90.47 %). So the drift is a *property of the Authority's convention*, not a per-city or terrain effect, and it is an amplitude of a tenth of a degree, worth about 4.6 points of exact accuracy and 0.03 minutes of rms.
+**The seasonal term was an artefact of the old engine.** One shared drift — Fajr angle `−0.083°·sin θ − 0.014°·cos θ`, Isha `+0.047°·sin θ + 0.008°·cos θ` — recovers almost all of what nine per-city parameters buy (90.42 % vs 90.47 %) *on this engine*. But this engine evaluated the declination once at noon. Re-run through the shipped engine, which evaluates both the declination and the equation of time at each prayer's own instant, the same four coefficients **lose** 30,617 definitional values and 9,831 held-out 2027 values, and a refit on the shipped engine does not transfer either (+438 on 2027 in the physical tier, −536 in the fitted tier). The residual under the shipped engine carries no first annual harmonic above **R² 0.05** in any of the six prayers. The drift was compensating for a solar-geometry approximation that §8.4 removed, so it is not part of the method and is not in the model.
 
 **Asymmetry and extra horizon freedom buy nothing.** ASYM scores 85.86 % against BASE's 85.88 % at a cost of +106 AIC: a separate sunrise and sunset horizon is not present in the data. This is the same conclusion §6.3 reaches from the other direction.
 
-The compact five-parameter model is the right *statement* of the method — it is what the arithmetic is, and it is what a re-implementer should code. The seasonal term is the honest footnote: it explains part of the 0.33 %, and it means a future year cannot be promised exact, only within a minute.
+The compact five-parameter model is the right *statement* of the method — it is what the arithmetic is, and it is what a re-implementer should code. Measured against the Authority's own published minutes it reproduces 88.62 % of 696,894 values exactly and 99.82 % within a minute, and its residual is within **0.27 min** of the whole-minute quantisation floor in every prayer — flat across the clock, flat across DST, with no prayer biased against another. What remains outside a minute is the Authority's own table: 0.044 % of values, dominated by whole-hour displacements on single dates and a handful of typed-in-wrong-cell noon values.
 
 ### 12.7 Model limits II — there is no elevation term
 
@@ -789,7 +789,7 @@ Stated plainly, because the strength of the result depends on being clear about 
 5. **No claim is made about years before 2022.** The archive starts 2022-01-01. The 2015 reproduction is a single-date check, not coverage.
 6. **The 2023 coordinate incident is a statement about ESA's published table**, verified as still live on the site (§11.4). What caused it internally is not known and is not claimed.
 7. **Mihrab's internal correction list was not inspected.** Only its behaviour against our archive was measured (§13).
-8. **The seasonal angle term is a black box.** Its amplitude is measured (a tenth of a degree, national, not per-city — §12.6); *why* the Authority's convention drifts with the season is not known. Note that much of what looked like a seasonal angle drift was an artefact of evaluating the sun at noon (§8.4): with the declination and equation of time taken at each event instant, the fitted angles return to 19.5° / 17.5° and the apparent drift largely disappears. The report states the five-parameter method and quantifies whatever residual drift remains.
+8. **The seasonal angle term was resolved, not left open.** It was measured at a tenth of a degree on the earlier engine, and §12.6 records where it went: once the declination *and* the equation of time are taken at each prayer's own instant (§8.4), the residual carries no annual harmonic above R² 0.05 in any prayer, the four published coefficients lose 30,617 definitional and 9,831 held-out values, and a refit on the shipped engine does not transfer to 2027 either. There is no seasonal term in the model because there is no seasonal signal left to model.
 9. **The 2027 block is harvested from the Authority, not predicted from the model.** It is real published output, taken from a third-party table carrying ESA's own numbers, and so it is used throughout as a genuine out-of-sample test set (§8.5, §11.6). It is never used for any fit. Three of its city labels are wrong (their times belong to other cities), so those cities are excluded from the held-out headline and reported separately.
 
 ---

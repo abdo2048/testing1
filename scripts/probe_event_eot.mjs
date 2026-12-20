@@ -1,12 +1,17 @@
 // scripts/probe_event_eot.mjs
 //
 // Attribution probe. stepFun reports 97.691% exact on 75 clean cities for 2027
-// (train 2024-01-01..2026-12-09). This repo's eras_v2 scores 93.247% on the same
-// cities, same split, same objective. Two ingredients differ:
+// (train 2024-01-01..2026-12-09). This repo's v2 engine scored 93.247% on the
+// same cities, same split, same objective, back when it still held the equation
+// of time at local noon. That measurement is what motivated this probe. Two
+// ingredients differed:
 //
-//   (A) equation of time. eras_v2 holds the equation of time at local noon and
-//       refreshes only the declination at each event instant. stepFun's model6
-//       refreshes BOTH declination and equation of time at every event instant.
+//   (A) equation of time. The v1 engine (eras.mjs) holds the equation of time
+//       at local noon and refreshes only the declination at each event instant.
+//       stepFun's model6 refreshes BOTH declination and equation of time at
+//       every event instant — and eras_v2 now does the same, so variant V2
+//       below is the shipped model and V1 is the historical intermediate this
+//       probe was written to separate from it (FINDINGS §12.13).
 //   (B) ensemble. stepFun predicts with the median of its top-5 candidate
 //       parameter sets (exact_grid), selected on training data. Averaging
 //       neighbouring parameter estimates suppresses quantisation noise.
@@ -14,9 +19,9 @@
 // Both are cheap. This probe turns them on one at a time so the 4.4-point gap
 // can be attributed rather than guessed at.
 //
-//   V0  noon EOT   + noon declination      (repo v1 model)
-//   V1  noon EOT   + event declination     (eras_v2, the current candidate)
-//   V2  event EOT  + event declination     (full event-instant)
+//   V0  noon EOT   + noon declination      (repo v1 model, eras.mjs)
+//   V1  noon EOT   + event declination     (v2 before the event-instant refresh)
+//   V2  event EOT  + event declination     (shipped eras_v2)
 //   V3  V2 + median of top-5 parameter sets
 //
 // Usage: node scripts/probe_event_eot.mjs [--horizon -0.845]
