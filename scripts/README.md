@@ -17,7 +17,7 @@ already happened.
 
 | Script | What it does | Run it as |
 |---|---|---|
-| **`eras_v2.mjs`** | **The model — canonical since D-025.** Both tiers (physical / fitted), definitional + held-out 2027 scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
+| **`eras_v2.mjs`** | **The model — canonical since D-025/D-030 (v2.1, Asr noon-shadow target).** Both tiers (physical / fitted), definitional + held-out 2027 scoring, per-prayer breakdown. | `node scripts/eras_v2.mjs` — 29 s |
 | **`eras.mjs`** | The v1 baseline (declination at noon). Prints 80.240 / 99.667. **Not canonical**; kept because it is the "before" in the before/after, and because the CI gate asserts its figure has not moved. | `node scripts/eras.mjs` |
 | **`rebuild_db.mjs`** | Rebuilds `data/esa.sqlite` from the committed gzip CSV. Deterministic. | `node scripts/rebuild_db.mjs --verify` must print `IDENTICAL` |
 | **`harvest_esa.mjs`** | Fetches the Authority's calendar through its ASP.NET postback into `data/raw/` + `data/esa.sqlite`. Resume-safe. | `node scripts/harvest_esa.mjs --from=2024-01 --to=2024-12` (also `--workers=3 --delay=350`) |
@@ -68,6 +68,11 @@ residual by month, by published clock hour and by DST status, and the tail decom
 `probe_tail_rows.mjs` · `probe_2023_05_tail.mjs` · `probe_coord_breaks.mjs` ·
 `probe_era_boundaries.mjs` · `probe_seasonal_angles.mjs`
 
+**D-030: Asr noon-shadow convention and SPA self-check**
+`probe_asr_convention.mjs` · `probe_spa_selfcheck.mjs`
+
+`probe_asr_convention.mjs` compares Asr error signatures under six declination conventions (`data/asr_convention.md`): noonAlt (noon declination for the shadow target, event declination for the hour angle; the v2.1 canonical convention) reaches 96.723 % (2026) / 96.584 % (2027) exact on the matched 75-city panel, vs event 92.423 / 91.751, noonAll 89.449 / 88.646, v1asr 88.712 / 87.890. `probe_spa_selfcheck.mjs` validates `lib/spa.mjs` against Tables A4.1 (16/16 exact), A5.1 (19/19 within tolerance) and A2.1 (sub-second) (`data/spa_selfcheck.md`), confirming the SPA port is faithful and reproducible; no change to D-029 conclusions.
+
 The first two dump the raw published rows behind the 0.044 % tail (`data/tail_rows.md`,
 `data/tail_2023_05.md`) and audit the archive for structurally impossible rows: 4 of
 116,483 in 2022–2026, 0 of 28,470 in 2027. The next two show that 78 of 82 cities change
@@ -86,7 +91,7 @@ fit window and scores 2027 (nothing refitted) and 2026 (fit ending 2025-12-31), 
 per-prayer mean/median/RMSE, the RMSE split by era, by month, by published clock hour, by
 DST status and by city, and a first-annual-harmonic fit to the monthly means for both
 forward years (`FINDINGS.md` §12.17, D-028). Its in-sample column reproduces §12.16 and its
-forward column reproduces the shipped 92.469 / 96.120, so it can be trusted to disagree
+forward column reproduces the shipped 93.244 / 96.613, so it can be trusted to disagree
 with the model where they differ.
 
 `probe_tail_classify.mjs` assigns **every** tail value, not just the four extremes, through

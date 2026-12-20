@@ -85,13 +85,13 @@ jobs:
           node scripts/eras_v2.mjs | tee /tmp/eras.txt
           fail=0
           # physical tier, definitional sample
-          grep -q '608797/696894 = 87.359%' /tmp/eras.txt || { echo "::error::physical exact moved off 87.359%"; fail=1; }
-          grep -q '695519/696894 = 99.803%' /tmp/eras.txt || { echo "::error::physical within-1-min moved off 99.803%"; fail=1; }
+          grep -q '612430/696894 = 87.880%' /tmp/eras.txt || { echo "::error::physical exact moved off 87.880%"; fail=1; }
+          grep -q '695506/696894 = 99.801%' /tmp/eras.txt || { echo "::error::physical within-1-min moved off 99.801%"; fail=1; }
           # fitted tier, definitional sample
-          grep -q '617594/696894 = 88.621%' /tmp/eras.txt || { echo "::error::fitted exact moved off 88.621%"; fail=1; }
-          grep -q '695660/696894 = 99.823%' /tmp/eras.txt || { echo "::error::fitted within-1-min moved off 99.823%"; fail=1; }
+          grep -q '621974/696894 = 89.249%' /tmp/eras.txt || { echo "::error::fitted exact moved off 89.249%"; fail=1; }
+          grep -q '695648/696894 = 99.821%' /tmp/eras.txt || { echo "::error::fitted within-1-min moved off 99.821%"; fail=1; }
           # 2027 held out, label-swapped cities removed
-          grep -q '157877/164250 = 96.120%' /tmp/eras.txt || { echo "::error::held-out 2027 exact moved off 96.120%"; fail=1; }
+          grep -q '159201/164250 = 96.926%' /tmp/eras.txt || { echo "::error::held-out 2027 exact moved off 96.926%"; fail=1; }
           if [ "$fail" != 0 ]; then
             echo "A number changed. That is a finding, not a build hiccup."
             echo "Do not update the expected value to match without writing it up."

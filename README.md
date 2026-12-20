@@ -6,20 +6,28 @@ proof of that reconstruction against the Authority's own output rather than
 against a plausible story.
 
 The short version: the method is not a secret. It is the textbook Egyptian
-calculation — **Fajr 19.5°, Isha 17.5°, Shafi'i Asr, a flat horizon at −0.833°,
-real per-city coordinates, solar noon for Dhuhr, rounded to the minute**, with
-the sun's declination and equation of time taken **at each prayer's own instant**
-rather than once at noon. Reconstructed from the numbers alone, it reproduces
-**88.62 % of the 696,894 values in the era-scored sample exactly and 99.82 %
-within one minute** — and, held out entirely, **96.12 % of the Authority's own
-2027 calendar exactly, 99.998 % within one minute** on the 164,250 values whose
-city labels are sound (**92.47 % / 96.61 %** keeping all 170,820, because three
-of the 2027 city blocks are published with another city's coordinates — that
-defect is measured and named in §12, not smoothed away). The 0.18 % that remain
-outside ±1 minute are not rounding noise: they are documented service defects,
-and they are counted below. This event-instant model is the **canonical model**
-(`scripts/eras_v2.mjs`); the older noon-evaluated model reaches 80.24 % and is
-kept only as the before-half of that comparison.
+calculation — **Fajr 19.5°, Isha 17.5°, Shafi'i Asr, a flat horizon, real
+per-city coordinates, solar noon for Dhuhr, rounded to the minute**, with the
+sun's declination and equation of time taken **at each prayer's own instant**
+rather than once at noon, and with the Asr shadow target measured from the noon
+declination while the hour angle is solved at the event's own declination.
+Reconstructed from the numbers alone, it reproduces **89.25 % of the 696,894
+values in the era-scored sample exactly and 99.82 % within one minute** at the
+fitted horizon (−0.845°, latitude bias +0.020°), and **87.88 % / 99.80 %** at the
+physical horizon (−0.833°, zero bias) with no free parameter. Held out entirely,
+it reproduces **96.93 % of the Authority's own 2027 calendar exactly, 99.998 %
+within one minute** on the 164,250 values whose city labels are sound
+(**93.24 % / 96.61 %** keeping all 170,820, because three of the 2027 city
+blocks are published with another city's coordinates — that defect is measured
+and named in §12, not smoothed away); the physical tier gives **94.65 / 99.998**
+on the clean 164,250 and **91.05 / 96.60** on all 170,820. The 0.18 % that remain
+outside ±1 minute are not rounding noise: the largest part is a documented
+service defect — an exhaustive classification covers the 304 values beyond 5
+minutes (93.75 % high-confidence source-data anomalies, 0.66 % likely, 5.59 %
+unresolved), while the band between 1 and 5 minutes is counted but not
+individually explained. This event-instant model is the **canonical model**
+(`scripts/eras_v2.mjs`, v2.1); the older noon-evaluated model reaches 80.24 % and
+is kept only as the before-half of that comparison.
 
 The interesting part is what happens when you test that claim against sources
 the reconstruction never saw.
@@ -55,7 +63,7 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
 - **The method**, recovered by solar inversion from the times alone, for all
   79 cities (`data/city_fit.json`): **81.20 % exact / 99.778 % ±1** on the clean
   2022–2026 era. A corrected evaluation instant then pushes the era-aware
-  reconstruction from **80.24 % to 88.62 % exact** with no free parameter added,
+  reconstruction from **80.24 % to 89.25 % exact** with no free parameter added,
   and the per-city twilight angles collapse back to the nominal 19.5° / 17.5°
   they were fitted to absorb. "No free parameter" is a statement about the
   *global* physical constants — horizon and zero latitude bias — not about the
@@ -65,7 +73,7 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   value: **157,314 of 157,320 values identical to the live site**, compared
   directly with no model in between. Scored as a forward prediction — the
   parameters fitted only on 2022–2026, asked to produce 2027 unaided — the same
-  method lands at **96.12 % exact / 99.998 % ±1** on 164,250 values, i.e. at its
+  method lands at **96.93 % exact / 99.998 % ±1** on 164,250 values, i.e. at its
   own fitted noise floor rather than below it.
 - **The horizon is flat.** Any elevation term is rejected: a free horizon fits
   at **0.844°** (p10 0.841, p90 0.847), implying ≤ 0.2 m of height, and 0 of 78

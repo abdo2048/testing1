@@ -218,10 +218,13 @@ function score(c, rows, horizon) {
       return t;
     };
     const asrAlt = (dl) => Math.atan(1 / (1 + Math.tan(Math.abs(lat - dl) * DEG))) / DEG;
+    // D-030: the Shafi'i Asr target is "one object-height plus the noon shadow".
+    // The noon shadow is a property of noon, so its declination term is dNoon;
+    // the hour angle is then solved at the event declination s.decl.
     let ta = noon + Hfun(asrAlt(dNoon), lat, dNoon);
     for (let k = 0; k < 7 && Number.isFinite(ta); k++) {
       const s = sunAt(y, m, d, ta, tz);
-      const nxt = T(ta) + Hfun(asrAlt(s.decl), lat, s.decl);
+      const nxt = T(ta) + Hfun(asrAlt(dNoon), lat, s.decl);
       if (!Number.isFinite(nxt)) { ta = NaN; break; }
       if (Math.abs(nxt - ta) < 1e-8) { ta = nxt; break; }
       ta = nxt;
