@@ -113,12 +113,17 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
 
 ## Reading order
 
+0. `reports/README.md` — the index: what each report answers, what evidence
+   it rests on, and a four-level status marker on every headline claim.
 1. `reports/reverse-engineering.md` — the method and the accuracy.
 2. `reports/qc.md` — the archive's own quality, gaps and anomalies.
 3. `reports/dar-alifta.md` — the mirror verdict.
 4. `reports/salatcalendar-vs-esa.md` — why a well-built third-party calculator
    still diverges, and what the residual actually is.
 5. `FINDINGS.md` — the evidence behind all of it.
+
+If you want the one-page result instead of the method, read
+`reports/executive-summary.md` first.
 
 ## Environment
 

@@ -35,7 +35,7 @@ We tested that engine against our own archive (it never had it): **100.000 % on 
 | Bolbol 2015 paper | **READ + REPRODUCED (2026-12-13)** — 6/6 ESA values exact for 2015-04-20; paper's Asr/sunrise errors are its own, not ESA's (FINDINGS §15) |
 | Other Arabic papers (`sources/`) | **FAST PASS DONE (2026-12-13)** — Hussein Kamal al-Din 1975 is the key find: Fajr k=**19°**, Isha k=17.5°, "nearest minute", and the documented historical **+5 min Maghrib / −5 min Sunrise تمكين** margin. Zainab Salim (Jordan) & Ahmad Fahmi (2023) are pure fiqh, no numbers. Now written up as **FINDINGS §16**. |
 | `printingmain.aspx` family | **CLOSED (2026-12-14)** — all three sibling pages saved to `sources/` and read: presses-sector content only (machine lists, printing history, directorate remit), **zero prayer-time material**. By-product: printing is a separate sector from the geodesy/calendar directorate, which is *why* print and web agree to the minute (FINDINGS §13.4.1). |
-| `reports/` deliverables | **DONE (2026-12-13)** — `qc.md`, `reverse-engineering.md`, `dar-alifta.md`, all written for a stranger reader |
+| `reports/` deliverables | **DONE (2026-12-13, extended 2026-12-22)** — `reverse-engineering.md`, `qc.md`, `dar-alifta.md`, `salatcalendar-vs-esa.md`, plus a `README.md` index and an `executive-summary.md`; all written for a stranger reader |
 | 2022 single-city key | **RESOLVED (2026-12-13)** — the city is **منوف**; the site itself serves only 1 row for Feb–Dec 2022 (verified live, `scripts/probe_2022_rows.mjs`) |
 | Per-city parameter table | **DONE (2026-12-13)** — `scripts/city_fit.mjs` → `data/city_fit.json`, 79 cities, all 19.5°/17.5°, **81.20 % exact / 99.778 % ±1** |
 | **2027 official calendar** | ***BREAKTHROUGH — ESA SERVES THE WHOLE OF 2027* (found 2026-12-17)** — the `praytimes.aspx` postback returns **78 city rows for every date from 2027-01-01 to 2027-12-31**; 2028-01-01 returns **0 rows** (probe to 2028-01-01). Static `/monthly/2027/1/*.jpg` still 404, so the year comes through the postback only. Spot check: ESA's own Cairo 2027-12-31 = **05:18 06:51 11:58 14:46 17:05 18:28**, identical to the leaked PDF row for the same date. Harvested with `scripts/harvest_esa.mjs --from=2027-01 --to=2027-12`. Probes: `scripts/probe_jan2027.mjs`, `scripts/probe_2027_extent.mjs` → `data/probe_jan2027.txt`, `data/probe_2027_extent.txt` |
@@ -47,7 +47,8 @@ We tested that engine against our own archive (it never had it): **100.000 % on 
 | **2027 Cairo rebuild (§19.7)** | **DONE (2026-12-16)** — `scripts/gen_2027_cairo.mjs` → `data/esa_2027_cairo.{xlsx,sql,json}`; **84.16 % exact / 100.00 % within ±1 min**, 129 perfect days, max difference 1 min. Imsakiyya block **80.46 % / 100.00 %**; −20/−120 margins exact on all 2,262 rows (RESUME §4d) |
 | **Git repository** | **DONE AND PUBLISHED (2026-12-17)** — live at **https://github.com/abdo2048/testing1** (public, `main`) — `git init` + first commit. **291 tracked files, 76 MB of working tree (61 MB packed in `.git`).** Excluded: `data/esa.sqlite` (58 MB binary), `data/raw/` (37 MB re-fetchable cache), `1447/` (224 MB originals), `scripts/node_modules/`. The archive git holds is `data/export/*.csv.gz` (2.8 MB), and `scripts/rebuild_db.mjs --verify` rebuilds the database and prints **IDENTICAL** (SHA-256 of all 144,953 rows). The photographed sheets are committed as greyscale half-resolution reading copies, `data/scan/1447/`, 29.3 MB. See RESUME §2b |
 | **Agent collaboration (2026-12-19)** | **ACTIVE** — **ARENA-008 promoted with corrections, 11/12:** Q4 كاترين ≡ الطور copy boundary/scope/mechanism; 15,330 pair-years, 36 runs ≥5 d = 4 copies + 31 collisions + 1 close-pair (557 city-days), adds a 9-day run 2023-06-07 → 06-15; all six columns switch together; 0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries (not a table regeneration); mechanism undecided (per-row state / quarter-batch fill / seasonal fallback); generation undatable (731 fetch timestamps all 2026-12-07). **A8 closed.** **QWEN-003 promoted with corrections, 11/12:** `hijri` has two regimes (1,461 static dates 2022–2025 vs 708 computed dates 2026–2027 from 2026-01-01; 2026-09-12 coincidence). **Q4 closed.** **QWEN-004 promoted with corrections, 11/12:** one national angle confirmed formula-free (119 same-latitude pairs, interval std 0.74 min, no pair mean above 1 min, \|slope\| ≤ 0.129 min/100 d; within-latitude spread 0.47 median vs 0.408 rounding floor), coverage limited to 53 of 82 cities, and its tail named a third defect class — single-cell displacement (§12.9). **Q5 closed; Q6 closed** (judge's direct read of the 1975 scan, D-014); **ARENA-009 promoted with corrections, 11/12:** Internet Archive sweep of `praytimes.aspx` — 52 exact-URL captures (53rd `utm_source`), 50 usable, **6/6** in-window captures digit-identical for كاترين ≡ الطور vs **0/44** outside; **service brackets** 2023 onset 146 d (2023-07-13 → 2023-12-06), 2024 onset **11 d** (2024-09-26 → 10-07), stop **23 d** (2024-12-16 → 2025-01-08); 44/44 comparable captures agree with export; dates service, not authorship; §19.12 updated, D-016 (archived 2024–2025 pages show computed Hijri). ARENA-008 E1 corrections accepted. **Q3 closed by scope (D-015, 2026-12-19): imsak/suhoor not pursued.** **ARENA-010 promoted with corrections, 11/12:** A4 model limits — national seasonal angle drift raises held-out exact from 85.88 % to 90.42 % (99.98 % ±1), free horizon 0.844° implies ≤0.2 m elevation; TWO split vacuous (`split=0`) and untraceable/wrong 6اكتوبر paragraph (D-017/D-018, §12.10). **ARENA-011 promoted with corrections, 11/12:** independent headline 81.42 % exact / 98.32 % ±1 over 79 FIT cities (689,928 values), reproducing §12.3 exact within +1.18 pts; false independence wording, 6,966-value decomposition, column comparison corrected (D-019, §12.11, §12.3). **ARENA-012 promoted with corrections, 11/12:** 144,953-row self-consistency scan, 31 failing rows (25 NOON, 7 TWILIGHT, 4 ORDER), 18 on one-column 2023-06-06 Maghrib band; threshold/sample mix, Sallum/Taba details corrected (D-020, §12.12). **Q7** remains open. |
-| **Archive sync note (2026-12-18)** | `data/esa.sqlite` now has **146,669 rows / 2,191 dates** because harvest run 6 (2026-12-17 22:31–22:37, 22 dates, 1,716 rows) filled **2026-12-10 → 2026-12-31**; `data/export/observations.csv.gz` is still **144,953 rows / 2,169 dates** and has not been re-synced. The 2027 rows are in both (**28,470 rows, 78 cities, 365 dates, 2027-01-01 → 2027-12-31**). |
+| **Archive sync note (2026-12-18)** | `data/esa.sqlite` now has **146,669 rows / 2,191 dates** because harvest run 6 (2026-12-17 22:31–22:37, 22 dates, 1,716 rows) filled **2026-12-10 → 2026-12-31**; `data/export/observations.csv.gz` is still **144,953 rows / 2,169 dates** and has not been re-synced. The 2027 rows are in both (**28,470 rows, 78 cities, 365 dates, 2027-01-01 → 2027-12-31**). **Superseded 2026-12-22 — the export has since been re-synced; see the next row.** |
+| **Archive sync note (2026-12-22)** | **The export caught up.** `data/export/observations.csv.gz` now decompresses to **146,669 rows / 2,191 dates** and `days.csv.gz` to **2,191** — the same data as `data/esa.sqlite`, so `node scripts/rebuild_db.mjs --verify` prints **IDENTICAL**. This supersedes the 2026-12-18 row above, which was correct as of that date. |
 | **Collaboration layer** | **DONE (2026-12-17)** — `AGENTS.md`, `collab/PROTOCOL.md`, `collab/TASKS.md`, `collab/STATE.md`, `collab/judge/{SCORECARD,DECISIONS}.md`, `collab/arena/BRIEF.md`, `collab/qwen/BRIEF.md`. `.github/CODEOWNERS` was written and then **deleted**: it cannot restrict writes, only require review on a PR, and Arena and Qwen have no GitHub accounts (`Qwen` and `Arena` are already taken by unrelated users). Enforcement is the owner being the only committer — see `collab/PROTOCOL.md` §6 |
 
 ---
@@ -59,13 +60,16 @@ We tested that engine against our own archive (it never had it): **100.000 % on 
 | `FINDINGS.md` | Full living report (§0–§20 + changelog). **Primary deliverable.** |
 | `reports/qc.md` | Data-quality report: coverage, gaps, duplicates, anomalies, integrity checks. Self-contained. |
 | `reports/reverse-engineering.md` | The method report: inversion, recovered parameters, accuracy, residual physics, the Asr answer, all 79 cities. Self-contained. |
+| `reports/salatcalendar-vs-esa.md` | Third-party comparison. **Partially void** (D-033): 10 of 24 cities had no IAC id and were compared against a fallback location — read the banner before trusting any number in it. |
+| `reports/README.md` | **The index.** What each report answers, what evidence it rests on, a four-level status marker on every headline claim, and one list of what the four do *not* establish. |
+| `reports/executive-summary.md` | **The one-page result** for a reader who wants the answer rather than the method. |
 | `reports/dar-alifta.md` | The mirror verdict with dates. Self-contained. |
 | `RESUME.md` | This handoff. |
 | `PLAN.md` | Original phase plan (partly superseded by this file). |
 | `ai_report_gemini.md` | Gemini conversation; claims scored in `FINDINGS.md` §13.2. |
 | `prayer conversation ai.md` | Older chat with another AI (motivation; several claims disproved). |
-| `data/esa.sqlite` | **NOT TRACKED** — the working archive, 144,953 rows, 58 MB. Rebuild with `node scripts/rebuild_db.mjs`. Tables: `days`, `observations`, `runs`. |
-| `data/export/*.csv.gz` | **The archive as git holds it** — 2.8 MB, all 144,953 rows, plus `data/schema.sql`. `--verify` round-trips exactly. |
+| `data/esa.sqlite` | **NOT TRACKED** — the working archive, 146,669 rows, 59 MB. Rebuild with `node scripts/rebuild_db.mjs`. Tables: `days`, `observations`, `runs`. |
+| `data/export/*.csv.gz` | **The archive as git holds it** — 2.9 MB, all 146,669 rows, plus `data/schema.sql`. `--verify` round-trips exactly. |
 | `data/scan/1447/` | 81 greyscale half-resolution reading copies of the photographed Ramadan 1447 sheets, 29.3 MB, plus a manifest. Originals (224 MB) stay off git. |
 | `data/raw/esa/*.html.gz` | Raw HTML per date — **not tracked**, re-fetchable. `harvest_esa.mjs` regenerates. |
 | `data/dar_wayback.json` | Parsed Dar al-Ifta snapshots. |
@@ -109,8 +113,8 @@ are deliberately left out. Each exclusion is a decision with a reason, not an ov
 
 | Excluded | Size | Why, and what replaces it |
 |---|---:|---|
-| `data/esa.sqlite` | 58.3 MB | A binary database does not diff. Re-expressed as `data/export/*.csv.gz` (2.8 MB), which is text, greppable, and round-trips **exactly** — see below. |
-| `data/raw/esa/*.html.gz` | 36.7 MB | 2,169 raw pages, a re-fetchable cache. `harvest_esa.mjs` regenerates any of them. |
+| `data/esa.sqlite` | 59.0 MB | A binary database does not diff. Re-expressed as `data/export/*.csv.gz` (2.9 MB), which is text, greppable, and round-trips **exactly** — see below. |
+| `data/raw/esa/*.html.gz` | 37.1 MB | 2,191 raw pages, a re-fetchable cache. `harvest_esa.mjs` regenerates any of them. |
 | `1447/` | 223.7 MB | The original 2550×3579 colour photographs. Too large for git; the reading copies are committed instead. |
 
 **The archive as git holds it.** `data/export/observations.csv.gz`, `days.csv.gz`,
@@ -124,10 +128,10 @@ node scripts/rebuild_db.mjs --verify   # rebuild to a throwaway file, compare
 ```
 
 `--verify` rebuilds into `data/.esa.verify.sqlite` and compares a SHA-256 over
-`(date, city_key, fajr, sunrise, dhuhr, asr, maghrib, isha)` for all 144,953 rows.
+`(date, city_key, fajr, sunrise, dhuhr, asr, maghrib, isha)` for all 146,669 rows.
 It prints **`IDENTICAL`** or **`MISMATCH — the export is stale`** and exits non-zero.
-Current state: **IDENTICAL**. That is the whole proof — the 58 MB database and the
-2.8 MB export are the same data, and anyone cloning the repo can check it in 15 seconds.
+Current state: **IDENTICAL**. That is the whole proof — the 59 MB database and the
+2.9 MB export are the same data, and anyone cloning the repo can check it in 15 seconds.
 
 **The photographed Ramadan 1447 sheets.** `data/scan/1447/` holds 81 greyscale
 half-resolution copies, **29.3 MB, 13 % of the originals**, plus `manifest.json`
@@ -347,8 +351,8 @@ Read RESUME.md and FINDINGS.md in E:\egyptian general authority of survey prayer
 then continue with collab/STATE.md open questions and collab/TASKS.md
 (A4 closed by ARENA-010; X1 closed by ARENA-011; X2 closed by ARENA-012; Qwen Q7 closed by QWEN-006/QWEN-008;
 imsak/suhoor extraction is out of scope, D-015).
-The three reports in reports/ are complete and self-contained — read them for the
-polished narrative, FINDINGS.md for the full evidence trail.
+The four reports in reports/ are complete and self-contained, and `reports/README.md` indexes
+them — read that first, or `reports/executive-summary.md` for the one-page result. `FINDINGS.md` has the full evidence trail.
 ```
 
 Environment: Windows, Node **v26.13.1** (built-in `node:sqlite`, no native deps), ESM `.mjs`, working dir `scripts/`, DB at `../data/esa.sqlite`.
