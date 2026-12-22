@@ -177,3 +177,14 @@ it still stands.
     beside the كاترين ≡ الطور 9-day copy starting the next day (2023-06-07 → 06-15,
     ARENA-008), and the 40-row stricter-threshold count is recorded in §12.12; whether
     the two June anomalies share a batch cause is not established.
+12. **The ten void salatcalendar rows (D-033).** `reports/salatcalendar-vs-esa.md`
+    had been reporting 10 of 24 cities at 0.00 % exact / ≈ −93 min. That is not a
+    disagreement between the two agencies: `set_location` returned a null gazetteer
+    id for those cities and the harvest compared them against a fallback location,
+    which produces a uniform six-prayer offset. The rows are now struck and the
+    report carries a dated status banner. **Waiting on the owner**, who will supply
+    a salatcalendar export of prayer times together with the site settings that
+    produced it (coordinates, angles, elevation and the other variables). With those
+    in hand the comparison becomes controlled — their declared inputs against ours —
+    and the ten cities are recomputed rather than guessed. The other 14 cities
+    (21–64 % exact) stand and are unaffected.

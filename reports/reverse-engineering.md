@@ -13,7 +13,7 @@
 
 There is a widespread belief in Egypt that the prayer times printed by the **Egyptian General Authority of Survey** ("الهيئة المصرية العامة للمساحة", hereinafter **ESA**) are produced by a method that outsiders cannot reproduce — and therefore that only copying ESA's own numbers, minute for minute, can give a "correct" result.
 
-This report tests that belief against the full tracked export: **2,169 dates × up to 82 cities = 144,953 published rows and 869,718 individual times**, collected directly from ESA's own website and from the Authority's 2027 calendar as it was published. The accuracy statistics are scored on the **era-aware sample of 116,149 rows / 696,894 values** (§8.2); the difference is accounted for, line by line, in §12.9.
+This report tests that belief against the full tracked export: **2,191 dates × up to 82 cities = 146,669 published rows and 880,014 individual times**, collected directly from ESA's own website and from the Authority's 2027 calendar as it was published. The accuracy statistics are scored on the **era-aware sample of 116,149 rows / 696,894 values** (§8.2); the difference is accounted for, line by line, in §12.9.
 
 The conclusion, stated up front:
 
@@ -627,7 +627,7 @@ The same sweep shows why the residual looked seasonal in an earlier reading: eva
 
 ### 12.8 ESA's own output is not always self-consistent
 
-A scan of all **144,953 rows** for physically impossible values — a "noon" at or before sunrise, twilight inverted, times out of order — finds:
+A scan of all **146,669 rows** for physically impossible values — a "noon" at or before sunrise, twilight inverted, times out of order — finds:
 
 | violation | count |
 |---|---:|
@@ -650,19 +650,20 @@ These rows are in the archive as published. They are ESA's defects, not the reco
 
 ### 12.9 Reconciling the sample with the tracked export
 
-The export has **144,953 rows / 869,718 values**. The accuracy sample is **116,149 rows / 696,894 values** — the 2022–2026 era, less the un-anchorable Menouf-only rows. The remainder, so no reader has to guess:
+The export has **146,669 rows / 880,014 values**. The accuracy sample is **116,149 rows / 696,894 values** — the harvested era from 2022-01-01 to the **2026-12-09** scoring cutoff, less the un-anchorable Menouf-only rows. That cutoff is deliberate and is why the sample did not move when the archive grew: run 6 landed entirely after it, and the 2027 block is scored separately by design. The remainder, so no reader has to guess:
 
 | block | rows | values | disposition |
 |---|---:|---:|---|
 | single-city `منوف`, 2022-02 → 2022-12 | 334 | 2,004 | cannot be timezone-anchored (§12.2) |
-| 2027 computed block | 28,470 | 170,820 | outside the harvested era; scored separately (§11.6) |
-| **total excluded from the era-aware sample** | | **172,824** | |
+| 2027 harvested block | 28,470 | 170,820 | outside the scoring window; scored separately (§11.6) |
+| late-2026 block, 2026-12-10 → 12-31 (run 6) | 1,716 | 10,296 | harvested after the 2026-12-09 scoring cutoff |
+| **total excluded from the era-aware sample** | | **183,120** | |
 
 Of the 116,483 harvested rows, 79 cities carry a fit in `data/city_fit.json`, covering **114,988 rows / 689,928 values**. The other **1,157 rows / 6,942 values** belong to three cities absent from the fit table (1,491 rows / 8,946 values across the whole roster), plus 24 values on four dropped Sallum rows. The per-city clean-era figure of **81.20 % / 99.778 %** (§8.3) is computed on the 79-city denominator; the era-aware figures of **80.24 % / 99.667 %** for the noon model and **89.25 % / 99.82 %** for the corrected model (v2.1; v2.0 was 88.62 % / 99.82 %) (§8.5) are computed on all 696,894 scorable values. They are different questions, and the report quotes each with its own base.
 
 ### 12.10 Dhuhr is solar noon, with no Jumu'ah adjustment
 
-The Dhuhr definition is checkable without a model. Across **28,470 values** (78 cities × 365 days) the published Dhuhr equals the midpoint of sunrise and sunset with **mean −0.0 min, median 0.0, standard deviation 0.39, range −1 … +1 minute** — a pure rounding spread.
+The Dhuhr definition is checkable without a model. Across all **28,470 values of the 2027 calendar** (78 cities × 365 days — the only year this identity has been tested on) the published Dhuhr equals the midpoint of sunrise and sunset with **mean −0.0 min, median 0.0, standard deviation 0.39, range −1 … +1 minute** — a pure rounding spread.
 
 Friday is not special: the mean residual on Fridays is **0.004 min** against **0.0 min** on other days. There is no shortening, no Zawal offset and no Jumu'ah correction in the published table. A reader who needs Jumu'ah times must add their own mosque's convention; ESA applies none.
 
@@ -838,7 +839,7 @@ All scripts are Node 26 ESM, no external dependencies except `node:sqlite` (buil
 | What horizon? | **−0.833°** physical (standard refraction + semidiameter), fitted **−0.845°**; flat, no elevation term | symmetric sunrise residuals 11,657 : 11,653 (§9); free horizon 0.844° (§12.7); per-city spread 0.0067° (§12.7) |
 | When is the sun evaluated? | **At each prayer's own instant** — declination and equation of time, not at noon | Dhuhr unchanged at 94.65 % while every other prayer gains (§8.4) |
 | What Asr rule? | **Standard Shafi'i**, shadow = 1 × object + noon shadow | mean residual 1.8 s; 15 min error for the 1.5× rule (§10) |
-| What is Dhuhr? | **Solar noon**, no Jumu'ah adjustment | 28,470 values, mean −0.0 min; Friday 0.004 vs 0.0 (§12.10) |
+| What is Dhuhr? | **Solar noon**, no Jumu'ah adjustment | 28,470 values (2027 only), mean −0.0 min; Friday 0.004 vs 0.0 (§12.10) |
 | What coordinates? | **Real per-city survey points**, recoverable to ~2 km in longitude | §6.2, Appendix A |
 | What rounding? | **Nearest minute** | residual histogram (§9); 1975 source (§3) |
 | Any hidden margin? | **None.** The 1975 ±5-minute precaution is absent from every modern channel | 174/174 printed values, zero nonzero 5-min shifts (§11.2) |

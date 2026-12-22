@@ -91,7 +91,7 @@ run reports `status: ok` and `errors: 0`.
 So this was a **stale number, not a contested definition**, and the correct
 repair was to update the figure — not to add a note explaining a distinction that
 does not exist. A sweep of every other numeric claim in `README.md` found no
-further drift: totals, per-year row counts, the 89.25 / 99.82 and 96.93 / 99.998
+further drift *in that file*: totals, per-year row counts, the 89.25 / 99.82 and 96.93 / 99.998
 headlines, the 696,894 and 164,250 sample sizes, 82 cities across the archive and
 78 in 2027, the 28,470 Dhuhr values, the 1,461 / 89,731 Hijri regime — all match
 the export. Two sites needed work, the 144,953 denominator and an unqualified
@@ -116,13 +116,39 @@ list maintained in two places.
 
 | Report | Review's view | My assessment |
 |---|---|---|
-| `reverse-engineering.md` | updated, sound | **Agree.** Already reflects v2.1. Leave alone. |
+| `reverse-engineering.md` | updated, sound | **Partly wrong.** It reflects v2.1 in its scoring but carried the pre-run-5 export totals in §0, §12.8 and §12.9. Corrected — see B1 below. |
 | `qc.md` | needs 2027 revision | **Correct, now done** — v1.2. |
 | `dar-alifta.md` | useful, stable | **Agree.** 20/20 Wayback snapshots identical; the verdict has not moved. |
 | `salatcalendar-vs-esa.md` | metadata needs review | **Agree, and it is the weakest of the four.** It has been re-derived least recently and carries era-relative framing. It should be re-read against the current export before anything else cites it. |
 
 The `RESUME.md` versus `README.md` count mismatch resolves as part of the
 deferred index work, not by editing one list to match the other.
+
+### B1. Correction to this document
+
+An earlier draft of this assessment said `reverse-engineering.md` was current and
+should be left alone. That was wrong, and the error is worth recording because it
+is the same failure this document criticises elsewhere: a claim asserted without
+being checked.
+
+The report reflected v2.1 in its **scoring** — 89.25 / 99.82, 96.93 / 99.998 — but
+carried the pre-run-5 **export totals** in three places: §0 ("2,169 dates, 144,953
+published rows, 869,718 individual times"), §12.8 ("a scan of all 144,953 rows")
+and §12.9 ("the export has 144,953 rows / 869,718 values"). All three now read
+2,191 dates, 146,669 rows, 880,014 values. The 869,718 figure is 144,953 × 6, so
+it moved with the row count.
+
+The one number that did **not** move is the scored sample, 116,149 rows /
+696,894 values, and that is correct rather than stale. It is scoped to a
+**2026-12-09 scoring cutoff**, so run 6 (1,716 rows, all after that date) falls
+outside it by design, exactly as the 2027 block does. The reconciliation now
+closes to the value: 880,014 − 696,894 = 183,120 = 2,004 (Menouf) + 170,820
+(2027) + 10,296 (run 6). A stale denominator would not have produced a clean
+residue; this one does, which is what distinguishes a scoping decision from an
+arithmetic error.
+
+The §12.9 "2027 computed block" row is also relabelled "2027 harvested block".
+Those rows were never computed.
 
 ---
 
