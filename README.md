@@ -14,8 +14,9 @@ declination while the hour angle is solved at the event's own declination.
 Reconstructed from the numbers alone, it reproduces **89.25 % of the 696,894
 values in the era-scored sample exactly and 99.82 % within one minute** at the
 fitted horizon (−0.845°, latitude bias +0.020°), and **87.88 % / 99.80 %** at the
-physical horizon (−0.833°, zero bias) with no free parameter. Held out from every fit,
-it reproduces **96.93 % of the Authority's own 2027 calendar exactly, 99.998 %
+physical horizon (−0.833°, zero bias) with no free parameter. Kept out of every fit
+with one disclosed exception — 2027 was consulted once to choose the Asr convention
+(§4) — it reproduces **96.93 % of the Authority's own 2027 calendar exactly, 99.998 %
 within one minute** on the 164,250 values whose city labels are sound
 (**93.24 % / 96.61 %** keeping all 170,820, because three of the 2027 city
 blocks are published with another city's coordinates — that defect is measured
@@ -90,9 +91,10 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   horizon wobbles by a median of only **0.0021°** within a year, where real
   atmospheric variation would move it 0.05–0.1°, so the refraction is a fixed
   constant and a bad year is a **data** problem, not a method change.
-- **Dhuhr is solar noon, nothing else.** Across 28,470 values it matches the
+- **Dhuhr is solar noon, nothing else.** Across all 28,470 values of the 2027 calendar it matches the
   sunrise–sunset midpoint with mean deviation **−0.0 min**, and Friday is not
-  special (mean 0.004 vs 0.0 min) — there is no Jumu'ah adjustment.
+  special (mean 0.004 vs 0.0 min) — there is no Jumu'ah adjustment. (2022–2026
+  have not been tested for this identity.)
 - **Dar al-Ifta is a verbatim mirror**, 20 of 20 Wayback snapshots identical.
 - **The archive's `hijri` column is not a date.** It runs under two regimes: a
   static served-page stamp for 2022–2025 (1,461 dates, 89,731 rows carrying
@@ -102,7 +104,7 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   artefact: 18 cities published another location's times for eight months. A
   live re-fetch of 1,944 rows found **zero** differences.
 - **The Authority's own output is not always self-consistent.** A full invariant
-  scan of all 144,953 rows finds **31 rows (36 violations) across 23 cities**
+  scan of all 146,669 rows finds **31 rows (36 violations) across 23 cities**
   where a time is physically impossible — 25 NOON, 7 TWILIGHT, 4 ORDER — 18 of
   the NOON cases on a single date, 2023-06-06. Those rows cap any claim of a
   100 % reconstruction, and they are served, not scraped.

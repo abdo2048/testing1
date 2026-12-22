@@ -2,7 +2,7 @@
 
 Updated only by the judge. If this file is stale, say so in a card.
 
-Last updated: 2026-12-19
+Last updated: 2026-12-22
 
 ---
 
@@ -50,15 +50,15 @@ number, so nothing is left standing against the record.
 | Asr | Standard Shafi'i (shadow factor 1) | §8.1, §8.4 |
 | Horizon | −0.833° (independently recovered: −0.825°, agree to 0.008°) | §15, §18, ARENA-001 |
 | Rounding | Nearest minute, never truncate | §8.2 |
-| Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values = 116,149 rows on القاهرة's 1,470 dates; Meeus; full 2022–2026 export 116,483 raw rows / 698,898 values, strict-monotone 116,479 / 698,874; includes 4 non-monotone Sallum rows) — **this is v1, declination evaluated at noon, and it is not the canonical model**. Superseded by the row below and kept as the documented contrast (D-025); not retracted, and every decision resting on it stands | §12.3, D-017, D-023, D-025 |
 | Reconstruction, corrected evaluation instant | **89.25 % exact / 99.82 % ±1** (v2.1 fitted tier, same 696,894 values); **87.88 / 99.80** physical tier with no free parameters; held out on the harvested 2027 calendar **96.93 / 99.998** (164,250 values, three mislabelled cities removed) and 94.65 / 99.998 physical; all 78 cities 93.24 / 96.61 fitted, 91.05 / 96.60 physical. **This is the canonical model (D-025, refined by D-030)** — every published headline comes from it. v2.0 (Asr shadow target at the event declination) was 88.62 / 96.12 fitted; kept as a labelled contrast | §12.13, §12.19, D-023, D-025, D-030 |
+| Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values = 116,149 rows on القاهرة's 1,470 dates; Meeus; full 2022–2026 export 116,483 raw rows / 698,898 values, strict-monotone 116,479 / 698,874; includes 4 non-monotone Sallum rows) — **this is v1, declination evaluated at noon, and it is not the canonical model**. Superseded by the row below and kept as the documented contrast (D-025); not retracted, and every decision resting on it stands | §12.3, D-017, D-023, D-025 |
 | Evaluation instant | Declination **and** equation of time at **each prayer's own instant**, not at noon. Dhuhr unchanged at 94.653 % while every other prayer gains (Isha +11.78 pts, Maghrib +8.99, Fajr +8.77); 2027 held-out gain larger than in-sample (+8.66 vs +6.37) | §12.13, D-023 |
 | Per-city angles, withdrawn | 19.52° / 17.53° from `city_fit.mjs` are an **artefact of the noon approximation**; under the corrected model the nominal **19.5° / 17.5°** scores better, removing 158 parameters. Inverted horizon returns Fajr −19.513°, Isha −17.510° (spread 0.0067° across 79 cities) | §12.13, D-023 |
 | One method, all years | **Freeze-invariance.** Coordinates fitted on 2025 alone score 2025 **90.100 %** and the *unseen* 2026 **90.247 %** exact (2027 86.502); fitted on 2024 gives 2025 84.810 / 2026 84.882 / 2027 83.041 — flat, not decaying. **No annual retuning.** Implied horizon over 2025–2027: within-year spread median **0.0021°**, max 0.0051°; 61 month-years, mean −0.8472°, sd 0.0286°. Real weather would move the horizon 0.05–0.1°, so the refraction is **fixed**, 25–50× tighter than atmosphere allows. Bad years are **input rows to quarantine or segment** (2024 coordinate break, 2027 mislabels), never parameters to re-fit | §12.14, D-024 |
 | Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 6,942 values of 1,157 missing-city rows inside §12.3 after 334 منوف rows are excluded, plus 24 values of 4 non-monotone Sallum rows dropped by x1) | §12.11, D-019 |
 | Model limits (2025-01→2026-12) | Baseline 85.88 % exact / 99.93 % ±1; national seasonal angle term reaches 90.42 % / 99.98 %; free horizon 0.844° → ≤0.2 m elevation; TWO test vacuous | §12.10, D-017, D-018 |
-| Row self-consistency scan | 144,953 rows; 31 (0.021 %) fail any check (25 NOON, 7 TWILIGHT, 4 ORDER); 18 on 2023-06-06 one-column Maghrib band; 13 other failing rows | §12.12, D-020 |
-| Dhuhr midpoint and Jumu'ah | All 28,470 rows of 2027: `Dhuhr − (Sunrise+Maghrib)/2` mean 0.0, median 0.0, stdev 0.39 min, range ±1.0 (rounding); all city medians 0.0; Friday n=4,134 mean 0.004 vs non-Friday n=24,336 mean 0.0 → Dhuhr = solar noon +0, **no Jumu'ah adjustment** | QWEN-007, §17.7, D-022 |
+| Row self-consistency scan | 146,669 rows; 31 (0.021 %) fail any check (25 NOON, 7 TWILIGHT, 4 ORDER); by year 26 in 2023 and 5 in 2024; 18 on 2023-06-06 one-column Maghrib band; 13 other failing rows | §12.12, D-020 |
+| Dhuhr midpoint and Jumu'ah | **2027 only — 2022–2026 are untested for this identity.** All 28,470 rows of 2027: `Dhuhr − (Sunrise+Maghrib)/2` mean 0.0, median 0.0, stdev 0.39 min, range ±1.0 (rounding); all 78 city medians 0.0; Friday n=4,134 mean 0.004 vs non-Friday n=24,336 mean 0.0 → Dhuhr = solar noon +0, **no Jumu'ah adjustment** | QWEN-007, §17.7, D-022 |
 | Per-city fit, clean era | 81.20 % exact, 99.778 % ±1 (79 cities) | §12.3, §19.7 |
 | Leak vs Authority, direct | **157,314 / 157,320 identical** | §19.3–§19.4 |
 | Leak vs Authority, 2027 only, second route | **170,820 / 170,820 identical**, 78 cities, zero differences of any size | ARENA-003 |
@@ -70,11 +70,35 @@ number, so nothing is left standing against the record.
 | Row-duplicate defect class | **four row-spans in three distinct city-pairs across two products** — الحمام ≡ الفيوم 2027 (365 d), مرسى مطروح ≡ الاسكندرية Ramadan 1448 (29 d), كاترين ≡ الطور Q4 2023 (92 d) and Q4 2024 (91 d). Run-length detection is required; whole-year comparison sees only one. Raw HTML confirms the كاترين strips are Authority-served; boundaries exact | ARENA-007, §19.12, D-009 |
 | Q4 كاترين ≡ الطور copy | **Boundary/scope/mechanism**: all six columns switch together at 2023-10-01 and 2024-10-02; 4 copies among 36 runs ≥5 d (15,330 pair-years; 31 collisions, 1 close-pair; 557 city-days), including a 9-day run 2023-06-07 → 06-15; 0/81 and 0/79 cities show a ≥1 min sunrise discontinuity at the Q4 boundaries (not a table regeneration); mechanism (per-row state / quarter-batch fill / seasonal fallback) undecided; generation/authorship undatable from the archive (731 fetch timestamps all 2026-12-07; hijri frozen as served in 2026) | ARENA-008, §19.12, D-011 |
 | Q4 copy, service dates | Internet Archive: 52 exact-URL captures (53rd `utm_source`), 50 usable, **6/6** inside copy windows identical vs **0/44** outside; 2023 onset 146 d (2023-07-13 → 2023-12-06), 2024 onset **11 d** (2024-09-26 → 10-07), stop **23 d** (2024-12-16 → 2025-01-08); 44/44 comparable captures agree with export; Hijri column added between 2024-01-28 and 2024-05-24 | ARENA-009, §19.12 |
-| Hijri column | **Two regimes**: 1,461 static dates (2022–2025; 89,731 rows) carry one default «30 ربيع الأول 1448»; 708 computed dates (343 in 2026 + 365 in 2027) carry data-date Hijri from 2026-01-01; 2026-09-12 computed equals default (1,462 matching dates, 707 transitions); 708 distinct labels, 0 dates vary by city. **As served in 2026**: archived 2024–2025 pages show computed data-date Hijri (switch bracketed 2025-02-12 … 2026-12-07) | QWEN-003, ARENA-009, §17.5, D-012, D-016 |
+| Hijri column | **Two regimes, boundary exactly on the calendar year.** Regime 1, 2022-01-01 → 2025-12-31: 1,461 dates / 89,731 rows carry one frozen default «30 ربيـــــــع الأول 1448». Regime 2, 2026-01-01 → 2027-12-31: 730 dates / 56,938 rows carry data-date Hijri, and 2026 and 2027 each show 365 distinct labels over 365 dates with no date carrying more than one label. The frozen string appears on 1,462 dates in all (2026-09-12 is the one computed date that coincides with it), so 729 dates transition. **As served in 2026** archived 2024–2025 pages show computed data-date Hijri, so this split is what the archive stores now, not what the live page printed then | QWEN-003, ARENA-009, §17.5, D-012, D-016 |
 | 2023 wrong-coordinate table: entry and exit | **14 cities toggle together**: wrong 3–6 May, normal 7–9 May, wrong again 10 May–31 Dec 2023; normal from **1 Jan 2024**. الحمام and طابا were already wrong (no May toggle). An astronomy-free change-point scan finds the 3 May entry and exact 16-city 1 Jan 2024 exit; its 14-day merge suppresses the 7 May reversal and 10 May return | QWEN-002, §12.2, §12.4, D-010 |
 | Horizon | **not identifiable from the archive.** −0.833° and −0.845° cannot be distinguished; the fitted latitude already absorbs the horizon, so adding an elevation dip costs 24 points (83.96 % → 59.68 %) | §12.8 |
 | One national angle, formula-free | **Confirmed without a model.** 119 same-latitude/different-longitude pairs: interval difference std **0.74 min**, no pair mean above 1 min, |slope| ≤ 0.129 min/100 d. Within-latitude spread median **0.47**, p90 **0.50**, vs a rounding floor of **0.408 min**. Pair example: الاسكندرية / السلوم, winter noon 19 min apart, std 0.84. Coverage limit: 53 of 82 cities tested | QWEN-004, §8.1 |
 | Single-cell displacement | **Third defect class.** One prayer cell in 1–2 dates displaced ~1 h with the other five columns intact: ابوزنيمة Dhuhr 2024-06-17 (−49), ابوزنيمة Asr 2023-05-31 (+60), العريش Fajr 2023-05-30/31 (+60/+59), الصالحية الجديدة Dhuhr 2023-07-30 (+59). Distinct from era coordinates (§12.2) and row copies (§19.12). Cause unknown | judge follow-up on QWEN-004, §12.9, D-013 |
+
+## What changed, 2026-12-19 → 2026-12-22
+
+Two harvest runs landed after this table was last rebuilt — run 5 on 2026-12-16
+(365 dates, 28,470 rows, `from=2027-01 to=2027-12`) and run 6 on 2026-12-17
+(22 dates, 1,716 rows). The archive therefore holds **146,669 rows over 2,191
+dates**, up from 144,953 / 2,169, and every denominator in this file written
+against the older figure has been re-derived from the export rather than edited
+by hand.
+
+Three rows changed in substance, not just in arithmetic. The invariant scan now
+reports 31 failures out of 146,669: the rate is unchanged at 0.021 %, the count
+is not. The Dhuhr identity is now labelled **2027 only**, because that is the
+only year anyone has tested it on, and calling it an archive-wide property was
+an overclaim. And the Hijri row's "708 computed dates (343 in 2026 + 365 in
+2027)" was simply wrong — both 2026 and 2027 carry a full year of computed
+labels, 730 dates in all against 1,461 frozen ones, so the regime boundary is
+the calendar year line and nothing else.
+
+The canonical model row was also moved above the v1 row. They had been printed
+in the opposite order, which let a reader meet 80.24 % before 89.25 % and take
+the superseded number for the current one. v1 keeps its row and its label: it is
+a documented contrast, not a retraction (D-025), and every decision resting on
+it still stands.
 
 ## What is genuinely open
 
