@@ -119,6 +119,44 @@ Both files are in the reading order (`README.md` steps 5 and 6, before
 file is untouched: v2.1 **89.249 / 99.821** (96.926 / 99.998 held out), v1
 **80.240 / 99.667**, last decision D-033.
 
+## What changed, 2026-12-24 (later the same day: the website)
+
+No number moved, and this entry is about presentation only. The readable layer —
+`reports/` and `FINDINGS.md` — is now also a website, published from this
+repository by GitHub Pages at
+<https://abdo2048.github.io/testing1/>.
+
+It is built from the repository root by Jekyll and the Just the Docs theme
+(`_config.yml`), which means the site and the files are the same files: there is
+no second copy of any report to drift out of step, and editing a page here
+changes the page there on the next push. `index.md` is a new one-screen landing
+page at `/`; `reports/README.md` moves down a level to `/reports/` as the
+reports index.
+
+What publishes is set by `exclude:` in `_config.yml`, and the important part is
+what does not. `collab/` is excluded deliberately — it is a working area between
+agents, not reading — as are `data/`, `sources/`, `scripts/`, `1447/`, `docs/`,
+`README.md`, `RESUME.md`, `PLAN.md` and `AGENTS.md`. Each of those was checked
+after the first deploy and returns 404. `RESUME.md` is kept off because it is a
+volatile handoff that would age badly in public; `docs/cloud/` because it is
+operational how-to outside the declared reading order.
+
+Two things are worth recording because they are easy to get wrong later:
+
+- **Never add `.nojekyll`.** It would switch Jekyll off and publish the raw
+  repository — every scrape, every intermediate CSV, `scripts/node_modules`.
+- **The deploy workflow is separate from the verifier.** `.github/workflows/pages.yml`
+  publishes on push to `main`; `verify.yml` runs on every branch, on pull
+  requests and on a schedule. Mixing them would let a docs edit deploy an
+  unchecked build, or a failed arithmetic check block the site.
+
+The voided `reports/salatcalendar-vs-esa.md` publishes, last in the sidebar and
+titled "(voided — see note)". Leaving it out would have been tidier and less
+honest: the defect it documents is part of why the record looks the way it does.
+
+The numbers this file carries still match, and nothing in the claims or sources
+registries changed in this batch.
+
 ---
 
 ## What is genuinely open
