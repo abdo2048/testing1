@@ -178,6 +178,12 @@ Stated once, centrally, so no reader has to assemble it:
 
 These four reports are the readable layer. Behind them:
 
+- `reports/claims.md` — the ten claims the four reports rest on, each with its
+  status, the number carrying it, the section it comes from, and the observation
+  that would end it. Read this when you want the assertion, not the argument.
+- `reports/sources-registry.md` — the mirror of `sources/`: material we know of
+  and deliberately did **not** incorporate, with the reason and what it must not
+  be used for.
 - `FINDINGS.md` — the full evidence trail, §1–§20, including every experiment
   that failed and every claim that was withdrawn.
 - `collab/judge/DECISIONS.md` — the append-only decision log, D-001 onward. Never
@@ -187,6 +193,8 @@ These four reports are the readable layer. Behind them:
 - `data/esa.sqlite` and `data/export/observations.csv.gz` — the archive itself.
   `node scripts/rebuild_db.mjs --verify` prints `IDENTICAL`.
 
-*This index describes the reports as of 2026-12-22. `README.md` lists the same
-four in the same reading order; `RESUME.md`'s shorter report list is the stale
-one where the two disagree.*
+*This index describes the reports as of 2026-12-24. `README.md` lists the same
+four reports in the same order, followed by the two registry files described
+above; `RESUME.md`'s shorter report list is the stale one where the two
+disagree. The registry files were added on 2026-12-24 and cite the reports
+rather than replacing them.*

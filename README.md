@@ -120,7 +120,11 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
 3. `reports/dar-alifta.md` — the mirror verdict.
 4. `reports/salatcalendar-vs-esa.md` — why a well-built third-party calculator
    still diverges, and what the residual actually is.
-5. `FINDINGS.md` — the evidence behind all of it.
+5. `reports/claims.md` — the ten claims this project makes, each with the number
+   behind it and what would prove it wrong.
+6. `reports/sources-registry.md` — what we looked at and did **not** use, and
+   what each of those must not be cited for.
+7. `FINDINGS.md` — the evidence behind all of it.
 
 If you want the one-page result instead of the method, read
 `reports/executive-summary.md` first.
