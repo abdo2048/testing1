@@ -1,3 +1,9 @@
+---
+title: "Data quality"
+layout: default
+nav_order: 5
+---
+
 # Data-quality report — the ESA prayer-time archive
 
 **Project:** *Egyptian General Authority of Survey — prayer times, 2022–2027*

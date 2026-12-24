@@ -1,3 +1,9 @@
+---
+title: "How ESA computes the prayer times"
+layout: default
+nav_order: 4
+---
+
 # How ESA computes the prayer times — recovered from 696,894 scored published values
 
 **A self-contained technical report. No prior reading required.**

@@ -1,0 +1,83 @@
+# Jekyll configuration for the published documentation site.
+#
+# This repository is a research archive; it is not a software project. The site
+# exists so that a stranger can read the reports without cloning anything. It
+# publishes `reports/` and `FINDINGS.md` and nothing else. The heavy working
+# directories below are excluded deliberately: without them the build would copy
+# hundreds of megabytes of scraped HTML and a bare `node_modules`.
+
+title: ESA prayer times — reverse engineering
+description: >-
+  How the Egyptian General Authority of Survey computes the prayer times it
+  publishes, recovered from its own published calendar and proved against it.
+
+# Just the Docs, pinned. The site is built by GitHub's own Pages runner, which
+# ships `github-pages` 232 (Jekyll 3.10.0, Liquid 4.0.4). 0.12.0 is the newest
+# Just the Docs release that is satisfied by that lock. Do not float this to a
+# newer tag without checking it against Jekyll 3.10.
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+
+# Markdown is GitHub-flavoured throughout, including pipe tables.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+search_enabled: true
+heading_anchors: 3
+
+color_scheme: light
+
+# The site is a reading path, not a code browser.
+aux_links:
+  Repository: https://github.com/abdo2048/testing1
+aux_links_new_tab: true
+
+footer_content: >-
+  Every number in these reports is re-derivable from the tracked export in the
+  repository. Nothing here is a religious authority; it is a description of what
+  the Authority publishes.
+
+exclude:
+  # Working data and code — hundreds of megabytes, none of it readable prose.
+  - 1447
+  - data
+  - sources
+  - scripts
+  - archive
+  # The collaboration workspace is internal. Two agents' scratch folders live
+  # here; nothing in it is addressed to a reader.
+  - collab
+  # Operational how-to guides for running the harvest. Not part of the reading
+  # path that `README.md` declares.
+  - docs
+  # Third-party review material, untracked and not ours to publish.
+  - "feedback different models on project 19-12-2026"
+  # Root entry points that are addressed to contributors, not readers.
+  - README.md
+  - RESUME.md
+  - PLAN.md
+  - AGENTS.md
+  # Scratch artefacts inside reports/. The `_` prefix is not enough on its own:
+  # Jekyll would otherwise copy these as static files.
+  - reports/_cities.txt
+  - reports/_salatcalendar_multi.json
+  - reports/_salatcalendar_vs_esa_raw.json
+  - reports/_salatcalendar_vs_esa_summary.json
+  # Build and editor noise.
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - .github
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

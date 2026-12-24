@@ -1,0 +1,71 @@
+name: pages
+
+# Publishes the readable layer as a website.
+#
+# This job is the only one allowed to write to GitHub Pages, and it is kept in
+# its own file so that `verify.yml` — which runs on every branch, every pull
+# request and on a schedule — can never publish. `verify` checks numbers;
+# `pages` shows text. Mixing them would mean a failed arithmetic check could
+# block the site, or a docs edit could deploy an unchecked build.
+#
+# What gets published is decided by `exclude:` in `_config.yml`, not here.
+# Everything under `data/`, `scripts/`, `sources/`, `1447/` and `collab/` stays
+# off the public site; `reports/` and `FINDINGS.md` go up.
+#
+# Do NOT add `.nojekyll`. It would switch Jekyll off and publish the raw
+# repository — every scrape, every intermediate CSV, every 1447/ scan.
+
+on:
+  push:
+    branches: [main]
+  # Lets a page be rebuilt by hand after a config change, without needing an
+  # empty commit to trigger the push path.
+  workflow_dispatch:
+
+# Least privilege: read the repo, write a Pages deployment, mint the OIDC token
+# deploy-pages uses. Nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. Unlike `verify.yml` this must NOT cancel a build in
+# progress: a half-published site is worse than a late one. A newer push queues
+# behind the running deployment instead.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # Builds with the same `github-pages` gem set the hosted build would use,
+      # so a local success and a hosted success mean the same thing. The theme
+      # is fetched at build time by `jekyll-remote-theme` (declared in
+      # `_config.yml`), which is why there is no Gemfile here.
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

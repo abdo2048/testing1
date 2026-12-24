@@ -1,3 +1,9 @@
+---
+title: "Full evidence trail"
+layout: default
+nav_order: 10
+---
+
 # ESA Prayer Times — Reverse Engineering Findings
 
 **Target:** https://www.esa.gov.eg (الهيئة المصرية العامة للمساحة)

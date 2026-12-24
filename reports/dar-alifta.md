@@ -1,3 +1,9 @@
+---
+title: "Dar al-Ifta"
+layout: default
+nav_order: 6
+---
+
 # Dar al-Ifta al-Misriyyah and ESA: mirror, not second computation
 
 **A self-contained verdict. No prior reading required.**

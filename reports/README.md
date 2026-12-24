@@ -1,7 +1,15 @@
+---
+title: "The reports"
+layout: default
+nav_order: 2
+---
+
 # The reports
 
-Four reports, each answering a different question. Read them in this order, or
-jump to the one whose question is yours.
+Four reports plus two registry files. The reports each answer a different
+question — read them in this order, or jump to the one whose question is yours.
+The registry files are not reports: they are the two lookups you reach for once
+you know which report you care about. They are described at the end.
 
 Every report stands alone: no prior reading is assumed, and no report requires
 another to be understood. They differ in what they are *for*, and in how much of
@@ -154,7 +162,7 @@ then this report's headline number is not citable. Recorded as D-033.
 
 ---
 
-## What these four do not establish
+## What none of these six establish
 
 Stated once, centrally, so no reader has to assemble it:
 
@@ -176,9 +184,9 @@ Stated once, centrally, so no reader has to assemble it:
 
 ## Where the full evidence lives
 
-These four reports are the readable layer. Behind them:
+These six files are the readable layer. They rest on:
 
-- `reports/claims.md` — the ten claims the four reports rest on, each with its
+- `reports/claims.md` — the ten claims the reports rest on, each with its
   status, the number carrying it, the section it comes from, and the observation
   that would end it. Read this when you want the assertion, not the argument.
 - `reports/sources-registry.md` — the mirror of `sources/`: material we know of
@@ -194,7 +202,6 @@ These four reports are the readable layer. Behind them:
   `node scripts/rebuild_db.mjs --verify` prints `IDENTICAL`.
 
 *This index describes the reports as of 2026-12-24. `README.md` lists the same
-four reports in the same order, followed by the two registry files described
-above; `RESUME.md`'s shorter report list is the stale one where the two
-disagree. The registry files were added on 2026-12-24 and cite the reports
-rather than replacing them.*
+six files in the same order; `RESUME.md`'s shorter report list is the stale one
+where the two disagree. The registry files were added on 2026-12-24 and cite the
+reports rather than replacing them.*
