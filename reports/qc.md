@@ -489,3 +489,13 @@ committed files, and prints a per-sheet cell diff on drift. It fails the build o
 export still matches `observations.sha256`; if a harvest has changed the export the guard
 downgrades to a warning, because stale workbooks after a real harvest are expected rather than
 a contradiction.
+
+*2026-12-24 (same day, after the first CI run of the guard).* The guard's first
+run on the Linux runner failed with the digest still pinned and all six files
+rebuilding: the only differing cell in each workbook was the Read Me provenance
+line, which quoted the SQLite file's byte size — platform-dependent for the same
+rows (61,898,752 bytes on Windows, 60,522,496 on the runner). The byte count was
+removed from that line (row count and date span remain, computed from the rows),
+the six workbooks were rebuilt, and the checksum block on `downloads.md` was
+refreshed to the new bytes. No data-quality claim changed and the table above is
+unchanged.

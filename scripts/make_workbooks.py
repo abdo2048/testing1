@@ -692,12 +692,16 @@ def write_year(year):
     }
     facts = archive_facts()
     meta["limits"] = year_limits(year, rows, notes, names, facts)
-    db_bytes = os.path.getsize(DB)
     stamp = archive_stamp()
     meta["prov"] = [
         ("Built by", "scripts/make_workbooks.py (deterministic; reruns are byte-identical)"),
-        ("Archive", "data/esa.sqlite, %s bytes, %s rows, %s to %s" %
-         ("{:,}".format(db_bytes), "{:,}".format(facts["rows"]), facts["first"], facts["last"])),
+        # No file-size number here: SQLite's page allocation differs by build
+        # (61,898,752 bytes on the Windows build vs 60,522,496 on the Linux CI
+        # runner for the same 146,669 rows), so quoting it would break
+        # byte-reproducibility across platforms. Rows and the date span are
+        # content facts and do not move.
+        ("Archive", "data/esa.sqlite, %s rows, %s to %s" %
+         ("{:,}".format(facts["rows"]), facts["first"], facts["last"])),
         ("Archive last updated", stamp.strftime("%Y-%m-%d %H:%M UTC")),
         ("Defect sources", "%d self-contradicting rows re-derived from the export; 17-city 2023 "
                            "coordinate registry from data/city_era_breakpoints.md"

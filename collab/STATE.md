@@ -220,6 +220,17 @@ export still matches `observations.sha256` and a workbook differs; if a
 harvest has moved the export, downgrade to a warning so legitimate new data
 never reds the build.
 
+The first CI run of that guard (`verify` 51590702280, 2026-12-24) failed in the
+right way: the digest was PINNED and all six workbooks rebuilt, but every one
+differed in a single cell — the Read Me provenance line quoted the byte size of
+`data/esa.sqlite`, and SQLite gives a different file size for the same rows on
+Windows (61,898,752) and on the Linux runner (60,522,496). The byte count is not
+a measured fact about the archive and is now dropped from that line; the line
+still carries the row count and the date span, both computed from the rows. The
+workbooks were rebuilt and the checksum block on `downloads.md` refreshed again;
+the first CI run's cell diff is what caught the dependency, so the guard did its
+job before its own first green.
+
 ---
 
 ## What is genuinely open
