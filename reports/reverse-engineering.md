@@ -840,7 +840,7 @@ All scripts are Node 26 ESM, no external dependencies except `node:sqlite` (buil
 | When is the sun evaluated? | **At each prayer's own instant** — declination and equation of time, not at noon | Dhuhr unchanged at 94.65 % while every other prayer gains (§8.4) |
 | What Asr rule? | **Standard Shafi'i**, shadow = 1 × object + noon shadow | mean residual 1.8 s; 15 min error for the 1.5× rule (§10) |
 | What is Dhuhr? | **Solar noon**, no Jumu'ah adjustment | 28,470 values (2027 only), mean −0.0 min; Friday 0.004 vs 0.0 (§12.10) |
-| What coordinates? | **Real per-city survey points**, recoverable to ~2 km in longitude | §6.2, Appendix A |
+| What coordinates? | **Per-city real points**, recoverable to ~2 km in longitude; the offsets look like a geodetic control-point table but this is inferred from the data, not from an ESA document | §6.2, Appendix A |
 | What rounding? | **Nearest minute** | residual histogram (§9); 1975 source (§3) |
 | Any hidden margin? | **None.** The 1975 ±5-minute precaution is absent from every modern channel | 174/174 printed values, zero nonzero 5-min shifts (§11.2) |
 | Can it be reproduced? | **89.25 % exact, 99.82 % ±1 min** over the era sample; **87.88 / 99.80** with no free parameters | §8.5 |

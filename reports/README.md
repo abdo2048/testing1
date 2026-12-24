@@ -37,8 +37,9 @@ This is the central report. It inverts the archive: it recovers the angles
 (Fajr 19.5°, Isha 17.5°), the horizon (−0.833° physical, fitted −0.845°, flat and
 with **no** elevation term), the evaluation instant (each prayer's own instant,
 not noon), the Asr rule (standard Shafi'i, shadow = 1 × object + noon shadow),
-the coordinate set (real per-city survey points), and the rounding (nearest
-minute).
+the coordinate set (per-city points recoverable to ~2 km in longitude, offset
+from city centres in a pattern consistent with a survey control-point table),
+and the rounding (nearest minute).
 
 Its result, and the number everything else in this repository hangs from:
 

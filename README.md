@@ -31,7 +31,7 @@ individually explained. This event-instant model is the **canonical model**
 is kept only as the before-half of that comparison.
 
 The interesting part is what happens when you test that claim against sources
-the reconstruction never saw.
+outside the reconstruction fit.
 
 ---
 

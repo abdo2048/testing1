@@ -39,7 +39,7 @@ omitted three city-days, and there is no usable Hijri column.
 | Horizon | **−0.833°** physical (fitted −0.845°); flat, **no elevation term** |
 | Solar declination | evaluated at **each prayer's own instant**, not at noon |
 | Asr | **standard Shafi'i** — shadow 1 × object + noon shadow |
-| Coordinates | real per-city survey points, recoverable to ~2 km in longitude |
+| Coordinates | per-city points recoverable to ~2 km in longitude; their offsets from city centres point to a survey control-point table (inferred, not documented) |
 | Rounding | nearest minute |
 | Hidden margin | **none** — the 1975 ±5-minute precaution is absent from every modern channel |
 
@@ -47,7 +47,7 @@ Reproduction, on the harvested 2022–2026 era sample:
 
 **89.25 % exact · 99.82 % within ±1 minute** (116,149 rows / 696,894 values).
 
-## Result 2 — the method survives a year it never saw
+## Result 2 — the method survives a year outside the fit
 
 The 2027 calendar is real harvested output, not a prediction. Scored as a
 hold-out, on the clean 75-city subset (164,250 values):
