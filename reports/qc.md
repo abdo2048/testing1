@@ -461,3 +461,10 @@ it is quoted against has moved.
 For the record, since it is the kind of number that gets quoted out of context: the 2027 Dhuhr
 check in §7 covers 28,470 values, and the invariant scan covers the full 146,669. Neither is a
 sample.
+
+*2026-12-24 — no data-quality claim in this report changed, and the table above is unchanged.*
+Two registry files were added beside the reports: `claims.md`, which states what the project
+asserts and what would falsify it, and `sources-registry.md`, which lists the outside material
+that was examined and deliberately not incorporated. Neither carries a number this report is
+responsible for. Recorded here because the absence of a §11 entry is itself information: this
+report was not touched on 2026-12-24, so nothing in it is being revised.

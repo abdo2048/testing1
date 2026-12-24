@@ -2,7 +2,7 @@
 
 Updated only by the judge. If this file is stale, say so in a card.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 ---
 
@@ -99,6 +99,27 @@ in the opposite order, which let a reader meet 80.24 % before 89.25 % and take
 the superseded number for the current one. v1 keeps its row and its label: it is
 a documented contrast, not a retraction (D-025), and every decision resting on
 it still stands.
+
+## What changed, 2026-12-24
+
+No number moved. Two registry files were added to `reports/`, and nothing else in
+the record was re-derived: `reports/claims.md` states the ten claims the project
+rests on, each with a status, the number carrying it, its `FINDINGS.md` section
+and a falsifier; `reports/sources-registry.md` mirrors `sources/` and records the
+seven geographic sources and two commercial geocoders that were examined and
+**not** incorporated, with what each must not be cited for.
+
+They exist because the four reports answer "what is the method" and `FINDINGS.md`
+answers "what was tried", but nothing answered "what is asserted, and what would
+end it". That was a gap a stranger could fall into: the reports name their limits
+in prose, and prose limits get skipped.
+
+Both files are in the reading order (`README.md` steps 5 and 6, before
+`FINDINGS.md`) and are cited from `reports/README.md`. The canonical row in this
+file is untouched: v2.1 **89.249 / 99.821** (96.926 / 99.998 held out), v1
+**80.240 / 99.667**, last decision D-033.
+
+---
 
 ## What is genuinely open
 
