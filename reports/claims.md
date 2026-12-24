@@ -2,6 +2,7 @@
 title: "The ten claims"
 layout: default
 nav_order: 7
+permalink: /reports/claims/
 ---
 
 # `claims.md` — the ten things this project asserts, and what would prove them wrong

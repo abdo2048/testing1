@@ -2,6 +2,7 @@
 title: "Executive summary"
 layout: default
 nav_order: 3
+permalink: /reports/executive-summary/
 ---
 
 # Executive summary

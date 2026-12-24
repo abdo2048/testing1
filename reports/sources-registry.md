@@ -2,6 +2,7 @@
 title: "Sources registry"
 layout: default
 nav_order: 8
+permalink: /reports/sources-registry/
 ---
 
 # `sources-registry.md` — everything outside the repository, and whether it is used

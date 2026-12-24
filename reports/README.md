@@ -2,6 +2,7 @@
 title: "The reports"
 layout: default
 nav_order: 2
+permalink: /reports/
 ---
 
 # The reports

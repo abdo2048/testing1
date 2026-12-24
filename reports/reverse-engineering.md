@@ -2,6 +2,7 @@
 title: "How ESA computes the prayer times"
 layout: default
 nav_order: 4
+permalink: /reports/reverse-engineering/
 ---
 
 # How ESA computes the prayer times — recovered from 696,894 scored published values

@@ -2,6 +2,7 @@
 title: "Dar al-Ifta"
 layout: default
 nav_order: 6
+permalink: /reports/dar-alifta/
 ---
 
 # Dar al-Ifta al-Misriyyah and ESA: mirror, not second computation

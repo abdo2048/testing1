@@ -2,6 +2,7 @@
 title: "Data quality"
 layout: default
 nav_order: 5
+permalink: /reports/qc/
 ---
 
 # Data-quality report — the ESA prayer-time archive
