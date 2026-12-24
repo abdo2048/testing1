@@ -95,16 +95,18 @@ jobs:
             exit 1
           fi
 
-      # data/workbooks/*.xlsx ship to readers and are quoted byte-for-byte on
-      # downloads.md, so they must stay reproducible from the archive. The
-      # rebuild is deterministic (openpyxl's timestamps are pinned to the
-      # archive's own last-write instant after save), hence byte equality is
-      # a fair bar. Failure policy: if the export is still the one
-      # observations.sha256 pins and the workbooks differ, the tree is
-      # inconsistent — fail. If a harvest moved the export, the workbooks are
-      # merely stale and the failure downgrades to a warning until they are
-      # regenerated.
-      - name: the workbooks still rebuild byte-identically
+      # data/workbooks/*.xlsx ship to readers, so they must stay reproducible
+      # from the archive. The rebuild is deterministic within a platform
+      # (openpyxl's timestamps are pinned to the archive's own last-write
+      # instant after save, and zip entries carry a fixed 1980-01-01 stamp).
+      # Different zlib builds can still compress the same XML into different
+      # deflate streams, so the guard compares every uncompressed zip part
+      # exactly and only treats differing parts or cells as drift. Failure
+      # policy: if the export is still the one observations.sha256 pins and
+      # the workbooks differ, the tree is inconsistent — fail. If a harvest
+      # moved the export, the workbooks are merely stale and the failure
+      # downgrades to a warning until they are regenerated.
+      - name: the workbooks still rebuild from the archive
         run: |
           set -uo pipefail
           python scripts/check_workbooks.py | tee /tmp/workbooks.txt

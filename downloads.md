@@ -26,8 +26,10 @@ so the links below point at the files in the repository.
 One file per calendar year, generated from the archive on **2026-12-24** by
 `scripts/make_workbooks.py`. They are generated artefacts: nothing in them was
 typed by hand and nothing in them is adjusted, so regenerating from the same
-database reproduces the same file, byte for byte. A check in CI rebuilds all
-six and fails if a single byte differs while the export is unchanged.
+database on the same platform reproduces the same file, byte for byte. A check
+in CI rebuilds all six and fails if any cell, style or note differs while the
+export is unchanged; if the host's zlib merely compresses the identical XML
+into different container bytes, the check says so and passes.
 
 | Year | File | Rows | Cities | Rows carrying a note |
 |---|---|---|---|---|
@@ -149,9 +151,9 @@ python scripts/make_workbooks.py --all          # all six
 Requires Python 3.11 and openpyxl 3.1.5. The generator reads the database and
 writes the workbooks; it never writes to the archive. To check the committed
 files without touching the tree, run `python scripts/check_workbooks.py`: it
-rebuilds all six into a scratch directory, compares them byte for byte with the
-files above, and prints a cell-level diff if anything moved. That is the same
-check the repository's `verify` workflow runs.
+rebuilds all six into a scratch directory, compares them with the files above,
+and prints a part- or cell-level diff if anything moved. That is the same check
+the repository's `verify` workflow runs.
 
 ---
 

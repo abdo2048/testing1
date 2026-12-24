@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Guard: the committed workbooks are byte-identical to a fresh rebuild.
+"""Guard: the committed workbooks match a fresh rebuild from the archive.
 
 CI has already rebuilt data/esa.sqlite from the committed export, so this
-script rebuilds all six workbooks into a scratch directory and compares the
-bytes with data/workbooks/*.xlsx. Exit 0 when all six match, 1 when any
-drifts (and a per-sheet, per-cell diff is printed so the cause is visible).
+script rebuilds all six workbooks into a scratch directory and compares them
+with data/workbooks/*.xlsx. Exit 0 when all six match, 1 when any drifts (and a
+per-part, per-cell diff is printed so the cause is visible).
+
+Comparison is two-level. Identical file bytes are the first pass. If the bytes
+differ, every uncompressed zip part (sheet XML, styles, notes, docProps) is
+compared exactly: two builds of the same database with different zlib builds
+can compress the same XML into different deflate streams, and that is a
+container difference, not a content difference. A rebuild passes when all
+uncompressed parts are identical; it drifts when any part or cell differs.
 
 Policy (decided 2026-12-24, option B): the failure only stands when the
 archive the rebuild read is still the pinned one. data/export/
@@ -19,7 +26,7 @@ warning. This script reports which case it is on its first line and via
   python scripts/check_workbooks.py
   python scripts/check_workbooks.py --print-export-state
 """
-import argparse, hashlib, json, os, shutil, sqlite3, sys, tempfile
+import argparse, hashlib, json, os, shutil, sqlite3, sys, tempfile, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -66,6 +73,16 @@ def export_is_pinned():
     """True when the archive on disk is the one observations.sha256 names."""
     want = open(EXPORT_SHA, encoding="ascii").read().strip().split()[0].lower()
     return archive_digest() == want
+
+
+def zip_parts(path):
+    """Map each zip entry to (sha256 of its uncompressed bytes, size)."""
+    out = {}
+    with zipfile.ZipFile(path) as z:
+        for info in z.infolist():
+            blob = z.read(info.filename)
+            out[info.filename] = (hashlib.sha256(blob).hexdigest(), len(blob))
+    return out
 
 
 def cell_diffs(a_path, b_path, limit=MAX_CELL_DIFFS):
@@ -148,13 +165,24 @@ def main():
             if hg == hw:
                 print("%d  MATCH    %s" % (y, hg[:16]))
                 continue
+            pa, pb = zip_parts(want), zip_parts(got)
+            names = sorted(set(pa) | set(pb))
+            part_bad = [n for n in names if pa.get(n, (None,))[0] != pb.get(n, (None,))[0]]
+            if not part_bad:
+                print("%d  SAME CONTENT  committed=%s rebuilt=%s (zlib builds compress the same parts differently)"
+                      % (y, hw[:16], hg[:16]))
+                continue
             bad.append(y)
             print("%d  DRIFT    committed=%s rebuilt=%s" % (y, hw[:16], hg[:16]))
+            for n in part_bad:
+                print("    part %s  committed=%s  rebuilt=%s"
+                      % (n, (pa.get(n) or ("absent",))[0][:12],
+                         (pb.get(n) or ("absent",))[0][:12]))
             for sheet, coord, old, new in cell_diffs(want, got):
                 print("    [%s] %s  committed=%r  rebuilt=%r" % (sheet, coord, old, new))
 
         if not bad:
-            print("WORKBOOKS OK — all six rebuild byte-identically")
+            print("WORKBOOKS OK — all six rebuild with identical content")
             return 0
         print("WORKBOOKS DRIFT — %d of %d differ: %s"
               % (len(bad), len(YEARS), ", ".join(str(y) for y in bad)))

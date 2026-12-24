@@ -231,6 +231,18 @@ workbooks were rebuilt and the checksum block on `downloads.md` refreshed again;
 the first CI run's cell diff is what caught the dependency, so the guard did its
 job before its own first green.
 
+A second CI run (`verify` 51597281164, commit `2341108`) showed the next layer:
+with the byte-size cell gone, every cell and every uncompressed zip part was
+identical, yet all six files still differed in bytes — the Linux runner's zlib
+build compresses the same XML into different deflate streams than Windows zlib
+does. Byte equality across platforms is not a property of the content. The guard
+now compares two levels: identical file bytes first, and if those differ, every
+uncompressed zip part (sheet XML, styles, notes, docProps) exactly; a rebuild
+passes when all parts are identical and fails only on a differing part or cell.
+The Downloads page wording was corrected to say byte-identical on the same
+platform and content-identical everywhere; the same six workbook files and
+checksums are unchanged.
+
 ---
 
 ## What is genuinely open

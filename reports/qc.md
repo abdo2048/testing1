@@ -498,4 +498,12 @@ rows (61,898,752 bytes on Windows, 60,522,496 on the runner). The byte count was
 removed from that line (row count and date span remain, computed from the rows),
 the six workbooks were rebuilt, and the checksum block on `downloads.md` was
 refreshed to the new bytes. No data-quality claim changed and the table above is
-unchanged.
+unchanged. A second CI run then showed the remaining byte difference was entirely
+in the compressed container: with the byte-size cell gone, the guard's cell diff
+was empty and every uncompressed zip part was identical, while the file bytes
+still differed because the Linux runner's zlib compresses the same XML
+differently from Windows zlib. The guard now passes a rebuild when all
+uncompressed parts are identical and fails only on a differing part or cell;
+the Downloads page wording was narrowed accordingly (byte-identical on the same
+platform, content-identical across platforms). Workbook content and checksums
+did not change.
