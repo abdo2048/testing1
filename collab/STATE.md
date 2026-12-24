@@ -157,6 +157,44 @@ honest: the defect it documents is part of why the record looks the way it does.
 The numbers this file carries still match, and nothing in the claims or sources
 registries changed in this batch.
 
+## What changed, 2026-12-24 (later again: the annual workbooks)
+
+No number moved: the archive is unchanged and every figure above still stands.
+Six Excel workbooks were generated from `data/esa.sqlite` and committed to
+`data/workbooks/` — `2022.xlsx` through `2027.xlsx` — so that a reader who wants
+"the prayer times" as a file rather than as a paragraph has one per calendar
+year.
+
+Each workbook has four sheets: `Prayer Times` (one row per city-day, six real
+Excel time values under a `h:mm AM/PM` number format, no display-only text
+columns), `Notes` (what must not be misread, plus one row per affected window),
+`Locations` (city key, Arabic name, English name, day count) and `Read Me`
+(per-year coverage, the roster churn, the caveats for that year specifically).
+Notes are colour-filled, and every filled row is named in `Notes`: 2023 carries
+42 note rows and 3,877 filled rows, 2024 carries 5 and 5. 2022, 2025, 2026 and
+2027 carry none.
+
+The per-year row counts are 2,783 / 29,565 / 28,914 / 28,469 / 28,468 / 28,470
+over 79 / 81 / 79 / 78 / 78 / 78 cities, summing to the 146,669 city-days the
+archive holds. 2022 is a genuine partial year at source — 76 of its 79 cities
+hold only 31 January days — and says so in its Read Me rather than passing as
+complete.
+
+The English city names come from `data/city_names_en.json`, 82 entries validated
+against the 82 archive `city_key`s; the Arabic name stays authoritative and the
+English column exists only so the file is readable to someone who does not read
+Arabic. The generator is `scripts/make_workbooks.py` (Python 3.11 + openpyxl),
+deterministic from the archive, and the workbooks are generated artefacts, never
+hand-edited: regenerating from the same database reproduces the same cells.
+
+One thing a reader must be told rather than left to assume: 2027 is forward
+harvest, not untouched forecast. It appears in a workbook exactly as the Authority
+publishes it, but the method was selected once against it (D-030), so the workbook
+is not an independent test of the method. The next untouched calendar is 2028.
+
+The Downloads page on the site, which lists these files with their checksums, is
+the remaining step of this batch.
+
 ---
 
 ## What is genuinely open

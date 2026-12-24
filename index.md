@@ -86,6 +86,11 @@ node scripts/rebuild_db.mjs --verify     # prints IDENTICAL
 Every number on these pages is re-derivable from that export. The repository is
 at [github.com/abdo2048/testing1](https://github.com/abdo2048/testing1).
 
-*This site publishes the reports and `FINDINGS.md`. The collaboration workspace,
-the raw harvest cache, and the scripts that produced them stay in the repository,
-where they are citable but not browsable.*
+If you would rather have the times as files than as an argument, **[the downloads
+page](downloads/)** carries six annual Excel workbooks — 2022 through 2027, one
+row per city-day, the Authority's own values with its known errors marked rather
+than smoothed away — alongside the gzipped CSV export they were generated from.
+
+*This site publishes the reports, `FINDINGS.md` and the downloads index. The
+collaboration workspace, the raw harvest cache, and the scripts that produced
+them stay in the repository, where they are citable but not browsable.*
