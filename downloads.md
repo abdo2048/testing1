@@ -26,7 +26,8 @@ so the links below point at the files in the repository.
 One file per calendar year, generated from the archive on **2026-12-24** by
 `scripts/make_workbooks.py`. They are generated artefacts: nothing in them was
 typed by hand and nothing in them is adjusted, so regenerating from the same
-database reproduces the same cells.
+database reproduces the same file, byte for byte. A check in CI rebuilds all
+six and fails if a single byte differs while the export is unchanged.
 
 | Year | File | Rows | Cities | Rows carrying a note |
 |---|---|---|---|---|
@@ -108,12 +109,12 @@ SHA-256 of each workbook as committed. If a file you download does not match the
 hash for its year, it is not the file this site describes.
 
 ```
-2022.xlsx   AA7448DE836C8EEB56E2885AE5980668C5D3763B949A09A4AECE8CFA2B78F9AA
-2023.xlsx   F8569383505D60C9C6AA0217DBCA9727FC669AF9BAB9B6B08B9A1F597B221F81
-2024.xlsx   4B212CF05B1D79EFFFA68AAE60AA9BB41D7B35D2666579CE224EED74F31CC951
-2025.xlsx   E03A61A9B37ACA2445583A408A093E8D45EBC94B5ADA6AF886B931667AA3A39E
-2026.xlsx   EB43354ADA03272474F8A74DD570A0161CDEF3BC23BAF51806EDA4F3DF1D11EE
-2027.xlsx   AAF3B823DAD0ECEC94F648CDEC667B9E72575BB56E9580AE4692C64F19E58506
+2022.xlsx   C86FBFDF7E114ABA634BCE0AF24ABA6857A240CDBD8DB34EDD9F1BE176E540A6
+2023.xlsx   1B9F0DA32855D64FD827FC39473F42C7371CB0B0FD28282C3B5C6747BD1B7DDB
+2024.xlsx   F3220153B9DFB69E8C5A3C1D5AD131B28F8A27FCFDF1ADC47BA3BA9A875C0AC5
+2025.xlsx   119F3B47B97D56CA8381F167A8AF8740059D45F2C99D1E44DBE05F150A6CB1E2
+2026.xlsx   2F3A9D6983BE3856ADE3F414E2403746FAC616594F8B0522149BF7CD84D747B9
+2027.xlsx   99540E96B2CF6CE71FD43BFEABC987FFC3E2D6CCF295A8953DAE2DBA3908D4B1
 ```
 
 On Windows: `Get-FileHash 2023.xlsx -Algorithm SHA256`. On macOS or Linux:
@@ -146,7 +147,11 @@ python scripts/make_workbooks.py --all          # all six
 ```
 
 Requires Python 3.11 and openpyxl 3.1.5. The generator reads the database and
-writes the workbooks; it never writes to the archive.
+writes the workbooks; it never writes to the archive. To check the committed
+files without touching the tree, run `python scripts/check_workbooks.py`: it
+rebuilds all six into a scratch directory, compares them byte for byte with the
+files above, and prints a cell-level diff if anything moved. That is the same
+check the repository's `verify` workflow runs.
 
 ---
 

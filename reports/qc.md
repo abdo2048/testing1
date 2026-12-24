@@ -475,3 +475,17 @@ asserts and what would falsify it, and `sources-registry.md`, which lists the ou
 that was examined and deliberately not incorporated. Neither carries a number this report is
 responsible for. Recorded here because the absence of a §11 entry is itself information: this
 report was not touched on 2026-12-24, so nothing in it is being revised.
+
+*2026-12-24 (later the same day) — workbook reproducibility and its CI guard.* No data-quality
+claim changed and the table above is unchanged. The six Excel workbooks in `data/workbooks/`
+were found to drift byte-wise between identical rebuilds, solely because openpyxl 3.1.5 stamps
+`dcterms:modified` in `docProps/core.xml` with the build clock (and zip entries carry local
+timestamps). Both are now pinned after save — the timestamp to the archive's own last-write
+instant, the zip entries to a fixed 1980-01-01 stamp — and two full six-year rebuilds produced
+six identical sha256s (0 of 6 differing). The checksum block on `downloads.md` was refreshed
+to those bytes. A new guard, `scripts/check_workbooks.py`, runs in the `verify` workflow:
+it rebuilds all six workbooks into a scratch directory, compares them byte for byte with the
+committed files, and prints a per-sheet cell diff on drift. It fails the build only when the
+export still matches `observations.sha256`; if a harvest has changed the export the guard
+downgrades to a warning, because stale workbooks after a real harvest are expected rather than
+a contradiction.

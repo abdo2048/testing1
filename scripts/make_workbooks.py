@@ -12,7 +12,7 @@ data/city_era_breakpoints.md, never from prose memory.
 
 Output: data/workbooks/<year>.xlsx
 """
-import argparse, csv, datetime, gzip, json, os, sqlite3, sys
+import argparse, csv, datetime, gzip, json, os, re, sqlite3, sys, zipfile
 from collections import OrderedDict
 
 try:
@@ -65,9 +65,133 @@ def mins(s):
     return None if t is None else t.hour * 60 + t.minute
 
 
+def archive_stamp():
+    """The instant the archive was last written to, as a datetime.
+
+    Read from the newest `runs.finished_at` rather than the wall clock, so
+    rebuilding an unchanged archive yields byte-identical files. Pinned into
+    docProps/core.xml, which is otherwise stamped with the build time and makes
+    every regeneration hash differently.
+    """
+    con = sqlite3.connect(DB)
+    try:
+        row = con.execute("select max(finished_at) from runs").fetchone()
+    finally:
+        con.close()
+    if not row or not row[0]:
+        sys.exit("runs table is empty; cannot stamp the workbooks")
+    # e.g. '2026-12-17T22:37:56.261Z' -> aware UTC datetime
+    return datetime.datetime.strptime(row[0], "%Y-%m-%dT%H:%M:%S.%fZ").replace(
+        tzinfo=datetime.timezone.utc)
+
+
+def pin_modified(path, stamp):
+    """Rewrite the saved .xlsx so it is byte-identical on every rerun.
+
+    Two separate things drift without this. openpyxl stamps the build clock into
+    docProps/core.xml's dcterms:modified and ignores wb.properties.modified, so
+    that text must be replaced after save. The zip container itself is also
+    written with local-clock entry timestamps, so every entry is re-emitted with
+    a fixed 1980-01-01 stamp and a fixed attribute set. The part order openpyxl
+    wrote is preserved, so the only thing that ever changes between two builds of
+    the same archive is a real content change.
+    """
+    want = stamp.strftime("%Y-%m-%dT%H:%M:%SZ").encode("ascii")
+    pattern = re.compile(rb"(<dcterms:modified\b[^>]*>)[^<]*(</dcterms:modified>)")
+
+    with zipfile.ZipFile(path) as src:
+        parts = [(i.filename, src.read(i.filename)) for i in src.infolist()]
+
+    tmp = path + ".tmp"
+    seen = False
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for name, blob in parts:
+            if name == "docProps/core.xml":
+                fixed, n = pattern.subn(lambda m: m.group(1) + want + m.group(2), blob)
+                if n != 1:
+                    sys.exit("docProps/core.xml: expected exactly one dcterms:modified, found %d" % n)
+                seen = True
+                blob = fixed
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            dst.writestr(info, blob)
+    if not seen:
+        sys.exit("docProps/core.xml missing from %s" % path)
+    os.replace(tmp, path)
+
+
 def load_names():
     doc = json.load(open(NAMES, encoding="utf-8"))
     return doc["names"]
+
+
+def classify(v):
+    """The six self-consistency predicates, in exactly one place.
+
+    Both the Notes sheet and the Read Me provenance count call this, so the two
+    can never disagree about which rows are defective. `v` maps each of TIMES to
+    an integer minute-of-day or None.
+
+    Returns (failing_predicates, detail). `detail["NOON"]` carries the signed
+    gap between the printed Dhuhr and the sunrise/maghrib midpoint; every other
+    predicate needs no number beyond the printed values themselves.
+    """
+    if any(v[k] is None for k in TIMES):
+        return ["UNPARSEABLE"], {}
+    f, s, d, a, m, i = (v[k] for k in TIMES)
+    bad, detail = [], {}
+    if not (f < s < d and d < a < m and m < i):
+        bad.append("ORDER")
+    mid = (s + m) / 2.0
+    if abs(d - mid) > 2:
+        bad.append("NOON")
+        detail["NOON"] = (-1 if d < mid else 1) * abs(d - mid)
+    if not (510 <= m - s <= 930):
+        bad.append("DAYLEN")
+    if not (s - f >= 45 and i - m >= 45):
+        bad.append("TWILIGHT")
+    if i - f > 19 * 60:
+        bad.append("SPAN")
+    if not (d < a <= m):
+        bad.append("ASR")
+    return bad, detail
+
+
+_FACTS = None
+
+
+def archive_facts():
+    """Archive-wide totals for the provenance block, measured not remembered.
+
+    Computed from the committed export so the workbook describes the data it was
+    actually built from. Cached: --all builds six workbooks from one scan.
+    """
+    global _FACTS
+    if _FACTS is not None:
+        return _FACTS
+    nrows = 0
+    first = last = None
+    cities = set()
+    by_year = {}
+    with gzip.open(EXPORT, "rt", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["provider"] != "esa_daily":
+                continue
+            d = r["date"]
+            nrows += 1
+            cities.add(r["city_key"])
+            if first is None or d < first:
+                first = d
+            if last is None or d > last:
+                last = d
+            year = int(d[:4])
+            by_year.setdefault(year, 0)
+            if classify({k: mins(r[k]) for k in TIMES})[0]:
+                by_year[year] += 1
+    _FACTS = {"rows": nrows, "cities": len(cities), "first": first, "last": last,
+              "defect_rows": sum(by_year.values()), "by_year": by_year}
+    return _FACTS
 
 
 def load_invariants():
@@ -81,28 +205,7 @@ def load_invariants():
         for r in csv.DictReader(fh):
             if r["provider"] != "esa_daily":
                 continue
-            v = {k: mins(r[k]) for k in TIMES}
-            if any(x is None for x in v.values()):
-                fails.append({"date": r["date"], "city": r["city_key"],
-                              "fails": ["UNPARSEABLE"], "detail": {},
-                              "values": {k: r[k] for k in TIMES}})
-                continue
-            f, s, d, a, m, i = (v[k] for k in TIMES)
-            bad, detail = [], {}
-            if not (f < s < d and d < a < m and m < i):
-                bad.append("ORDER")
-            mid = (s + m) / 2.0
-            if abs(d - mid) > 2:
-                bad.append("NOON")
-                detail["NOON"] = (-1 if d < mid else 1) * abs(d - mid)
-            if not (510 <= m - s <= 930):
-                bad.append("DAYLEN")
-            if not (s - f >= 45 and i - m >= 45):
-                bad.append("TWILIGHT")
-            if i - f > 19 * 60:
-                bad.append("SPAN")
-            if not (d < a <= m):
-                bad.append("ASR")
+            bad, detail = classify({k: mins(r[k]) for k in TIMES})
             if bad:
                 fails.append({"date": r["date"], "city": r["city_key"],
                               "fails": bad, "detail": detail,
@@ -498,7 +601,7 @@ def _and_list(items):
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def year_limits(year, rows, notes, names):
+def year_limits(year, rows, notes, names, facts):
     lim = []
     n_all = len(names)
     roster = roster_report(year, rows, names)
@@ -587,15 +690,18 @@ def write_year(year):
         "nrows": len(rows),
         "ncities": len(locs),
     }
-    meta["limits"] = year_limits(year, rows, notes, names)
+    facts = archive_facts()
+    meta["limits"] = year_limits(year, rows, notes, names, facts)
     db_bytes = os.path.getsize(DB)
+    stamp = archive_stamp()
     meta["prov"] = [
         ("Built by", "scripts/make_workbooks.py (deterministic; reruns are byte-identical)"),
-        ("Archive", "data/esa.sqlite, %s bytes, 146,669 rows, 2022-01-01 to 2027-12-31" %
-         "{:,}".format(db_bytes)),
-        ("Generated", datetime.date.today().isoformat()),
-        ("Defect sources", "31 self-contradicting rows re-derived from the export; 17-city 2023 "
-                           "coordinate registry from data/city_era_breakpoints.md"),
+        ("Archive", "data/esa.sqlite, %s bytes, %s rows, %s to %s" %
+         ("{:,}".format(db_bytes), "{:,}".format(facts["rows"]), facts["first"], facts["last"])),
+        ("Archive last updated", stamp.strftime("%Y-%m-%d %H:%M UTC")),
+        ("Defect sources", "%d self-contradicting rows re-derived from the export; 17-city 2023 "
+                           "coordinate registry from data/city_era_breakpoints.md"
+                           % facts["defect_rows"]),
         ("Reconstruction", "The method behind these times is recovered and scored in the project's "
                            "reports; nothing here depends on it. These cells are the Authority's output."),
     ]
@@ -607,9 +713,20 @@ def write_year(year):
     build_notes(wb.create_sheet("Notes"), notes)
     build_locations(wb.create_sheet("Locations"), locs)
 
+    # Pin every docProps timestamp to the archive's own last-write instant.
+    # openpyxl would otherwise stamp the build clock into app.xml, making
+    # byte-identical reruns impossible and hiding real content changes behind
+    # hash noise. core.xml's dcterms:modified cannot be set this way (openpyxl
+    # overwrites it at save time), so it is pinned by pin_modified() below.
+    wb.properties.created = stamp.replace(tzinfo=None)
+    wb.properties.creator = "ESA prayer-time archive"
+    wb.properties.lastModifiedBy = "ESA prayer-time archive"
+    wb.properties.title = "Egyptian General Authority of Survey — prayer times, %d" % year
+
     os.makedirs(OUTDIR, exist_ok=True)
     path = os.path.join(OUTDIR, "%d.xlsx" % year)
     wb.save(path)
+    pin_modified(path, stamp)
     print("%d  rows=%d  cities=%d  notes=%d  -> %s"
           % (year, len(rows), len(locs), len(notes), path))
 

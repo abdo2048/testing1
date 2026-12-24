@@ -195,6 +195,31 @@ is not an independent test of the method. The next untouched calendar is 2028.
 The Downloads page on the site, which lists these files with their checksums, is
 the remaining step of this batch.
 
+## What changed, 2026-12-24 (later again: byte-reproducible workbooks and the guard)
+
+No number, cell, note or fill changed — the archive is untouched and the
+workbook content is exactly what the previous block described. What changed is
+the bytes: the six committed workbooks were regenerated through the fixed
+generator so that a rerun now produces byte-identical files.
+
+Two channels were drifting between builds and both are now pinned. openpyxl
+3.1.5 writes the wall clock into `docProps/core.xml`'s `dcterms:modified` and
+ignores `wb.properties.modified`, so `pin_modified()` rewrites that element
+after save to the archive's own last-write instant (2026-12-17 22:37 UTC); it
+also re-emits every zip entry with a fixed 1980-01-01 timestamp and attribute
+set, so the container cannot drift either. The determinism probe (two full
+six-year builds into separate directories) then reported 0 of 6 differing;
+those six sha256s are the new checksum block on the Downloads page. Before
+the fix the probe showed all 6 differing, solely in `dcterms:modified`.
+
+CI now guards the promise: `verify.yml` sets up Python 3.11 and openpyxl
+3.1.5 and runs `scripts/check_workbooks.py`, which rebuilds all six into a
+scratch directory, compares bytes with `data/workbooks/`, and prints a
+per-sheet, per-cell diff if anything moved. Policy (option B): fail when the
+export still matches `observations.sha256` and a workbook differs; if a
+harvest has moved the export, downgrade to a warning so legitimate new data
+never reds the build.
+
 ---
 
 ## What is genuinely open

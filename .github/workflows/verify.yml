@@ -59,6 +59,14 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      # The workbook guard is Python (openpyxl), same writer as the generator.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: install openpyxl (the workbook writer)
+        run: pip install --quiet 'openpyxl==3.1.5'
+
       - name: node version is new enough for node:sqlite
         run: |
           node -e '
@@ -86,6 +94,29 @@ jobs:
             echo "::error::the committed export is stale — run node scripts/sync_db_export.mjs and commit data/export/"
             exit 1
           fi
+
+      # data/workbooks/*.xlsx ship to readers and are quoted byte-for-byte on
+      # downloads.md, so they must stay reproducible from the archive. The
+      # rebuild is deterministic (openpyxl's timestamps are pinned to the
+      # archive's own last-write instant after save), hence byte equality is
+      # a fair bar. Failure policy: if the export is still the one
+      # observations.sha256 pins and the workbooks differ, the tree is
+      # inconsistent — fail. If a harvest moved the export, the workbooks are
+      # merely stale and the failure downgrades to a warning until they are
+      # regenerated.
+      - name: the workbooks still rebuild byte-identically
+        run: |
+          set -uo pipefail
+          python scripts/check_workbooks.py | tee /tmp/workbooks.txt
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" = 0 ]; then exit 0; fi
+          state=$(python scripts/check_workbooks.py --print-export-state)
+          if [ "$state" = "CHANGED" ]; then
+            echo "::warning::the workbooks differ, but the export changed since they were built — run python scripts/make_workbooks.py --all and commit data/workbooks/"
+            exit 0
+          fi
+          echo "::error::the committed workbooks are not what the archive rebuilds — run python scripts/make_workbooks.py --all and commit data/workbooks/"
+          exit 1
 
       - name: the model still prints the recorded numbers
         run: |
