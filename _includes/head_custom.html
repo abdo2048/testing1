@@ -1,16 +1,7 @@
 {% assign page_lang = page.lang | default: site.lang | default: "en" %}
 {% assign page_direction = page.direction | default: "ltr" %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="page-language" content="{{ page_lang }}">
-<meta name="page-direction" content="{{ page_direction }}">
 <script>
-(function () {
-  var root = document.documentElement;
-  var language = document.querySelector('meta[name="page-language"]');
-  var direction = document.querySelector('meta[name="page-direction"]');
-  if (language && language.content) root.setAttribute("lang", language.content);
-  if (direction && direction.content) root.setAttribute("dir", direction.content);
-})();
+  // Set language and reading direction before the document body is rendered.
+  document.documentElement.setAttribute("lang", {{ page_lang | jsonify }});
+  document.documentElement.setAttribute("dir", {{ page_direction | jsonify }});
 </script>

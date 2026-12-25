@@ -5,6 +5,8 @@ nav_order: 4
 permalink: /reports/reverse-engineering/
 lang: en
 direction: ltr
+translation_url: /ar/reports/reverse-engineering/
+translation_status: pending
 ---
 
 # How ESA computes the prayer times — recovered from 696,894 scored published values

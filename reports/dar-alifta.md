@@ -3,6 +3,10 @@ title: "Dar al-Ifta"
 layout: default
 nav_order: 6
 permalink: /reports/dar-alifta/
+lang: en
+direction: ltr
+translation_url: /ar/reports/dar-alifta/
+translation_status: pending
 ---
 
 # Dar al-Ifta al-Misriyyah and ESA: mirror, not second computation

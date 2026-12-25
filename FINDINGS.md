@@ -3,6 +3,10 @@ title: "Full evidence trail"
 layout: default
 nav_order: 10
 permalink: /findings/
+lang: en
+direction: ltr
+translation_url: /ar/findings/
+translation_status: pending
 ---
 
 # ESA Prayer Times — Reverse Engineering Findings

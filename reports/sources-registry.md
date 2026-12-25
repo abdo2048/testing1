@@ -5,6 +5,8 @@ nav_order: 8
 permalink: /reports/sources-registry/
 lang: en
 direction: ltr
+translation_url: /ar/reports/sources-registry/
+translation_status: pending
 ---
 
 # `sources-registry.md` — everything outside the repository, and whether it is used

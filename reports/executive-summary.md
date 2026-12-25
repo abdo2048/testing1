@@ -5,6 +5,8 @@ nav_order: 3
 permalink: /reports/executive-summary/
 lang: en
 direction: ltr
+translation_url: /ar/reports/executive-summary/
+translation_status: pending
 ---
 
 # Executive summary

@@ -5,6 +5,8 @@ nav_order: 2
 permalink: /reports/
 lang: en
 direction: ltr
+translation_url: /ar/reports/
+translation_status: pending
 ---
 
 # The reports

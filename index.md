@@ -8,6 +8,8 @@ description: >-
   publishes, recovered from its own calendar and proved against it.
 lang: en
 direction: ltr
+translation_url: /ar/
+translation_status: pending
 ---
 
 # Reading the ESA prayer-time archive
