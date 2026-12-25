@@ -1,0 +1,29 @@
+{% assign current_lang = page.lang | default: site.lang | default: "en" %}
+{% if current_lang == "ar" %}
+  {% assign switch_target = page.translation_url | default: "/" %}
+  <nav class="language-switcher" aria-label="Language">
+    <a href="{{ switch_target | relative_url }}" lang="en" hreflang="en">English</a>
+  </nav>
+{% else %}
+  {% assign switch_target = page.translation_url | default: "/ar/" %}
+  <nav class="language-switcher" aria-label="Language">
+    <a href="{{ switch_target | relative_url }}" lang="ar" hreflang="ar">العربية
+      {% unless page.translation_status == "translated" %}
+        <span class="language-switcher__status">
+          {% case page.translation_status %}
+            {% when "in_progress" %}جارٍ العمل
+            {% when "review" %}قيد المراجعة
+            {% else %}قيد الإعداد
+          {% endcase %}
+        </span>
+      {% endunless %}
+    </a>
+  </nav>
+{% endif %}
+<script>
+  // The sidebar has been rendered before the main header include runs.
+  {% if current_lang == "ar" %}
+    const siteTitle = document.querySelector(".side-bar .site-title");
+    if (siteTitle) siteTitle.setAttribute("href", {{ '/ar/' | relative_url | jsonify }});
+  {% endif %}
+</script>

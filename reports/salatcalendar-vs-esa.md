@@ -3,6 +3,10 @@ title: "salatcalendar.com vs ESA (voided — see note)"
 layout: default
 nav_order: 9
 permalink: /reports/salatcalendar-vs-esa/
+lang: en
+direction: ltr
+translation_url: /ar/reports/salatcalendar-vs-esa/
+translation_status: pending
 ---
 
 # salatcalendar.com (IAC) vs ESA — Egyptian cities, 2026

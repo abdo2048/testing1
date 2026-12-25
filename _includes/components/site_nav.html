@@ -1,0 +1,92 @@
+{%- assign english_pages = site.html_pages | where_exp: "item", "item.lang != 'ar'" -%}
+{%- assign arabic_pages = site.html_pages | where: "lang", "ar" -%}
+{%- assign english_top_size = english_pages | where_exp: "item", "item.title != nil" | where_exp: "item", "item.parent == nil" | where_exp: "item", "item.nav_exclude != true" | size -%}
+{%- assign arabic_top_size = arabic_pages | where_exp: "item", "item.title != nil" | where_exp: "item", "item.parent == nil" | where_exp: "item", "item.nav_exclude != true" | size -%}
+<nav aria-label="Main" id="site-nav" class="site-nav">
+  <div class="site-nav-language site-nav-language--en" lang="en" dir="ltr">
+    {% if english_top_size > 0 %}
+      {% include components/nav/pages.html pages=english_pages %}
+    {% endif %}
+    {% if site.just_the_docs.collections %}
+      {% assign collections_size = site.just_the_docs.collections | size %}
+      {% for collection_entry in site.just_the_docs.collections %}
+        {% assign collection_key = collection_entry[0] %}
+        {% assign collection_value = collection_entry[1] %}
+        {% assign collection = site[collection_key] %}
+        {% assign localized_collection = collection | where_exp: "item", "item.lang != 'ar'" %}
+        {% if collection_value.nav_exclude != true and localized_collection.size > 0 %}
+          {% if collections_size > 1 or english_top_size > 0 %}
+            {% if collection_value.nav_fold == true %}
+              <ul class="nav-list nav-category-list">
+                <li class="nav-list-item">
+                  <button class="nav-list-expander btn-reset" aria-label="{{ collection_value.name }} collection" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+                  </button>
+                  <div class="nav-category">{{ collection_value.name }}</div>
+                  {% include components/nav/pages.html pages=localized_collection %}
+                </li>
+              </ul>
+            {% else %}
+              <div class="nav-category">{{ collection_value.name }}</div>
+              {% include components/nav/pages.html pages=localized_collection %}
+            {% endif %}
+          {% else %}
+            {% include components/nav/pages.html pages=localized_collection %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="site-nav-language site-nav-language--ar" lang="ar" dir="rtl">
+    {% if arabic_top_size > 0 %}
+      {% include components/nav/pages.html pages=arabic_pages %}
+    {% endif %}
+    {% if site.just_the_docs.collections %}
+      {% assign collections_size = site.just_the_docs.collections | size %}
+      {% for collection_entry in site.just_the_docs.collections %}
+        {% assign collection_key = collection_entry[0] %}
+        {% assign collection_value = collection_entry[1] %}
+        {% assign collection = site[collection_key] %}
+        {% assign localized_collection = collection | where: "lang", "ar" %}
+        {% if collection_value.nav_exclude != true and localized_collection.size > 0 %}
+          {% if collections_size > 1 or arabic_top_size > 0 %}
+            {% if collection_value.nav_fold == true %}
+              <ul class="nav-list nav-category-list">
+                <li class="nav-list-item">
+                  <button class="nav-list-expander btn-reset" aria-label="{{ collection_value.name }} المجموعة" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+                  </button>
+                  <div class="nav-category">{{ collection_value.name }}</div>
+                  {% include components/nav/pages.html pages=localized_collection %}
+                </li>
+              </ul>
+            {% else %}
+              <div class="nav-category">{{ collection_value.name }}</div>
+              {% include components/nav/pages.html pages=localized_collection %}
+            {% endif %}
+          {% else %}
+            {% include components/nav/pages.html pages=localized_collection %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  {%- if site.nav_external_links -%}
+    <ul class="nav-list">
+      {%- for node in site.nav_external_links -%}
+        <li class="nav-list-item external">
+          <a href="{{ node.url | absolute_url }}" class="nav-list-link external"
+            {% if node.opens_in_new_tab or node.opens_in_new_tab == nil and site.nav_external_links_new_tab %}
+              target="_blank" rel="noopener noreferrer"
+            {% endif %}
+          >
+            {{ node.title }}
+            {% unless node.hide_icon %}<svg viewBox="0 0 24 24" aria-labelledby="svg-external-link-title"><use xlink:href="#svg-external-link"></use></svg>{% endunless %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</nav>

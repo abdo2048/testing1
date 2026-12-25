@@ -6,6 +6,10 @@ permalink: /
 description: >-
   How the Egyptian General Authority of Survey computes the prayer times it
   publishes, recovered from its own calendar and proved against it.
+lang: en
+direction: ltr
+translation_url: /ar/
+translation_status: pending
 ---
 
 # Reading the ESA prayer-time archive
@@ -13,26 +17,27 @@ description: >-
 The Egyptian General Authority of Survey (ESA, الهيئة المصرية العامة للمساحة)
 publishes prayer times for Egypt. This repository asks one question about them:
 
-> **Given only the rounded minutes the Authority publishes, can the computation
-> behind them be recovered — and does the recovered method reproduce a year it
-> has never seen?**
+> **Given only the rounded minutes the Authority publishes, can its calculation
+> method be recovered — and how does that reconstruction perform against a later
+> ESA-published calendar when every use of that calendar is disclosed?**
 
 It can, and it does. Fajr at 19.5°, Isha at 17.5°, standard Shafi'i Asr, a flat
 horizon with no elevation term, each prayer evaluated at its own instant. Fitted
-on the 2022–2026 calendar and tested forward on 2027:
+on the 2022–2026 numerical sample and evaluated on 2027 forward-validation data:
 
 | | exact | within ±1 minute |
 |---|---|---|
 | fit sample, 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
-| held out, clean 75-city subset of 2027, 164,250 values | **96.93 %** | **99.998 %** |
+| 2027 forward validation, clean 75-city subset, 164,250 values | **96.93 %** | **99.998 %** |
 
-The second row is the interesting one. The 2027 calendar was never part of the
-fit, and it comes out *better* than the sample the parameters were fitted on —
-because the 2022–2026 era contains defects in the Authority's own output that the
-reconstruction does not reproduce. 31 of 146,669 published rows are physically
-impossible, and 18 cities were wrong by up to 16 minutes in 2023. That inverts
-the usual framing: in those places the reconstruction is right and the
-Authority's table is wrong, verified against the live site rather than inferred.
+The 2027 calendar was excluded from numerical parameter fitting, but it was
+consulted once during D-030 method selection to choose the Asr convention. Its
+score is therefore **forward validation, not a completely untouched blind test**.
+The next genuinely untouched calendar is 2028. The score remains useful: it shows
+how the recovered method performs on ESA's later published calendar. The archive
+also contains source defects that the reconstruction does not reproduce: 31 of
+146,669 published rows are physically impossible, and 18 cities were wrong by up
+to 16 minutes in 2023. Those findings are documented, not silently corrected.
 
 ---
 

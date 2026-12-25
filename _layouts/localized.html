@@ -1,0 +1,7 @@
+---
+layout: default
+---
+
+<div class="page-language page-language--{{ page.lang | default: 'en' }}" lang="{{ page.lang | default: site.lang }}" dir="{{ page.direction | default: 'ltr' }}">
+  {{ content }}
+</div>

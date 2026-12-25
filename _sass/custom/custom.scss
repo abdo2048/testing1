@@ -1,0 +1,255 @@
+// ESA research site typography, contrast and RTL foundations.
+// Fonts are self-hosted in /assets/fonts/ with their SIL Open Font licenses.
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/vazirmatn-arabic-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../fonts/vazirmatn-arabic-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("../fonts/vazirmatn-arabic-700-normal.woff2") format("woff2");
+}
+
+body,
+.side-bar,
+.main-header,
+.main-content {
+  font-family: "Inter", "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body,
+.main-content,
+.main-content p,
+.main-content li,
+.main-content td,
+.main-content th,
+.main-content dd,
+.main-content dt {
+  color: #202124;
+}
+
+body {
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.72;
+}
+
+.main-content { font-size: 1.0625rem; }
+html[lang="ar"] .main-content { font-size: 1.125rem; }
+.main-content p,
+.main-content li,
+.main-content td,
+.main-content th { font-size: inherit; }
+
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content h4,
+.main-content h5,
+.main-content h6 {
+  color: #111827;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.main-content h1 { letter-spacing: -0.025em; }
+
+.site-title {
+  color: #111827;
+  font-family: "Inter", "Vazirmatn", system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.nav-list-link { font-size: 0.94rem; line-height: 1.5; }
+
+.site-footer,
+.project-nav-footer {
+  color: #4b5563;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.project-nav-footer p { margin-bottom: 0.45rem; }
+
+a,
+.main-content a {
+  color: #4338a8;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+a:hover,
+.main-content a:hover { color: #312e81; text-decoration: underline; }
+
+.main-content th {
+  background: #f3f4f6;
+  color: #111827;
+  font-weight: 600;
+}
+.main-content td,
+.main-content th { border-color: #d1d5db; }
+
+.main-content pre {
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.language-switcher a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.language-switcher__status {
+  color: #4b5563;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.translation-pending {
+  margin-block: 1.5rem;
+  border-inline-start: 3px solid #d1d5db;
+  padding-inline-start: 1rem;
+  color: #4b5563;
+}
+.translation-pending p:last-child { margin-bottom: 0; }
+
+html[lang="ar"] .site-nav-language--en { display: none !important; }
+html:not([lang="ar"]) .site-nav-language--ar { display: none !important; }
+
+.page-language--ar {
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.9;
+}
+.page-language--ar table { direction: rtl; }
+.page-language--ar pre,
+.page-language--ar pre code,
+.page-language--ar code,
+.page-language--ar [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] .side-bar,
+html[lang="ar"] .main-header,
+html[lang="ar"] .main-content {
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+}
+html[lang="ar"] body { font-size: 18px; line-height: 1.9; }
+html[dir="rtl"] .main-content,
+html[dir="rtl"] .breadcrumbs,
+html[dir="rtl"] .site-nav,
+html[dir="rtl"] .site-footer,
+html[dir="rtl"] .site-header {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .main-header { direction: rtl; }
+html[dir="rtl"] .main-content table { direction: rtl; }
+html[dir="rtl"] .main-content pre,
+html[dir="rtl"] .main-content pre code,
+html[dir="rtl"] .main-content code,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .language-switcher { direction: rtl; }
+
+// Just the Docs hides its skip link off the left edge, which becomes a
+// 999px-wide horizontal scroll band once the reading direction is RTL.
+html[dir="rtl"] a.skip-to-main {
+  left: auto;
+  right: -999px;
+}
+html[dir="rtl"] a.skip-to-main:focus,
+html[dir="rtl"] a.skip-to-main:active {
+  right: auto;
+  left: 0;
+}
+
+// Mirror the fixed sidebar for Arabic reading while leaving the English
+// layout unchanged. Use Just the Docs' own width variables for alignment.
+html[dir="rtl"] .side-bar {
+  @include mq(md) {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: $border $border-color;
+  }
+}
+html[dir="rtl"] .side-bar + .main {
+  @include mq(md) {
+    margin-left: 0;
+    margin-right: $nav-width-md;
+  }
+  @include mq(lg) {
+    // Just the Docs pins Sass 3.7; capital Max() preserves the CSS function.
+    margin-right: Max(
+      #{$nav-width},
+      calc((100% - #{$nav-width + $content-width}) / 2 + #{$nav-width})
+    );
+  }
+}
+
+@media (max-width: 49.99rem) {
+  // Just the Docs drops the root font size to 14px below 500px, which shrinks
+  // body copy and tables to 10–14px. Keep the same 16px root as wider screens.
+  html { font-size: 1rem !important; }
+  body { font-size: 16.5px; line-height: 1.68; }
+  .main-content { font-size: 1.03125rem; }
+  html[lang="ar"] .main-content { font-size: 1.0625rem; }
+  .main-content th,
+  .main-content td { font-size: 0.875rem !important; }
+  .language-switcher { padding-inline: 0.4rem; font-size: 0.82rem; }
+}
+@media print {
+  body { color: #111; font-size: 11pt; }
+  .language-switcher { display: none; }
+}

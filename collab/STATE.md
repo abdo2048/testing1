@@ -2,7 +2,7 @@
 
 Updated only by the judge. If this file is stale, say so in a card.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ---
 
@@ -50,9 +50,9 @@ number, so nothing is left standing against the record.
 | Asr | Standard Shafi'i (shadow factor 1) | §8.1, §8.4 |
 | Horizon | −0.833° (independently recovered: −0.825°, agree to 0.008°) | §15, §18, ARENA-001 |
 | Rounding | Nearest minute, never truncate | §8.2 |
-| Reconstruction, corrected evaluation instant | **89.25 % exact / 99.82 % ±1** (v2.1 fitted tier, same 696,894 values); **87.88 / 99.80** physical tier with no free parameters; held out on the harvested 2027 calendar **96.93 / 99.998** (164,250 values, three mislabelled cities removed) and 94.65 / 99.998 physical; all 78 cities 93.24 / 96.61 fitted, 91.05 / 96.60 physical. **This is the canonical model (D-025, refined by D-030)** — every published headline comes from it. v2.0 (Asr shadow target at the event declination) was 88.62 / 96.12 fitted; kept as a labelled contrast | §12.13, §12.19, D-023, D-025, D-030 |
+| Reconstruction, corrected evaluation instant | **89.25 % exact / 99.82 % ±1** (v2.1 fitted tier, same 696,894 values); **87.88 / 99.80** physical tier with no free parameters; on the harvested 2027 forward-validation calendar **96.93 / 99.998** (164,250 values, three mislabelled cities removed) and 94.65 / 99.998 physical; all 78 cities 93.24 / 96.61 fitted, 91.05 / 96.60 physical. **This is the canonical model (D-025, refined by D-030)** — every published headline comes from it. v2.0 (Asr shadow target at the event declination) was 88.62 / 96.12 fitted; kept as a labelled contrast | §12.13, §12.19, D-023, D-025, D-030 |
 | Reconstruction over the archive | 80.24 % exact, 99.667 % ±1 min (696,894 values = 116,149 rows on القاهرة's 1,470 dates; Meeus; full 2022–2026 export 116,483 raw rows / 698,898 values, strict-monotone 116,479 / 698,874; includes 4 non-monotone Sallum rows) — **this is v1, declination evaluated at noon, and it is not the canonical model**. Superseded by the row below and kept as the documented contrast (D-025); not retracted, and every decision resting on it stands | §12.3, D-017, D-023, D-025 |
-| Evaluation instant | Declination **and** equation of time at **each prayer's own instant**, not at noon. Dhuhr unchanged at 94.653 % while every other prayer gains (Isha +11.78 pts, Maghrib +8.99, Fajr +8.77); 2027 held-out gain larger than in-sample (+8.66 vs +6.37) | §12.13, D-023 |
+| Evaluation instant | Declination **and** equation of time at **each prayer's own instant**, not at noon. Dhuhr unchanged at 94.653 % while every other prayer gains (Isha +11.78 pts, Maghrib +8.99, Fajr +8.77); 2027 forward-validation gain larger than in-sample (+8.66 vs +6.37) | §12.13, D-023 |
 | Per-city angles, withdrawn | 19.52° / 17.53° from `city_fit.mjs` are an **artefact of the noon approximation**; under the corrected model the nominal **19.5° / 17.5°** scores better, removing 158 parameters. Inverted horizon returns Fajr −19.513°, Isha −17.510° (spread 0.0067° across 79 cities) | §12.13, D-023 |
 | One method, all years | **Freeze-invariance.** Coordinates fitted on 2025 alone score 2025 **90.100 %** and the *unseen* 2026 **90.247 %** exact (2027 86.502); fitted on 2024 gives 2025 84.810 / 2026 84.882 / 2027 83.041 — flat, not decaying. **No annual retuning.** Implied horizon over 2025–2027: within-year spread median **0.0021°**, max 0.0051°; 61 month-years, mean −0.8472°, sd 0.0286°. Real weather would move the horizon 0.05–0.1°, so the refraction is **fixed**, 25–50× tighter than atmosphere allows. Bad years are **input rows to quarantine or segment** (2024 coordinate break, 2027 mislabels), never parameters to re-fit | §12.14, D-024 |
 | Independent headline (ARENA-011) | 81.42 % exact / 98.32 % ±1 (79 FIT cities, 689,928 values; 6,966 difference = 6,942 values of 1,157 missing-city rows inside §12.3 after 334 منوف rows are excluded, plus 24 values of 4 non-monotone Sallum rows dropped by x1) | §12.11, D-019 |
@@ -333,3 +333,61 @@ checksums are unchanged.
     in hand the comparison becomes controlled — their declared inputs against ours —
     and the ten cities are recomputed rather than guessed. The other 14 cities
     (21–64 % exact) stand and are unaffected.
+
+
+## Workbook display contract (2026-12-25)
+
+The six annual workbooks in `data/workbooks/` keep the six prayer-time columns as
+**real Excel time values**, displayed with the number format `h:mm AM/PM`. This is
+the canonical reader-facing format. Do not convert these cells to text, remove
+the AM/PM marker, or add hidden numeric helper columns: the time values already
+support sorting, arithmetic and filtering. Any future workbook regeneration must
+preserve this format and refresh the SHA-256 block on `downloads.md`; the existing
+part-level CI guard remains necessary because zlib can produce different ZIP
+container bytes across platforms while the workbook parts and cells are identical.
+
+
+## Website and validation-wording change record (2026-12-25)
+
+PR #1, `gpt/website-design-copy-foundation`, is the reader-facing site and
+consistency pass. It does not change the model, archive/export, source captures,
+annual workbooks, or the workbook display contract above.
+
+- **2027 terminology:** public C-03 and the central report now say
+  **forward validation**, not a blind/untouched test. Numerical parameter fitting
+  excluded 2027, but D-030 consulted the calendar once to select the Asr
+  convention. The original v2.0 prediction is kept as a dated historical
+  experiment; 2028 remains the next untouched calendar. The chronology note at
+  the top of `FINDINGS.md` explains older dated uses of “held out”.
+- **Website:** shorter site identity; higher-contrast typography; locally hosted
+  Inter and Vazirmatn WOFF2 files with OFL licenses; English and Arabic route
+  foundations, per-page translation status, localized navigation/footer/search,
+  and explicit pending-translation notices. No scientific report has been
+  translated yet.
+- **Navigation compatibility:** custom language navigation retains Just the
+  Docs' page hierarchy, `nav_exclude` handling, custom collection navigation
+  and external-link support.
+- **Build/deploy safety:** Jekyll output is outside the checkout during
+  verification; the pinned Sass 3.7-compatible `Max()` spelling is retained;
+  Pages deploys only after successful verification of a push to `main` and
+  checks out that exact commit. PR builds do not publish.
+- **Verification:** commit `bb80ffd` passed both push run 51758408865 and PR
+  run 51758414791. Follow-up navigation/audit edits are a new commit and must
+  pass the workflow again before the PR is considered ready.
+
+PR #1 remains a draft. Browser visual review (desktop, mobile, 200% zoom,
+keyboard navigation and RTL) and the first gated Pages deployment remain
+outstanding. The archived ESA Google API key/source captures are intentionally
+untouched; the six workbook files remain unchanged and retain real Excel times
+formatted `h:mm AM/PM`.
+
+**Browser visual QA follow-up (2026-12-25).** Headless Chrome checks of the
+built PR site at 1280 px, 768 px, 375 px and 200 % zoom found and fixed four
+reader-facing issues: RTL horizontal overflow from the theme's off-left skip
+link, a 14 px mobile root that shrank body text and table cells, the shared
+English footer sentence not being direction-isolated on Arabic pages, and the
+font README being published as a sidebar page. The English search placeholder
+also uses the shorter site title. Post-fix checks show zero horizontal overflow,
+zero broken internal links, local fonts loaded, visible keyboard focus, and
+matching English/Arabic routes. No scientific data, model measurements,
+workbooks or the archived ESA key/source captures were touched.

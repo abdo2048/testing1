@@ -3,6 +3,10 @@ title: "The reports"
 layout: default
 nav_order: 2
 permalink: /reports/
+lang: en
+direction: ltr
+translation_url: /ar/reports/
+translation_status: pending
 ---
 
 # The reports
@@ -39,8 +43,8 @@ markers are attached to claims, not to files, wherever the two differ.
 **852 lines · §0–§17 · written 2026-12-13, extended to 2026-12-22**
 
 > *Given only rounded minutes, can the Authority's computation be recovered from
-> first principles — and does the recovered method reproduce a year it has never
-> seen?*
+> first principles — and how does the reconstruction perform on a later ESA
+> calendar when its use during method selection is disclosed?*
 
 This is the central report. It inverts the archive: it recovers the angles
 (Fajr 19.5°, Isha 17.5°), the horizon (−0.833° physical, fitted −0.845°, flat and
@@ -55,7 +59,7 @@ Its result, and the number everything else in this repository hangs from:
 | | exact | within ±1 min |
 |---|---|---|
 | era sample, 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
-| held out, clean 75-city subset of 2027, 164,250 values | **96.93 %** | **99.998 %** |
+| 2027 forward validation (consulted once for D-030 method selection), clean 75-city subset, 164,250 values | **96.93 %** | **99.998 %** |
 
 **Status: established** for the parameter recovery and the reproduced
 percentages. **Strongly supported** for the horizon convention, which fits two

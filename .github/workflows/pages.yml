@@ -1,12 +1,9 @@
 name: pages
 
-# Publishes the readable layer as a website.
-#
-# This job is the only one allowed to write to GitHub Pages, and it is kept in
-# its own file so that `verify.yml` — which runs on every branch, every pull
-# request and on a schedule — can never publish. `verify` checks numbers;
-# `pages` shows text. Mixing them would mean a failed arithmetic check could
-# block the site, or a docs edit could deploy an unchecked build.
+# Publish only after the verify workflow succeeds on a push to main.
+# Pull requests and branch pushes are built/tested but never published. A
+# manual/scheduled harvest is not a publication trigger either: it changes the
+# excluded archive, not the reader-facing site.
 #
 # What gets published is decided by `exclude:` in `_config.yml`, not here.
 # Everything under `data/`, `scripts/`, `sources/`, `1447/` and `collab/` stays
@@ -16,11 +13,10 @@ name: pages
 # repository — every scrape, every intermediate CSV, every 1447/ scan.
 
 on:
-  push:
+  workflow_run:
+    workflows: ["verify"]
+    types: [completed]
     branches: [main]
-  # Lets a page be rebuilt by hand after a config change, without needing an
-  # empty commit to trigger the push path.
-  workflow_dispatch:
 
 # Least privilege: read the repo, write a Pages deployment, mint the OIDC token
 # deploy-pages uses. Nothing else.
@@ -38,13 +34,16 @@ concurrency:
 
 jobs:
   build:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout the exact verified main commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # Builds with the same `github-pages` gem set the hosted build would use,
       # so a local success and a hosted success mean the same thing. The theme
@@ -57,7 +56,7 @@ jobs:
           destination: ./_site
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   deploy:
     needs: build
@@ -68,4 +67,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

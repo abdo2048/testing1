@@ -3,6 +3,10 @@ title: "How ESA computes the prayer times"
 layout: default
 nav_order: 4
 permalink: /reports/reverse-engineering/
+lang: en
+direction: ltr
+translation_url: /ar/reports/reverse-engineering/
+translation_status: pending
 ---
 
 # How ESA computes the prayer times — recovered from 696,894 scored published values
@@ -12,7 +16,7 @@ permalink: /reports/reverse-engineering/
 *Project: reverse-engineering the Egyptian General Authority of Survey (ESA) prayer-time calendar.*
 *Document written 2026-12-13. All figures recomputed from the tracked export on that date. §11.5 and §11.6 added 2026-12-17, when the Authority's own 2027 calendar became available for direct comparison. §§12.6–12.8, the printed-sheet closure and the Dhuhr check added 2026-12-19. §8.5 and the evaluation-instant correction added 2026-12-20, raising exact reproduction from 80.24 % to 88.62 %; the Asr noon-shadow correction (v2.1) raises it to 89.25 %.*
 
-<small>† The 80.24 % figure was always arithmetically correct; it was the score of a model that evaluated the sun's declination once, at noon, and reused it for all six prayers. Evaluating it at each prayer's own instant — which is what the Authority does — raises exactness by more than eight points without adding a single parameter (§8.5). That corrected model is the canonical one; the noon model is retained here as the before-half of the comparison. A further one-line correction (v2.1, §8.5) takes the Asr shadow target from the noon declination while solving the event hour angle at the event's own declination; it raises exactness to 89.25 % and 96.93 % held out.</small>
+<small>† The 80.24 % figure was always arithmetically correct; it was the score of a model that evaluated the sun's declination once, at noon, and reused it for all six prayers. Evaluating it at each prayer's own instant — which is what the Authority does — raises exactness by more than eight points without adding a single parameter (§8.5). That corrected model is the canonical one; the noon model is retained here as the before-half of the comparison. A further one-line correction (v2.1, §8.5) takes the Asr shadow target from the noon declination while solving the event hour angle at the event's own declination; it raises exactness to 89.25 % and 96.93 % on the 2027 forward-validation sample.</small>
 
 ---
 
@@ -24,7 +28,7 @@ This report tests that belief against the full tracked export: **2,191 dates × 
 
 The conclusion, stated up front:
 
-> **ESA's method is the standard Egyptian textbook method, and it is fully recoverable from the published output alone.** Every city's coordinates can be recovered to a few kilometres and every angular parameter to within ±0.03°. A reconstruction built only from those recovered parameters reproduces **89.25 % of the 696,894 values exactly and 99.82 % within ±1 minute** — and, outside every fit, **96.93 % exactly of the Authority's own 2027 calendar** on the clean 75-city subset (93.24 % over all 78 cities; 2027 was used once for method selection, D-030, so this is forward validation rather than a blind final test). The residual **0.18 %** is not a secret term: part of it is ESA's own data-entry errors, documented in §12, and part is the minute boundary, documented in §8.5.
+> **ESA's method is the standard Egyptian textbook method, and it is recoverable from the published output.** Every city's coordinates can be inferred to a few kilometres and every angular parameter to within ±0.03°. A reconstruction built from those recovered parameters reproduces **89.25 % of the 696,894 values exactly and 99.82 % within ±1 minute** on the historical scoring sample. On the clean 75-city subset of ESA's 2027 calendar it reaches **96.93 % exact** (93.24 % over all 78 cities). The numerical parameters were fitted without 2027, but the calendar was consulted once for D-030 Asr method selection; this is forward validation, not a blind final test. The residual **0.18 %** is not a secret term: part of it is ESA's own data-entry errors, documented in §12, and part is the minute boundary, documented in §8.5.
 
 If you want to skip: **§7 is the whole answer in one page**; §8 is the accuracy proof; §9 is the interesting part (what the leftover disagreement is); §13 explains what this means for the "we match ESA 100 %" claims made by third-party apps.
 
@@ -315,7 +319,7 @@ Note Asr's bias is **+4 s**, not the ~15 minutes a wrong shadow rule would produ
 
 ESA changed its coordinate table several times (§12). A single global fit cannot be right for all eras. Refitting longitude and latitude **per city per era** — which models what ESA's own database actually held at each point in time — is the right shape for the fit, and `scripts/eras.mjs` scores it. On the 696,894-value sample it returns **80.24 % exact / 99.667 % within ±1 minute**.
 
-That figure is correct arithmetic for the model it scores, and it was the project's headline until the evaluation instant of the declination was examined (§8.4). The corrected model, `scripts/eras_v2.mjs`, scores the same sample at **89.25 % exact / 99.82 % within ±1 minute** and, held out, **96.93 % exact / 99.998 %** on the clean 75-city subset of the Authority's own 2027 calendar (93.24 % / 96.61 % over all 78 cities). The models are reported side by side in §8.5, so no reader has to guess which number belongs to which method.
+That figure is correct arithmetic for the model it scores, and it was the project's headline until the evaluation instant of the declination was examined (§8.4). The corrected model, `scripts/eras_v2.mjs`, scores the same sample at **89.25 % exact / 99.82 % within ±1 minute** and, on 2027 forward-validation data, **96.93 % exact / 99.998 %** on the clean 75-city subset of the Authority's own calendar (93.24 % / 96.61 % over all 78 cities). The models are reported side by side in §8.5, so no reader has to guess which number belongs to which method.
 
 The sample is 116,483 rows minus the 334 single-city `منوف` rows of 2022-02 → 2022-12, which cannot be timezone-anchored (§12.2): **116,149 rows × 6 = 696,894 values**, all scored. (§12.9 reconciles this sample against the 79-city per-city fit, which has a different denominator.)
 
@@ -351,7 +355,7 @@ Scoring is otherwise unchanged: same 696,894 values, same window, same era-speci
 
 **Dhuhr is unchanged to the digit.** That is the control the old argument was missing: Dhuhr *is* solar noon, so its declination was already being evaluated at the correct instant, and a change that only fixes the evaluation instant must leave it alone. It does. Every prayer with a non-horizontal hour angle improves, and the two steepest twilight angles — the ones most sensitive to a declination error — improve most.
 
-The equation of time is subject to the same defect, and refreshing it at the event instant as well (rather than only the declination) is worth a further **+1.51 points** on the held-out year.
+The equation of time is subject to the same defect, and refreshing it at the event instant as well (rather than only the declination) is worth a further **+1.51 points** on the 2027 forward-validation sample.
 
 **The angles were never 19.52° / 17.53°.** Inverting each prayer for its effective horizon under the corrected model returns Fajr **−19.513°** and Isha **−17.510°** — the nominal values to within 0.013° and 0.010°. The spread of that inverted horizon across cities is **0.0067°**, so it is a universal constant, not an elevation effect. The canonical angles are **19.5° and 17.5° exactly, with no per-city fitting**: the corrected model is more accurate than the per-city fit while carrying 158 fewer parameters.
 
@@ -359,7 +363,7 @@ The equation of time is subject to the same defect, and refreshing it at the eve
 
 `scripts/eras_v2.mjs` prints two tiers, so a physical reading and a tuned reading are never confused. It is the canonical model (v2.1); the earlier rows are kept for scale:
 
-| | 696,894 scored values | 2027 held out, all cities | 2027 held out, the three mislabelled cities removed |
+| | 696,894 scored values | 2027 forward validation, all cities | 2027 forward validation, clean 75-city subset |
 |---|---|---|---|
 | Declination at noon (`scripts/eras.mjs`, v1) | 80.240 % / 99.667 % | 80.691 % | — |
 | Event-instant model, physical tier (v2.0) — horizon −0.833°, no free parameters | 87.359 % / 99.803 % | 90.433 % / 96.598 % | 94.006 % / 99.998 % |
@@ -371,9 +375,9 @@ The equation of time is subject to the same defect, and refreshing it at the eve
 
 The **physical tier invents nothing**: −0.833° is the textbook refraction-plus-semidiameter horizon and the latitude bias is zero. It is the number to quote when the question is what the recovered method achieves. The **fitted tier adds exactly two free parameters** and answers a different question — how much of what remains is structure rather than noise.
 
-**The held-out year replicates the gain, and replicates it larger.** The 2027 block is used for no fit of any kind. Fitted only on 2022-01-01 → 2026-12-09, the corrected model scores **96.93 % exact** on the clean 2027 block (93.24 % over all 78 cities); the v2.0 step improved that block by 8.66 points over the noon model, and the v2.1 Asr correction adds a further 0.81. A change that is overfitting cannot gain more when it is held out.
+**The 2027 result is forward validation, not a blind test.** The numerical parameters were fitted on 2022-01-01 → 2026-12-09, without 2027. During D-030, however, the 2027 calendar was consulted once to choose the Asr convention. The corrected v2.1 model scores **96.93 % exact** on the clean 75-city subset (93.24 % over all 78 cities); the v2.0 step improved that block by 8.66 points over the noon model, and the v2.1 Asr correction adds a further 0.81. This measures performance beyond the numerical fitting period, but it is not an untouched final test. 2028 is the next blind calendar.
 
-**The horizon.** A nested grid with latitudes refitted at every point peaks at **−0.845°**, with an interior peak and a top flat to 0.02 point across −0.841…−0.849. Recovering −0.845° independently from the published output, and finding that it raises both the in-sample and the held-out rates, is what separates it from a tuned constant.
+**The horizon.** A nested grid with latitudes refitted at every point peaks at **−0.845°**, with an interior peak and a top flat to 0.02 point across −0.841…−0.849. Recovering −0.845° independently from the published output, and finding that it raises both the in-sample and the 2027 forward-validation rates, is what separates it from a tuned constant.
 
 **The latitude bias is compensation, and is labelled as such.** Comparing three latitude estimates against the independent per-city reference of §8.3: the geometric day-length fitter used here is *unbiased* (mean −0.002°, sd 0.005°), so it is recovering geography. Refining latitude per city, by contrast, moves **away** from that reference in 78 of 79 cities by about +0.021° north, while leaving longitude unbiased. A one-sided pull with an unbiased orthogonal component is a model absorbing a bias, not recovering coordinates. One global parameter therefore replaces 156 per-city corrections and recovers **1.377 of the 1.978 points** those corrections buy — 70 % of the gain for 1/156 of the parameters. The refined coordinates are never published as measured city positions, because they are not.
 
@@ -433,7 +437,7 @@ This deserves its own section because the project began with a false start here,
 
 ## 11. Independent confirmations from outside the archive
 
-An inversion that only reproduces the data it was fitted on proves little. Every check in this section uses **data the fit never saw** — a 2015 academic paper, a printed Ramadan sheet, another government body, a live re-fetch, and finally the Authority's own 2027 calendar, which turns out to settle the question outright.
+An inversion that only reproduces the data it was fitted on proves little. This section gathers checks outside the numerical fitting sample: a 2015 academic paper, a printed Ramadan sheet, another government body, a live re-fetch, and the Authority's own 2027 calendar. The later D-030 use of 2027 for Asr method selection is disclosed in §8.5; the current v2.1 score is forward validation, not a blind test.
 
 ### 11.1 The 2015 Benha paper's own test case — 6/6 exact, eleven years before the archive
 
@@ -496,11 +500,11 @@ Two properties of the file corroborate that its provenance is the Authority's ow
 
 **Two of the 75 blocks are not cities.** A column that runs from page one to page two keeps its header only on the first page; the tail lands under a mangled label whose trailing digits are page counters. `سيدي بر ي` survives with 3 rows that agree **18/18** with سيدى برانى, and `شالتيى` with 1 row that agrees **6/6** with شلاتين. Both are reported and excluded from the totals, since their values are already counted under the city whose column they continue.
 
-### 11.6 The same file as a forward prediction — 150,636 values, 99.99 % within one minute
+### 11.6 The initial v2.0 forward prediction — 150,636 values, 99.99 % within one minute
 
 The check above settles what the file **is**. A different and still worthwhile question is whether the **method** was correctly understood — because a method is what lets anyone compute a year the Authority has not yet published.
 
-In December 2026 a full 365-day table for **2027** surfaced in the Egyptian press (`685.pdf`, embedded in a Vetogate article). Every date in it lies outside the archive (which ends 2026-12-09), so scoring it against a model fitted only on 2022–2026 is a genuine **forward prediction**: the recovered parameters were asked to produce 2027 unaided, and the model has never seen a 2027 value.
+In December 2026 a full 365-day table for **2027** surfaced in the Egyptian press (`685.pdf`, embedded in a Vetogate article). Every date in it lies outside the archive (which ends 2026-12-09). At the initial v2.0 comparison, it was a genuine **forward prediction**: the numerical parameters had been fitted only on 2022–2026, and no 2027 value had entered that fit. The later D-030 v2.1 method-selection decision consulted the 2027 calendar once to choose the Asr convention. Consequently, the current v2.1 score is forward validation, not an untouched blind test.
 
 The comparison is complicated by the fact that the file's city labels are badly mangled (`االقرص`, `ىبن سويف`, `رى`, `ر`, `ى`), and by the fact that ±1 minute **cannot distinguish Egyptian Delta cities**, which sit about 25 km apart — under a minute of solar time. Identity was therefore decided numerically: every table block was scored against every fitted city on all 365 days, and assigned by **exact-match rate**, with a ≥95 % within-±1-minute gate so that a wrong-coordinate block could not steal a city it only vaguely resembles (`scripts/pdf685_final.mjs`).
 
@@ -514,7 +518,7 @@ The comparison is complicated by the fact that the file's city labels are badly 
 
 Three observations make this more than a good score.
 
-**The exact rate is the tightest evidence in this table, not the weakest.** The model scored 81.2 % exact on the data it was fitted to (§8.3) and 84.9 % here. If the 2027 table had scored 99 % exact, that would mean both sources share a rounding artefact and nothing more; landing at the fitted noise floor is what a correct re-implementation looks like. Under the corrected evaluation instant of §8.4 the same test on the Authority's live 2027 calendar reaches **96.93 % exact / 99.998 % within a minute** over 164,250 values (clean 75-city subset; 93.24 % / 96.61 % over all 170,820) (§8.5), which is the highest out-of-sample agreement recorded anywhere in this project.
+**The exact rate is the tightest evidence in this table, not the weakest.** The model scored 81.2 % exact on the data it was fitted to (§8.3) and 84.9 % here. If the 2027 table had scored 99 % exact, that would mean both sources share a rounding artefact and nothing more; landing at the fitted noise floor is what a correct re-implementation looks like. Under the corrected evaluation instant of §8.4 the same test on the Authority's live 2027 calendar reaches **96.93 % exact / 99.998 % within a minute** over 164,250 values (clean 75-city subset; 93.24 % / 96.61 % over all 170,820) (§8.5), which is the highest forward-validation agreement recorded for the corrected v2.1 model. Because the calendar was later consulted once during D-030 method selection, this is not a blind-test result; see §8.5.
 
 **Rounding is confirmed as nearest-minute, not truncation.** The obvious alternative explanation for a large "+1 minute" shoulder is that ESA floors where we round. Testing raw floor / round / ceil against the printed minute over 7,298 values per prayer (`scripts/pdf685_rounding.mjs`): floor and ceil both land near 50 % — a coin flip — while round lands at the same figures the model already produces. Mean residuals are −0.04 to +0.06 minutes. **There is no truncation convention, and nothing in the model needs correcting.**
 
@@ -804,7 +808,7 @@ Stated plainly, because the strength of the result depends on being clear about 
 6. **The 2023 coordinate incident is a statement about ESA's published table**, verified as still live on the site (§11.4). What caused it internally is not known and is not claimed.
 7. **Mihrab's internal correction list was not inspected.** Only its behaviour against our archive was measured (§13).
 8. **The seasonal angle term was resolved, not left open.** It was measured at a tenth of a degree on the earlier engine, and §12.6 records where it went: once the declination *and* the equation of time are taken at each prayer's own instant (§8.4), the residual carries no annual harmonic above R² 0.05 in any prayer, the four published coefficients lose 30,617 definitional and 9,831 held-out values, and a refit on the shipped engine does not transfer to 2027 either. There is no seasonal term in the model because there is no seasonal signal left to model.
-9. **The 2027 block is harvested from the Authority, not predicted from the model.** It is real published output, taken from a third-party table carrying ESA's own numbers, and so it is used throughout as a genuine out-of-sample test set (§8.5, §11.6). It is never used for any fit. Three of its city labels are wrong (their times belong to other cities), so those cities are excluded from the held-out headline and reported separately.
+9. **The 2027 block is harvested from the Authority, not predicted from the model.** It is real published output, taken from a third-party table carrying ESA's own numbers. It was excluded from numerical parameter fitting, but consulted once during D-030 to choose the Asr convention; the v2.1 result is therefore forward validation, not an untouched blind test (§8.5, §11.6). Three city labels are wrong (their times belong to other cities), so those cities are excluded from the clean 75-city headline and reported separately. The next genuinely untouched calendar is 2028.
 
 ---
 
@@ -847,12 +851,12 @@ All scripts are Node 26 ESM, no external dependencies except `node:sqlite` (buil
 | When is the sun evaluated? | **At each prayer's own instant** — declination and equation of time, not at noon | Dhuhr unchanged at 94.65 % while every other prayer gains (§8.4) |
 | What Asr rule? | **Standard Shafi'i**, shadow = 1 × object + noon shadow | mean residual 1.8 s; 15 min error for the 1.5× rule (§10) |
 | What is Dhuhr? | **Solar noon**, no Jumu'ah adjustment | 28,470 values (2027 only), mean −0.0 min; Friday 0.004 vs 0.0 (§12.10) |
-| What coordinates? | **Per-city real points**, recoverable to ~2 km in longitude; the offsets look like a geodetic control-point table but this is inferred from the data, not from an ESA document | §6.2, Appendix A |
+| What coordinates? | **ESA-inferred per-city reference points**, recoverable to ~2 km in longitude; exact original survey-station identities remain unconfirmed | §6.2, Appendix A |
 | What rounding? | **Nearest minute** | residual histogram (§9); 1975 source (§3) |
 | Any hidden margin? | **None.** The 1975 ±5-minute precaution is absent from every modern channel | 174/174 printed values, zero nonzero 5-min shifts (§11.2) |
 | Can it be reproduced? | **89.25 % exact, 99.82 % ±1 min** over the era sample; **87.88 / 99.80** with no free parameters | §8.5 |
 | Is the leak the Authority's own output? | **Yes — 157,314 of 157,320 values identical, no model in the loop** | §11.5 |
-| Does the *method* hold on a year it never saw? | **Yes — 96.93 % exact, 99.998 % within ±1 min on the clean 75-city subset of the harvested 2027 calendar (164,250 values; 93.24 % / 96.61 % over all 170,820)** | §8.5, §11.6 |
+| How does the method perform on 2027 forward-validation data? | **96.93 % exact, 99.998 % within ±1 min on the clean 75-city subset (164,250 values; 93.24 % / 96.61 % over all 170,820). 2027 was consulted once for D-030 Asr method selection; 2028 is the next untouched calendar.** | §8.5, §11.6 |
 | Why not 100 %? | Minute rounding at the half-minute boundary, and ESA's own impossible rows | §8.5, §12.8 |
 | Is ESA infallible? | **No** — 18 cities wrong by up to 16 minutes in 2023; 31 rows physically impossible | §12.1, §12.8, verified live (§11.4) |
 | Is anyone else "100 %"? | Only by storing ESA's output; 88.6 % / 82.1 % outside its correction window | §13 |

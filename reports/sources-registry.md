@@ -3,6 +3,10 @@ title: "Sources registry"
 layout: default
 nav_order: 8
 permalink: /reports/sources-registry/
+lang: en
+direction: ltr
+translation_url: /ar/reports/sources-registry/
+translation_status: pending
 ---
 
 # `sources-registry.md` — everything outside the repository, and whether it is used
@@ -31,7 +35,7 @@ full description of each.
 
 | Collection | What it is | Cited for |
 |---|---|---|
-| `esa-2027-table/` | ESA's own 2027 calendar, PDF and XLSX | The held-out test set (§12) |
+| `esa-2027-table/` | ESA's own 2027 calendar, PDF and XLSX | Forward-validation data; consulted once for D-030 Asr method selection, so not an untouched blind test (§12) |
 | `accurate-times-5.7/` | Eight screenshots of Accurate Times settings | The only parameters we can *read* rather than infer (§20.6) |
 | `esa-facebook/` | Two prayer cards published by ESA | Two out-of-sample checks (§17) |
 | `esa-press-pages/` | Three HTML captures of the print sector | Printing and calculation are different sectors (§13.4.1) |
@@ -50,7 +54,7 @@ against a Meeus ephemeris — not from any of these.
 
 | Source | Publisher / origin | What it contains | Why it is not incorporated | What it must not be used for |
 |---|---|---|---|---|
-| **Open Admin Data Egypt** | Egyptian open-data portal | Administrative boundaries (governorate, markaz, district) as vector layers | Boundaries do not give a computation point. ESA's input is a single coordinate per city, and a polygon cannot identify it. | Saying anything about which point in a city ESA used |
+| **Open Admin Data Egypt** | Open Admin Data community dataset, derived from administrative sources | Administrative hierarchy and boundaries, bilingual names, and WGS84 `geo.lat` / `geo.lon` fields for administrative units | Coordinate fields are present, but their point semantics and provenance have not yet been established. They have not been systematically compared with ESA-inferred points. | Treating a supplied coordinate as an ESA calculation input, survey-station location or independently validated city centre |
 | **OCHA COD-AB (Egypt)** | UN OCHA, Common Operational Datasets — Administrative Boundaries | Harmonised administrative polygons, P-codes, Arabic and English names | Same objection as above, plus: it is a humanitarian dataset, not an Egyptian survey product. | Treating its gazetteer spellings as ESA's city roster |
 | **Geofabrik / OpenStreetMap extract (Egypt)** | Geofabrik, derived from OSM | `place=city/town` nodes and their centroids | OSM centroids are contributor-placed and are *not* survey control points. A match to an OSM centroid would prove nothing about ESA. | Claiming an OSM centroid "is" the missing coordinate, or validating a fit against it |
 | **GeoNames (Egypt dump)** | GeoNames | Named places with latitude/longitude, population, feature codes | Same class of data as OSM, different provenance. Useful for name reconciliation only. | Coordinate recovery, or any claim that ESA uses GeoNames |
