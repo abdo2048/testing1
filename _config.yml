@@ -12,6 +12,21 @@ description: >-
   of Survey's published prayer-time calculations and historical timetable.
 lang: en
 
+# Untagged pages default to the English reading experience; page-level
+# `lang: ar` overrides this on corresponding Arabic routes.
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      lang: en
+      direction: ltr
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+
 # Just the Docs, pinned. The site is built by GitHub's own Pages runner, which
 # ships `github-pages` 232 (Jekyll 3.10.0, Liquid 4.0.4). 0.12.0 is the newest
 # Just the Docs release that is satisfied by that lock. Do not float this to a
@@ -76,9 +91,3 @@ exclude:
   - Gemfile.lock
   - .github
 
-defaults:
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: default
