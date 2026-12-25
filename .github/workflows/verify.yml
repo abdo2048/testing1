@@ -36,7 +36,7 @@ on:
     - cron: '0 4 1 * *'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -151,6 +151,15 @@ jobs:
       - name: the SPA port matches the NREL reference tables
         run: node scripts/probe_spa_selfcheck.mjs --check
 
+      # Compile the public Jekyll site on every verified branch/PR as well as
+      # on main. This catches broken Liquid, front matter and custom Sass before
+      # a documentation change is merged. Publishing remains in pages.yml.
+      - name: the public research site builds
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
       # The readers are deterministic. If a run dirtied the tree, a script
       # gained a side effect and the next clone will not match this one.
       - name: scoring scripts write nothing
@@ -164,6 +173,8 @@ jobs:
   harvest:
     name: harvest and resync
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     steps:
       - uses: actions/checkout@v4

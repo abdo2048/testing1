@@ -26,7 +26,7 @@ This report tests that belief against the full tracked export: **2,191 dates × 
 
 The conclusion, stated up front:
 
-> **ESA's method is the standard Egyptian textbook method, and it is fully recoverable from the published output alone.** Every city's coordinates can be recovered to a few kilometres and every angular parameter to within ±0.03°. A reconstruction built only from those recovered parameters reproduces **89.25 % of the 696,894 values exactly and 99.82 % within ±1 minute** — and, outside every fit, **96.93 % exactly of the Authority's own 2027 calendar** on the clean 75-city subset (93.24 % over all 78 cities; 2027 was used once for method selection, D-030, so this is forward validation rather than a blind final test). The residual **0.18 %** is not a secret term: part of it is ESA's own data-entry errors, documented in §12, and part is the minute boundary, documented in §8.5.
+> **ESA's method is the standard Egyptian textbook method, and it is recoverable from the published output.** Every city's coordinates can be inferred to a few kilometres and every angular parameter to within ±0.03°. A reconstruction built from those recovered parameters reproduces **89.25 % of the 696,894 values exactly and 99.82 % within ±1 minute** on the historical scoring sample. On the clean 75-city subset of ESA's 2027 calendar it reaches **96.93 % exact** (93.24 % over all 78 cities). The numerical parameters were fitted without 2027, but the calendar was consulted once for D-030 Asr method selection; this is forward validation, not a blind final test. The residual **0.18 %** is not a secret term: part of it is ESA's own data-entry errors, documented in §12, and part is the minute boundary, documented in §8.5.
 
 If you want to skip: **§7 is the whole answer in one page**; §8 is the accuracy proof; §9 is the interesting part (what the leftover disagreement is); §13 explains what this means for the "we match ESA 100 %" claims made by third-party apps.
 
@@ -435,7 +435,7 @@ This deserves its own section because the project began with a false start here,
 
 ## 11. Independent confirmations from outside the archive
 
-An inversion that only reproduces the data it was fitted on proves little. Every check in this section uses **data the fit never saw** — a 2015 academic paper, a printed Ramadan sheet, another government body, a live re-fetch, and finally the Authority's own 2027 calendar, which turns out to settle the question outright.
+An inversion that only reproduces the data it was fitted on proves little. This section gathers checks outside the numerical fitting sample: a 2015 academic paper, a printed Ramadan sheet, another government body, a live re-fetch, and the Authority's own 2027 calendar. The later D-030 use of 2027 for Asr method selection is disclosed in §8.5; the current v2.1 score is forward validation, not a blind test.
 
 ### 11.1 The 2015 Benha paper's own test case — 6/6 exact, eleven years before the archive
 
