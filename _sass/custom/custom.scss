@@ -65,7 +65,8 @@ body {
   line-height: 1.72;
 }
 
-.main-content { font-size: 1rem; }
+.main-content { font-size: 1.0625rem; }
+html[lang="ar"] .main-content { font-size: 1.125rem; }
 .main-content p,
 .main-content li,
 .main-content td,
@@ -209,6 +210,8 @@ html[dir="rtl"] .side-bar + .main {
 
 @media (max-width: 49.99rem) {
   body { font-size: 16.5px; line-height: 1.68; }
+  .main-content { font-size: 1.03125rem; }
+  html[lang="ar"] .main-content { font-size: 1.0625rem; }
   .language-switcher { padding-inline: 0.4rem; font-size: 0.82rem; }
 }
 @media print {

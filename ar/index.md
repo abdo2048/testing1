@@ -1,5 +1,5 @@
 ---
-title: "النسخة العربية"
+title: "الرئيسية"
 layout: default
 permalink: /ar/
 has_toc: false
@@ -11,6 +11,6 @@ description: "النسخة العربية من مشروع مواقيت الصل�
 nav_order: 1
 ---
 
-# النسخة العربية
+# الرئيسية
 
 {% include translation-pending.html %}

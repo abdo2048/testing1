@@ -158,7 +158,7 @@ jobs:
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
-          destination: ../jekyll-site
+          destination: ${{ runner.temp }}/site
 
       # The readers are deterministic. If a run dirtied the tree, a script
       # gained a side effect and the next clone will not match this one.
