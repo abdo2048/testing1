@@ -537,3 +537,22 @@ on Arabic pages; and the font folder README was published as a sidebar page
 placeholder was shortened to match the site title. Post-fix checks show zero
 horizontal overflow, zero broken internal links, locally loaded Inter/Vazirmatn
 fonts, visible keyboard focus, and all English/Arabic routes rendering.
+
+
+*2026-12-25 (release record) — PR #1 merged and deployed.* No archive rows,
+measurements, model numbers or workbook contents changed. The visual-QA fixes
+were pushed as commit `7f4d253` (PR verification runs 51781897167 and
+51781904346 passed), and PR #1 was squash-merged into `main` as **`72814b7`**
+(`Improve research site design and prepare Arabic layout (#1)`). The post-merge
+`verify` workflow run `51783712383` passed every gate — export/database
+round-trip, workbook rebuild guard, v2.1 and v1 model checks, NREL SPA
+reference, Jekyll build and clean working tree — and the Pages workflow run
+`51784625162` deployed the site at **https://abdo2048.github.io/testing1/**.
+A repeat browser check against the live site (23 page/viewport combinations on
+English and Arabic home, claims and downloads routes at desktop, tablet, mobile
+and 200 % zoom) found zero horizontal overflow, zero failed resources, local
+fonts loaded, working keyboard skip-link in RTL, and the six Downloads checksums
+matching the committed workbooks. The `/ar/...` pages remain pending-translation
+placeholders; real Arabic report prose has not been written yet. The earlier
+2026-12-25 entries above accurately record the pre-merge draft state and are
+left as written.

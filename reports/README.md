@@ -58,8 +58,15 @@ Its result, and the number everything else in this repository hangs from:
 
 | | exact | within ±1 min |
 |---|---|---|
-| era sample, 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
+| era-aware sample, 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
 | 2027 forward validation (consulted once for D-030 method selection), clean 75-city subset, 164,250 values | **96.93 %** | **99.998 %** |
+
+“Era” here is a period in which ESA's stored city-coordinate table stayed
+fixed, not a prayer-time method: the archive shows an early-2022 pilot table,
+the 2023 May–December regression, and the 2024-onward clean table (§12).
+*Era-aware* means each row is scored with the coordinates of the era that
+applied on its date; the sample is 2022-01-01 to the 2026-12-09 scoring cutoff,
+less 334 single-city `منوف` rows that cannot be timezone-anchored (§8.2, §12.9).
 
 **Status: established** for the parameter recovery and the reproduced
 percentages. **Strongly supported** for the horizon convention, which fits two
@@ -206,7 +213,7 @@ These six files are the readable layer. They rest on:
 - `data/esa.sqlite` and `data/export/observations.csv.gz` — the archive itself.
   `node scripts/rebuild_db.mjs --verify` prints `IDENTICAL`.
 
-*This index describes the reports as of 2026-12-24. `README.md` lists the same
-six files in the same order; `RESUME.md`'s shorter report list is the stale one
-where the two disagree. The registry files were added on 2026-12-24 and cite the
-reports rather than replacing them.*
+*This index describes the reports as of 2026-12-25. `README.md` lists the same
+six files in the same order; `RESUME.md` now also lists the two registry files.
+The registry files were added on 2026-12-24 and cite the reports rather than
+replacing them.*

@@ -61,6 +61,7 @@ the verification source of truth.
 | **Archive sync note (2026-12-18)** | `data/esa.sqlite` now has **146,669 rows / 2,191 dates** because harvest run 6 (2026-12-17 22:31–22:37, 22 dates, 1,716 rows) filled **2026-12-10 → 2026-12-31**; `data/export/observations.csv.gz` is still **144,953 rows / 2,169 dates** and has not been re-synced. The 2027 rows are in both (**28,470 rows, 78 cities, 365 dates, 2027-01-01 → 2027-12-31**). **Superseded 2026-12-22 — the export has since been re-synced; see the next row.** |
 | **Archive sync note (2026-12-22)** | **The export caught up.** `data/export/observations.csv.gz` now decompresses to **146,669 rows / 2,191 dates** and `days.csv.gz` to **2,191** — the same data as `data/esa.sqlite`, so `node scripts/rebuild_db.mjs --verify` prints **IDENTICAL**. This supersedes the 2026-12-18 row above, which was correct as of that date. |
 | **Collaboration layer** | **DONE (2026-12-17)** — `AGENTS.md`, `collab/PROTOCOL.md`, `collab/TASKS.md`, `collab/STATE.md`, `collab/judge/{SCORECARD,DECISIONS}.md`, `collab/arena/BRIEF.md`, `collab/qwen/BRIEF.md`. `.github/CODEOWNERS` was written and then **deleted**: it cannot restrict writes, only require review on a PR, and Arena and Qwen have no GitHub accounts (`Qwen` and `Arena` are already taken by unrelated users). Enforcement is the owner being the only committer — see `collab/PROTOCOL.md` §6 |
+| **Public website** | **LIVE (2026-12-25)** — **https://abdo2048.github.io/testing1/** built with Just the Docs, self-hosted Inter/Vazirmatn fonts, and matching English/Arabic routes. PR #1 `Improve research site design and prepare Arabic layout` was squash-merged as **`72814b7`**; post-merge `verify` run 51783712383 passed and gated Pages deployment run 51784625162 succeeded. Arabic `/ar/...` pages are **pending-translation placeholders**; the next publication task is editorial translation of the homepage and executive summary, followed by another RTL browser pass. Site release details are recorded in `collab/STATE.md` and the dated 2026-12-25 entries in `reports/qc.md` |
 
 ---
 
@@ -72,9 +73,13 @@ the verification source of truth.
 | `reports/qc.md` | Data-quality report: coverage, gaps, duplicates, anomalies, integrity checks. Self-contained. |
 | `reports/reverse-engineering.md` | The method report: inversion, recovered parameters, accuracy, residual physics, the Asr answer, all 79 cities. Self-contained. |
 | `reports/salatcalendar-vs-esa.md` | Third-party comparison. **Partially void** (D-033): 10 of 24 cities had no IAC id and were compared against a fallback location — read the banner before trusting any number in it. |
-| `reports/README.md` | **The index.** What each report answers, what evidence it rests on, a four-level status marker on every headline claim, and one list of what the four do *not* establish. |
+| `reports/README.md` | **The index.** What each report answers, what evidence it rests on, a four-level status marker on every headline claim, and one list of what the reports do *not* establish. |
+| `reports/claims.md` | **Claims registry** — the ten claims the reports rest on, each with status, carrying number, source section and falsifier. |
+| `reports/sources-registry.md` | **Sources registry** — material known of and deliberately not incorporated, with provenance and restrictions. |
 | `reports/executive-summary.md` | **The one-page result** for a reader who wants the answer rather than the method. |
 | `reports/dar-alifta.md` | The mirror verdict with dates. Self-contained. |
+| `index.md`, `downloads.md`, `ar/` | **Public site pages** — homepage, annual workbook downloads with provenance/checksums, and pending-translation Arabic route shells. |
+| `data/workbooks/2022.xlsx`–`2027.xlsx` | **Annual prayer-time workbooks** generated from the archive by `scripts/make_workbooks.py`, guarded in CI by `scripts/check_workbooks.py`; times stay real Excel values with `h:mm AM/PM`. |
 | `RESUME.md` | This handoff. |
 | `PLAN.md` | Original phase plan (partly superseded by this file). |
 | `ai_report_gemini.md` | Gemini conversation; claims scored in `FINDINGS.md` §13.2. |
@@ -339,6 +344,13 @@ Deliverables: `data/esa_2027_cairo.xlsx` (6 sheets incl. colour-coded comparison
 
 ## 6. Next tasks, in order
 
+**Current next steps (2026-12-25):**
+1. **Editorial Arabic translation** — translate the homepage and executive summary first, replacing the `/ar/...` pending-translation placeholders with proper Arabic prose; do not mechanically translate the full technical reports.
+2. **Repeat browser visual QA after translation** — check real Arabic tables, formulas and mixed Arabic-English content in RTL at desktop, tablet, mobile and 200 % zoom; the current browser checks only validated the shell and placeholder pages.
+3. **Keep research scope separate** — salatcalendar.com comparison remains deferred pending the owner's export and declared site settings; the 2028 calendar is the next genuinely untouched validation opportunity. Do not reopen v2.1 merely because the website release completed.
+4. **Workbook maintenance** — if a harvest refreshes the archive, regenerate all six workbooks with `python scripts/make_workbooks.py --all`, update the SHA-256 block on `downloads.md`, and let the CI part-level guard verify them.
+
+Historical task list (completed items retained for the record):
 1. ~~QC refetch of the 2023 incident~~ **DONE 2026-12-13** — passed, zero cell differences; the incident is publishable.
 2. ~~Write `reports/qc.md` and `reports/reverse-engineering.md`~~ **DONE 2026-12-13** — plus `reports/dar-alifta.md`; all three written for a stranger reader.
 3. ~~Check `printingmain.aspx`~~ **CLOSED 2026-12-14** — three sibling pages read from `sources/`; printing-sector content only, no calculation material (FINDINGS §13.4.1).
@@ -362,8 +374,11 @@ Read RESUME.md and FINDINGS.md in E:\egyptian general authority of survey prayer
 then continue with collab/STATE.md open questions and collab/TASKS.md
 (A4 closed by ARENA-010; X1 closed by ARENA-011; X2 closed by ARENA-012; Qwen Q7 closed by QWEN-006/QWEN-008;
 imsak/suhoor extraction is out of scope, D-015).
-The four reports in reports/ are complete and self-contained, and `reports/README.md` indexes
-them — read that first, or `reports/executive-summary.md` for the one-page result. `FINDINGS.md` has the full evidence trail.
+The reports in reports/ are complete and self-contained; `reports/README.md` indexes
+the four reports plus the `claims.md` and `sources-registry.md` lookup files — read that
+first, or `reports/executive-summary.md` for the one-page result. `FINDINGS.md` has the
+full evidence trail. The public site is https://abdo2048.github.io/testing1/ (PR #1,
+merge `72814b7`); Arabic pages are placeholders awaiting editorial translation.
 ```
 
 Environment: Windows, Node **v26.13.1** (built-in `node:sqlite`, no native deps), ESM `.mjs`, working dir `scripts/`, DB at `../data/esa.sqlite`.

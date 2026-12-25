@@ -391,3 +391,21 @@ also uses the shorter site title. Post-fix checks show zero horizontal overflow,
 zero broken internal links, local fonts loaded, visible keyboard focus, and
 matching English/Arabic routes. No scientific data, model measurements,
 workbooks or the archived ESA key/source captures were touched.
+
+**Release complete (2026-12-25).** This supersedes the earlier “PR #1 remains
+a draft” paragraph above, which records the state before browser review. The
+visual-QA fixes were committed on the PR branch (`7f4d253`), both PR checks
+passed (push run 51781897167, PR run 51781904346), and PR #1 was squash-merged
+into `main` as **`72814b7`** (`Improve research site design and prepare Arabic
+layout (#1)`). Post-merge verification passed on `main` (run 51783712383:
+database round-trip, workbook guard, v2.1 and v1 model checks, NREL SPA check,
+Jekyll build, clean-tree gate), and the gated Pages workflow deployed
+successfully (run 51784625162). Live site:
+**https://abdo2048.github.io/testing1/** — English and Arabic routes serving,
+locally hosted fonts loaded, downloads checksums matching the committed
+workbooks. The eleven `/ar/...` pages remain pending-translation placeholder
+shells; no report has been translated yet. The next publication task is
+editorial Arabic translation of the homepage and executive summary, followed
+by another RTL visual pass once real Arabic tables and mixed text are present.
+The archived ESA Google API key/source captures, the six workbooks and their
+`h:mm AM/PM` display contract are unchanged.
