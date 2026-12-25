@@ -58,19 +58,21 @@ falls outside it by design. The arithmetic closes exactly —
 
 ---
 
-### C-03 — The method survives a year it never saw
+### C-03 — v2.1 performs at 96.93 % exact on 2027 forward-validation data
 
 | | |
 |---|---|
 | **Status** | Established |
-| **Number** | **96.93 % exact / 99.998 % within ±1 min** on a held-out, clean 75-city subset of 2027 (164,250 values) |
-| **Evidence** | `reports/reverse-engineering.md` §12.9, §12.19; `FINDINGS.md` §12.17 |
-| **Falsifier** | A 2028 table that scores far below this. 2028 is the next genuinely untouched calendar — see C-09. |
+| **Number** | **96.93 % exact / 99.998 % within ±1 min** on the clean 75-city subset of ESA's 2027 calendar (164,250 values). 2027 was excluded from numerical parameter fitting but consulted once during D-030 Asr method selection. |
+| **Evidence** | `reports/reverse-engineering.md` §8.5, §11.6; `FINDINGS.md` §12.19; decision D-030 |
+| **Falsifier** | A reproducible error in the reported 2027 score, or a materially poorer result on the next untouched calendar. 2028 is the next genuinely untouched calendar — see C-09. |
 
-The 2027 number is *higher* than the era number, and that is not a paradox: 2027
-is a clean single-table year, while the era sample spans a 2024 coordinate-registry
-switch that penalises the fit in 18 cities (C-05). A held-out year can beat the
-training-era average when the training era is dirtier than the test.
+The 2027 number is *higher* than the era number, and that is not a paradox: the
+historical sample spans a 2024 coordinate-registry switch that penalises the fit
+in 18 cities (C-05), while the 2027 comparison uses a clean 75-city subset.
+However, 2027 is **not a blind test**: numerical parameter fitting excluded it,
+but D-030 consulted it once to choose the Asr convention. The 96.93 % figure is
+therefore forward validation after method selection, not an untouched hold-out.
 
 ---
 

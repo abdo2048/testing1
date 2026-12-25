@@ -31,6 +31,9 @@ __pycache__/
 .venv/
 venv/
 
+# --- Jekyll output ---------------------------------------------------------
+/_site/
+
 # --- Scratch --------------------------------------------------------------
 # Working files that scripts write on the way to a results file. The results
 # files are tracked; these are the leftovers.

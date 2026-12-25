@@ -317,7 +317,7 @@ Note Asr's bias is **+4 s**, not the ~15 minutes a wrong shadow rule would produ
 
 ESA changed its coordinate table several times (§12). A single global fit cannot be right for all eras. Refitting longitude and latitude **per city per era** — which models what ESA's own database actually held at each point in time — is the right shape for the fit, and `scripts/eras.mjs` scores it. On the 696,894-value sample it returns **80.24 % exact / 99.667 % within ±1 minute**.
 
-That figure is correct arithmetic for the model it scores, and it was the project's headline until the evaluation instant of the declination was examined (§8.4). The corrected model, `scripts/eras_v2.mjs`, scores the same sample at **89.25 % exact / 99.82 % within ±1 minute** and, held out, **96.93 % exact / 99.998 %** on the clean 75-city subset of the Authority's own 2027 calendar (93.24 % / 96.61 % over all 78 cities). The models are reported side by side in §8.5, so no reader has to guess which number belongs to which method.
+That figure is correct arithmetic for the model it scores, and it was the project's headline until the evaluation instant of the declination was examined (§8.4). The corrected model, `scripts/eras_v2.mjs`, scores the same sample at **89.25 % exact / 99.82 % within ±1 minute** and, on 2027 forward-validation data, **96.93 % exact / 99.998 %** on the clean 75-city subset of the Authority's own calendar (93.24 % / 96.61 % over all 78 cities). The models are reported side by side in §8.5, so no reader has to guess which number belongs to which method.
 
 The sample is 116,483 rows minus the 334 single-city `منوف` rows of 2022-02 → 2022-12, which cannot be timezone-anchored (§12.2): **116,149 rows × 6 = 696,894 values**, all scored. (§12.9 reconciles this sample against the 79-city per-city fit, which has a different denominator.)
 
@@ -498,7 +498,7 @@ Two properties of the file corroborate that its provenance is the Authority's ow
 
 **Two of the 75 blocks are not cities.** A column that runs from page one to page two keeps its header only on the first page; the tail lands under a mangled label whose trailing digits are page counters. `سيدي بر ي` survives with 3 rows that agree **18/18** with سيدى برانى, and `شالتيى` with 1 row that agrees **6/6** with شلاتين. Both are reported and excluded from the totals, since their values are already counted under the city whose column they continue.
 
-### 11.6 The same file as a forward prediction — 150,636 values, 99.99 % within one minute
+### 11.6 The initial v2.0 forward prediction — 150,636 values, 99.99 % within one minute
 
 The check above settles what the file **is**. A different and still worthwhile question is whether the **method** was correctly understood — because a method is what lets anyone compute a year the Authority has not yet published.
 
@@ -516,7 +516,7 @@ The comparison is complicated by the fact that the file's city labels are badly 
 
 Three observations make this more than a good score.
 
-**The exact rate is the tightest evidence in this table, not the weakest.** The model scored 81.2 % exact on the data it was fitted to (§8.3) and 84.9 % here. If the 2027 table had scored 99 % exact, that would mean both sources share a rounding artefact and nothing more; landing at the fitted noise floor is what a correct re-implementation looks like. Under the corrected evaluation instant of §8.4 the same test on the Authority's live 2027 calendar reaches **96.93 % exact / 99.998 % within a minute** over 164,250 values (clean 75-city subset; 93.24 % / 96.61 % over all 170,820) (§8.5), which is the highest out-of-sample agreement recorded anywhere in this project.
+**The exact rate is the tightest evidence in this table, not the weakest.** The model scored 81.2 % exact on the data it was fitted to (§8.3) and 84.9 % here. If the 2027 table had scored 99 % exact, that would mean both sources share a rounding artefact and nothing more; landing at the fitted noise floor is what a correct re-implementation looks like. Under the corrected evaluation instant of §8.4 the same test on the Authority's live 2027 calendar reaches **96.93 % exact / 99.998 % within a minute** over 164,250 values (clean 75-city subset; 93.24 % / 96.61 % over all 170,820) (§8.5), which is the highest forward-validation agreement recorded for the corrected v2.1 model. Because the calendar was later consulted once during D-030 method selection, this is not a blind-test result; see §8.5.
 
 **Rounding is confirmed as nearest-minute, not truncation.** The obvious alternative explanation for a large "+1 minute" shoulder is that ESA floors where we round. Testing raw floor / round / ceil against the printed minute over 7,298 values per prayer (`scripts/pdf685_rounding.mjs`): floor and ceil both land near 50 % — a coin flip — while round lands at the same figures the model already produces. Mean residuals are −0.04 to +0.06 minutes. **There is no truncation convention, and nothing in the model needs correcting.**
 

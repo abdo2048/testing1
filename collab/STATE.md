@@ -333,3 +333,15 @@ checksums are unchanged.
     in hand the comparison becomes controlled — their declared inputs against ours —
     and the ten cities are recomputed rather than guessed. The other 14 cities
     (21–64 % exact) stand and are unaffected.
+
+
+## Workbook display contract (2026-12-25)
+
+The six annual workbooks in `data/workbooks/` keep the six prayer-time columns as
+**real Excel time values**, displayed with the number format `h:mm AM/PM`. This is
+the canonical reader-facing format. Do not convert these cells to text, remove
+the AM/PM marker, or add hidden numeric helper columns: the time values already
+support sorting, arithmetic and filtering. Any future workbook regeneration must
+preserve this format and refresh the SHA-256 block on `downloads.md`; the existing
+part-level CI guard remains necessary because zlib can produce different ZIP
+container bytes across platforms while the workbook parts and cells are identical.

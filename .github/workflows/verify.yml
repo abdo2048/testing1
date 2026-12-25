@@ -53,14 +53,14 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name != 'schedule'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
       # The workbook guard is Python (openpyxl), same writer as the generator.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -131,8 +131,8 @@ jobs:
           # fitted tier, definitional sample
           grep -q '621974/696894 = 89.249%' /tmp/eras.txt || { echo "::error::fitted exact moved off 89.249%"; fail=1; }
           grep -q '695648/696894 = 99.821%' /tmp/eras.txt || { echo "::error::fitted within-1-min moved off 99.821%"; fail=1; }
-          # 2027 held out, label-swapped cities removed
-          grep -q '159201/164250 = 96.926%' /tmp/eras.txt || { echo "::error::held-out 2027 exact moved off 96.926%"; fail=1; }
+          # 2027 forward validation, label-swapped cities removed
+          grep -q '159201/164250 = 96.926%' /tmp/eras.txt || { echo "::error::2027 forward-validation exact moved off 96.926%"; fail=1; }
           # Asr convention (D-030): noon-shadow target, per-prayer fitted line
           grep -q 'asr      def  92.049 /  99.841    2027  96.584 / 100.000' /tmp/eras.txt || { echo "::error::the Asr noon-shadow convention moved"; fail=1; }
           if [ "$fail" != 0 ]; then
@@ -158,7 +158,7 @@ jobs:
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
-          destination: ./_site
+          destination: ${{ runner.temp }}/site
 
       # The readers are deterministic. If a run dirtied the tree, a script
       # gained a side effect and the next clone will not match this one.
@@ -177,12 +177,12 @@ jobs:
       contents: write
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The harvest commits its own output, so it needs the token to write.
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
