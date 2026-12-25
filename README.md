@@ -73,13 +73,14 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
   Authority's own output, as any reconstruction must be.
 - **A leaked 2027 annual table is the Authority's own calendar**, value for
   value: **157,314 of 157,320 values identical to the live site**, compared
-  directly with no model in between. Scored as a forward prediction — the
-  parameters fitted only on 2022–2026, asked to produce 2027 unaided — the same
-  method lands at **96.93 % exact / 99.998 % ±1** on 164,250 values, i.e. at its
-  own fitted noise floor rather than below it. 2027 is a **forward validation
-  set**, not an untouched blind test: the historical coordinates and parameters
-  were fitted without 2027, but 2027 was used *once* during v2.1 Asr method
-  selection (D-030). The next independent validation is the 2028 calendar.
+  directly with no model in between. The current v2.1 reconstruction reaches
+  **96.93 % exact / 99.998 % ±1** on the clean 164,250-value subset, at its own
+  fitted noise floor rather than below it. The numerical parameters were fitted
+  without 2027, but D-030 consulted that calendar *once* to choose the Asr
+  convention. The v2.1 score is therefore **forward validation, not an
+  unaided prediction or untouched blind test**. The initial v2.0 comparison was
+  a genuine forward prediction before that method-selection step. The next
+  independent validation is the untouched 2028 calendar.
 - **The horizon is flat.** Any elevation term is rejected: a free horizon fits
   at **0.844°** (p10 0.841, p90 0.847), implying ≤ 0.2 m of height, and 0 of 78
   cities want more than 100 m. Inverting the horizon under the corrected model
