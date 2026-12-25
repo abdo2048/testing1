@@ -4,8 +4,4 @@
   // Set language and reading direction before the document body is rendered.
   document.documentElement.setAttribute("lang", {{ page_lang | jsonify }});
   document.documentElement.setAttribute("dir", {{ page_direction | jsonify }});
-  if ({{ page_lang | jsonify }} === "ar") {
-    const siteTitle = document.querySelector(".side-bar .site-title");
-    if (siteTitle) siteTitle.setAttribute("href", {{ '/ar/' | relative_url | jsonify }});
-  }
 </script>

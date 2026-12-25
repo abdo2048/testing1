@@ -20,3 +20,10 @@
     </a>
   </nav>
 {% endif %}
+<script>
+  // The sidebar has been rendered before the main header include runs.
+  {% if current_lang == "ar" %}
+    const siteTitle = document.querySelector(".side-bar .site-title");
+    if (siteTitle) siteTitle.setAttribute("href", {{ '/ar/' | relative_url | jsonify }});
+  {% endif %}
+</script>
