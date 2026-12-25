@@ -154,6 +154,9 @@ a:hover,
 }
 .translation-pending p:last-child { margin-bottom: 0; }
 
+html[lang="ar"] .site-nav-language--en { display: none !important; }
+html:not([lang="ar"]) .site-nav-language--ar { display: none !important; }
+
 html[lang="ar"] body,
 html[lang="ar"] .side-bar,
 html[lang="ar"] .main-header,
