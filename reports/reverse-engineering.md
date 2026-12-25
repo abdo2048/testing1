@@ -353,7 +353,7 @@ Scoring is otherwise unchanged: same 696,894 values, same window, same era-speci
 
 **Dhuhr is unchanged to the digit.** That is the control the old argument was missing: Dhuhr *is* solar noon, so its declination was already being evaluated at the correct instant, and a change that only fixes the evaluation instant must leave it alone. It does. Every prayer with a non-horizontal hour angle improves, and the two steepest twilight angles — the ones most sensitive to a declination error — improve most.
 
-The equation of time is subject to the same defect, and refreshing it at the event instant as well (rather than only the declination) is worth a further **+1.51 points** on the held-out year.
+The equation of time is subject to the same defect, and refreshing it at the event instant as well (rather than only the declination) is worth a further **+1.51 points** on the 2027 forward-validation sample.
 
 **The angles were never 19.52° / 17.53°.** Inverting each prayer for its effective horizon under the corrected model returns Fajr **−19.513°** and Isha **−17.510°** — the nominal values to within 0.013° and 0.010°. The spread of that inverted horizon across cities is **0.0067°**, so it is a universal constant, not an elevation effect. The canonical angles are **19.5° and 17.5° exactly, with no per-city fitting**: the corrected model is more accurate than the per-city fit while carrying 158 fewer parameters.
 
@@ -361,7 +361,7 @@ The equation of time is subject to the same defect, and refreshing it at the eve
 
 `scripts/eras_v2.mjs` prints two tiers, so a physical reading and a tuned reading are never confused. It is the canonical model (v2.1); the earlier rows are kept for scale:
 
-| | 696,894 scored values | 2027 held out, all cities | 2027 held out, the three mislabelled cities removed |
+| | 696,894 scored values | 2027 forward validation, all cities | 2027 forward validation, clean 75-city subset |
 |---|---|---|---|
 | Declination at noon (`scripts/eras.mjs`, v1) | 80.240 % / 99.667 % | 80.691 % | — |
 | Event-instant model, physical tier (v2.0) — horizon −0.833°, no free parameters | 87.359 % / 99.803 % | 90.433 % / 96.598 % | 94.006 % / 99.998 % |
@@ -375,7 +375,7 @@ The **physical tier invents nothing**: −0.833° is the textbook refraction-plu
 
 **The 2027 result is forward validation, not a blind test.** The numerical parameters were fitted on 2022-01-01 → 2026-12-09, without 2027. During D-030, however, the 2027 calendar was consulted once to choose the Asr convention. The corrected v2.1 model scores **96.93 % exact** on the clean 75-city subset (93.24 % over all 78 cities); the v2.0 step improved that block by 8.66 points over the noon model, and the v2.1 Asr correction adds a further 0.81. This measures performance beyond the numerical fitting period, but it is not an untouched final test. 2028 is the next blind calendar.
 
-**The horizon.** A nested grid with latitudes refitted at every point peaks at **−0.845°**, with an interior peak and a top flat to 0.02 point across −0.841…−0.849. Recovering −0.845° independently from the published output, and finding that it raises both the in-sample and the held-out rates, is what separates it from a tuned constant.
+**The horizon.** A nested grid with latitudes refitted at every point peaks at **−0.845°**, with an interior peak and a top flat to 0.02 point across −0.841…−0.849. Recovering −0.845° independently from the published output, and finding that it raises both the in-sample and the 2027 forward-validation rates, is what separates it from a tuned constant.
 
 **The latitude bias is compensation, and is labelled as such.** Comparing three latitude estimates against the independent per-city reference of §8.3: the geometric day-length fitter used here is *unbiased* (mean −0.002°, sd 0.005°), so it is recovering geography. Refining latitude per city, by contrast, moves **away** from that reference in 78 of 79 cities by about +0.021° north, while leaving longitude unbiased. A one-sided pull with an unbiased orthogonal component is a model absorbing a bias, not recovering coordinates. One global parameter therefore replaces 156 per-city corrections and recovers **1.377 of the 1.978 points** those corrections buy — 70 % of the gain for 1/156 of the parameters. The refined coordinates are never published as measured city positions, because they are not.
 

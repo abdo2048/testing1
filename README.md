@@ -14,10 +14,11 @@ declination while the hour angle is solved at the event's own declination.
 Reconstructed from the numbers alone, it reproduces **89.25 % of the 696,894
 values in the era-scored sample exactly and 99.82 % within one minute** at the
 fitted horizon (−0.845°, latitude bias +0.020°), and **87.88 % / 99.80 %** at the
-physical horizon (−0.833°, zero bias) with no free parameter. Kept out of every fit
-with one disclosed exception — 2027 was consulted once to choose the Asr convention
-(§4) — it reproduces **96.93 % of the Authority's own 2027 calendar exactly, 99.998 %
-within one minute** on the 164,250 values whose city labels are sound
+physical horizon (−0.833°, zero bias) with no free parameter. The numerical
+parameters were fitted without 2027, but that calendar was consulted once during
+D-030 method selection to choose the Asr convention. The result is forward
+validation, not a blind test: it reproduces **96.93 % of the Authority's own 2027
+calendar exactly, 99.998 % within one minute** on the 164,250 values whose city labels are sound
 (**93.24 % / 96.61 %** keeping all 170,820, because three of the 2027 city
 blocks are published with another city's coordinates — that defect is measured
 and named in §12, not smoothed away); the physical tier gives **94.65 / 99.998**

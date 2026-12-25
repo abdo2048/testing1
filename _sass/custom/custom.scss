@@ -1,6 +1,4 @@
 // ESA research site typography, contrast and RTL foundations.
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap");
-
 body,
 .side-bar,
 .main-header,
@@ -24,6 +22,12 @@ body {
   font-size: 17px;
   line-height: 1.72;
 }
+
+.main-content { font-size: 1rem; }
+.main-content p,
+.main-content li,
+.main-content td,
+.main-content th { font-size: inherit; }
 
 .main-content h1,
 .main-content h2,
@@ -126,6 +130,29 @@ html[dir="rtl"] [dir="ltr"] {
   unicode-bidi: isolate;
 }
 html[dir="rtl"] .language-switcher { direction: rtl; }
+
+// Mirror the fixed sidebar for Arabic reading while leaving the English
+// layout unchanged. Use Just the Docs' own width variables for alignment.
+html[dir="rtl"] .side-bar {
+  @include mq(md) {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: $border $border-color;
+  }
+}
+html[dir="rtl"] .side-bar + .main {
+  @include mq(md) {
+    margin-left: 0;
+    margin-right: $nav-width-md;
+  }
+  @include mq(lg) {
+    margin-right: Max(
+      #{$nav-width},
+      calc((100% - #{$nav-width + $content-width}) / 2 + #{$nav-width})
+    );
+  }
+}
 
 @media (max-width: 49.99rem) {
   body { font-size: 16.5px; line-height: 1.68; }
