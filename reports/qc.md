@@ -548,11 +548,26 @@ were pushed as commit `7f4d253` (PR verification runs 51781897167 and
 round-trip, workbook rebuild guard, v2.1 and v1 model checks, NREL SPA
 reference, Jekyll build and clean working tree — and the Pages workflow run
 `51784625162` deployed the site at **https://abdo2048.github.io/testing1/**.
-A repeat browser check against the live site (23 page/viewport combinations on
-English and Arabic home, claims and downloads routes at desktop, tablet, mobile
-and 200 % zoom) found zero horizontal overflow, zero failed resources, local
-fonts loaded, working keyboard skip-link in RTL, and the six Downloads checksums
-matching the committed workbooks. The `/ar/...` pages remain pending-translation
-placeholders; real Arabic report prose has not been written yet. The earlier
-2026-12-25 entries above accurately record the pre-merge draft state and are
-left as written.
+A repeat browser check against the live site deployed from `72814b7` (23
+page/viewport combinations on English and Arabic home, claims and downloads
+routes at desktop, tablet, mobile and 200 % zoom) found zero horizontal
+overflow, zero failed resources, local fonts loaded, working keyboard skip-link
+in RTL, and the six Downloads checksums matching the committed workbooks. The
+later documentation-only commit `8115dce` was verified by workflow run
+`51790408133`, deployed by Pages run `51792041033`, and checked on the live
+`/reports/` page (HTTP 200 with the updated wording); the full 23-combination
+browser pass was not repeated for that documentation-only change. The `/ar/...`
+pages remain pending-translation placeholders; real Arabic report prose has not
+been written yet. The earlier 2026-12-25 entries above accurately record the
+pre-merge draft state and are left as written.
+
+*2026-12-25 (documentation sync).* A review of the live release found that the
+executive summary and `reports/README.md` still described the ~8-second
+afternoon bias as an open limit even though D-027 and `FINDINGS.md` §12.16
+withdrew it. Both public summaries now record the withdrawal and leave only
+the unexplained eastward coordinate offset open; the detailed report and
+historical entries are unchanged. The scoring-table label was changed to
+**historical sample (period-specific city coordinates)**, with “coordinate era”
+defined as a per-city stable period and a note that boundaries can differ by
+city. No archive row, measurement, model number, workbook or code changed;
+the site was rebuilt from the edited documentation.

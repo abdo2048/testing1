@@ -54,7 +54,8 @@ omitted three city-days, and there is no usable Hijri column.
 | Rounding | nearest minute |
 | Hidden margin | **none** — the 1975 ±5-minute precaution is absent from every modern channel |
 
-Reproduction, on the harvested 2022–2026 era sample:
+Reproduction, on the 2022–2026 historical sample with period-specific city
+coordinates:
 
 **89.25 % exact · 99.82 % within ±1 minute** (116,149 rows / 696,894 values).
 
@@ -127,9 +128,11 @@ errors.
 2. **Coordinates are not recovered to survey precision** — longitudes to ±0.02°,
    latitudes only to ±0.4°.
 3. **Nothing is claimed before 2022.** The archive starts there.
-4. **A residual ~8-second afternoon bias and a few-kilometre eastward coordinate
-   offset are visible and unexplained.** Both are recorded as open rather than
-   absorbed into the model.
+4. **A residual few-kilometre eastward coordinate offset is visible and
+   unexplained.** It is recorded as open rather than absorbed into the model.
+   The earlier ~8-second afternoon-bias reading was withdrawn: the corrected
+   model's fitted means are flat (Maghrib −0.0085 min, Isha +0.0004 min;
+   D-027, FINDINGS §12.16).
 5. **Whether −0.833° or −0.845° is ESA's effective horizon is not separable** from
    minute-valued data. Closing it needs unrounded seconds from the Authority.
 

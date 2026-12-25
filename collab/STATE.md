@@ -247,8 +247,11 @@ checksums are unchanged.
 
 ## What is genuinely open
 
-1. **The residual ~8-second afternoon bias.** Low value, no accessible ground
-   truth finer than a minute exists. §4a of `RESUME.md`.
+1. ~~**The residual ~8-second afternoon bias.**~~ **Closed 2026-12-20 — not a
+   finding (D-027, FINDINGS §12.16).** Under the corrected model the fitted
+   residual means are maghrib −0.0085 min and isha +0.0004 min over 696,894
+   values; there is no constant afternoon bias. The related open item is the
+   eastward coordinate offset in item 3.
 2. **The 2023 wrong-coordinate table** — does it correspond to a published
    gazetteer, or to projected/planned-town coordinates? Would explain why the
    `الجديدة` new towns are over-represented in it. Also open: why the wrong table
@@ -409,3 +412,20 @@ editorial Arabic translation of the homepage and executive summary, followed
 by another RTL visual pass once real Arabic tables and mixed text are present.
 The archived ESA Google API key/source captures, the six workbooks and their
 `h:mm AM/PM` display contract are unchanged.
+
+**Documentation sync (2026-12-25, following review of the live release).** A
+public-summary review caught two statements that had not caught up with D-027
+and a wording gap: the executive summary and `reports/README.md` still listed
+the withdrawn ~8-second afternoon bias as an open limit, and QC wording could
+read as if the full 23-combination browser pass had been repeated after the
+documentation-only deployment. `reports/README.md` and
+`reports/executive-summary.md` now record the bias as withdrawn and leave only
+the unexplained eastward coordinate offset open; the historical discussion in
+`FINDINGS.md` and `reports/reverse-engineering.md` is left intact. The sample
+label is now **historical sample (period-specific city coordinates)** with
+“coordinate era” defined per city and a note that transition dates can differ
+by city. `reports/qc.md` distinguishes the browser pass against the live
+`72814b7` site from the `/reports/` spot-check of the documentation-only
+`8115dce` deployment. No archive rows, model numbers, workbooks or code
+changed. The local main working tree was updated after this review and pushed
+to `main`; `verify` and Pages then rebuilt the site from the new commit.

@@ -24,7 +24,7 @@ translation_status: pending
 
 There is a widespread belief in Egypt that the prayer times printed by the **Egyptian General Authority of Survey** ("الهيئة المصرية العامة للمساحة", hereinafter **ESA**) are produced by a method that outsiders cannot reproduce — and therefore that only copying ESA's own numbers, minute for minute, can give a "correct" result.
 
-This report tests that belief against the full tracked export: **2,191 dates × up to 82 cities = 146,669 published rows and 880,014 individual times**, collected directly from ESA's own website and from the Authority's 2027 calendar as it was published. The accuracy statistics are scored on the **era-aware sample of 116,149 rows / 696,894 values** (§8.2); the difference is accounted for, line by line, in §12.9.
+This report tests that belief against the full tracked export: **2,191 dates × up to 82 cities = 146,669 published rows and 880,014 individual times**, collected directly from ESA's own website and from the Authority's 2027 calendar as it was published. The accuracy statistics are scored on the **historical sample with period-specific city coordinates (the era-aware sample) of 116,149 rows / 696,894 values** (§8.2); the difference is accounted for, line by line, in §12.9.
 
 The conclusion, stated up front:
 
@@ -317,7 +317,7 @@ Note Asr's bias is **+4 s**, not the ~15 minutes a wrong shadow rule would produ
 
 ### 8.2 Era-aware fit — models what ESA actually published
 
-ESA changed its coordinate table several times (§12). A single global fit cannot be right for all eras. Refitting longitude and latitude **per city per era** — which models what ESA's own database actually held at each point in time — is the right shape for the fit, and `scripts/eras.mjs` scores it. On the 696,894-value sample it returns **80.24 % exact / 99.667 % within ±1 minute**.
+ESA changed its coordinate table several times (§12). A **coordinate era** here is a period during which a given city's effective stored coordinate set stayed stable; the boundaries can differ by city. A single global fit cannot be right across all of them. Refitting longitude and latitude **per city per era** — which models what ESA's own database actually held at each point in time — is the right shape for the fit, and `scripts/eras.mjs` scores it. On the 696,894-value sample it returns **80.24 % exact / 99.667 % within ±1 minute**.
 
 That figure is correct arithmetic for the model it scores, and it was the project's headline until the evaluation instant of the declination was examined (§8.4). The corrected model, `scripts/eras_v2.mjs`, scores the same sample at **89.25 % exact / 99.82 % within ±1 minute** and, on 2027 forward-validation data, **96.93 % exact / 99.998 %** on the clean 75-city subset of the Authority's own calendar (93.24 % / 96.61 % over all 78 cities). The models are reported side by side in §8.5, so no reader has to guess which number belongs to which method.
 
@@ -854,7 +854,7 @@ All scripts are Node 26 ESM, no external dependencies except `node:sqlite` (buil
 | What coordinates? | **ESA-inferred per-city reference points**, recoverable to ~2 km in longitude; exact original survey-station identities remain unconfirmed | §6.2, Appendix A |
 | What rounding? | **Nearest minute** | residual histogram (§9); 1975 source (§3) |
 | Any hidden margin? | **None.** The 1975 ±5-minute precaution is absent from every modern channel | 174/174 printed values, zero nonzero 5-min shifts (§11.2) |
-| Can it be reproduced? | **89.25 % exact, 99.82 % ±1 min** over the era sample; **87.88 / 99.80** with no free parameters | §8.5 |
+| Can it be reproduced? | **89.25 % exact, 99.82 % ±1 min** over the historical sample with period-specific city coordinates; **87.88 / 99.80** with no free parameters | §8.5 |
 | Is the leak the Authority's own output? | **Yes — 157,314 of 157,320 values identical, no model in the loop** | §11.5 |
 | How does the method perform on 2027 forward-validation data? | **96.93 % exact, 99.998 % within ±1 min on the clean 75-city subset (164,250 values; 93.24 % / 96.61 % over all 170,820). 2027 was consulted once for D-030 Asr method selection; 2028 is the next untouched calendar.** | §8.5, §11.6 |
 | Why not 100 %? | Minute rounding at the half-minute boundary, and ESA's own impossible rows | §8.5, §12.8 |

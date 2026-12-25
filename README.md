@@ -64,8 +64,9 @@ node scripts/rebuild_db.mjs --verify     # must print IDENTICAL
 
 - **The method**, recovered by solar inversion from the times alone, for all
   79 cities (`data/city_fit.json`): **81.20 % exact / 99.778 % ±1** on the clean
-  2022–2026 era. A corrected evaluation instant then pushes the era-aware
-  reconstruction from **80.24 % to 89.25 % exact** with no free parameter added,
+  2022–2026 period using period-specific city coordinates. A corrected
+  evaluation instant then pushes that historical reconstruction from **80.24 %
+  to 89.25 % exact** with no free parameter added,
   and the per-city twilight angles collapse back to the nominal 19.5° / 17.5°
   they were fitted to absorb. "No free parameter" is a statement about the
   *global* physical constants — horizon and zero latitude bias — not about the

@@ -58,22 +58,29 @@ Its result, and the number everything else in this repository hangs from:
 
 | | exact | within ±1 min |
 |---|---|---|
-| era-aware sample, 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
+| historical sample (period-specific city coordinates), 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
 | 2027 forward validation (consulted once for D-030 method selection), clean 75-city subset, 164,250 values | **96.93 %** | **99.998 %** |
 
-“Era” here is a period in which ESA's stored city-coordinate table stayed
-fixed, not a prayer-time method: the archive shows an early-2022 pilot table,
-the 2023 May–December regression, and the 2024-onward clean table (§12).
-*Era-aware* means each row is scored with the coordinates of the era that
-applied on its date; the sample is 2022-01-01 to the 2026-12-09 scoring cutoff,
-less 334 single-city `منوف` rows that cannot be timezone-anchored (§8.2, §12.9).
+A **coordinate era** is a period during which a given city's effective stored
+coordinate set stayed stable, not a prayer-time method. Boundaries can differ
+from city to city, so the broad archive picture — an early-2022 pilot table,
+corrected 2023 coordinates, the May–December 2023 regression, and the
+2024-onward clean table (§12) — is only an outline; for example, the May 2023
+regression rolled out in staggered steps during 3–18 May. The *historical
+sample* (also called the *era-aware sample* in §8.2 and §12) scores each row
+with the coordinates in force for that city on that date; it runs from
+2022-01-01 to the 2026-12-09 scoring cutoff, less 334 single-city `منوف` rows
+that cannot be timezone-anchored (§8.2, §12.9).
 
-**Status: established** for the parameter recovery and the reproduced
-percentages. **Strongly supported** for the horizon convention, which fits two
-ways and is broken from the alternative by the 2015 worked example (§11.1).
-**Plausible, unresolved** for the ~8-second afternoon residual and for the
-residual few-kilometre eastward coordinate offset — both are visible, neither is
-explained, and §15 states both limits in the report's own words.
+**Status: established** for the parameter recovery, the reproduced
+percentages, and the absence of a constant afternoon bias under the corrected
+model. **Strongly supported** for the horizon convention, which fits two ways
+and is broken from the alternative by the 2015 worked example (§11.1).
+**Plausible, unresolved** for the residual few-kilometre eastward coordinate
+offset — it is visible, not explained, and §15 states the limit in the report's
+own words. The earlier ~8-second afternoon-bias reading was withdrawn after
+D-027 and FINDINGS §12.16 measured flat fitted residual means (Maghrib
+−0.0085 min, Isha +0.0004 min over 696,894 values).
 
 Its most consequential section is §12: **ESA's own output is not always
 self-consistent.** 31 rows of 146,669 (0.021 %) are physically impossible, and 18
