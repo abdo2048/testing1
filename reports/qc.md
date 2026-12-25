@@ -511,3 +511,14 @@ uncompressed parts are identical and fails only on a differing part or cell;
 the Downloads page wording was narrowed accordingly (byte-identical on the same
 platform, content-identical across platforms). Workbook content and checksums
 did not change.
+
+
+*2026-12-25 — documentation and website release candidate (PR #1).* No archive
+rows, source captures, row counts, coverage figures, or invariant results changed
+in this pass. The public-facing documentation was aligned with the final v2.1
+validation history: 2027 was excluded from numerical parameter fitting but was
+consulted once during D-030 Asr method selection, so its v2.1 score is forward
+validation, not a blind test; 2028 is the next untouched calendar. The same PR
+adds the English/Arabic site foundation and locally hosted fonts. These are
+reader-facing changes only; this QC report's measurements and verdict are
+unchanged. The PR is still a draft pending final browser review and merge.

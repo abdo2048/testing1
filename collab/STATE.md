@@ -345,3 +345,38 @@ support sorting, arithmetic and filtering. Any future workbook regeneration must
 preserve this format and refresh the SHA-256 block on `downloads.md`; the existing
 part-level CI guard remains necessary because zlib can produce different ZIP
 container bytes across platforms while the workbook parts and cells are identical.
+
+
+## Website and validation-wording change record (2026-12-25)
+
+PR #1, `gpt/website-design-copy-foundation`, is the reader-facing site and
+consistency pass. It does not change the model, archive/export, source captures,
+annual workbooks, or the workbook display contract above.
+
+- **2027 terminology:** public C-03 and the central report now say
+  **forward validation**, not a blind/untouched test. Numerical parameter fitting
+  excluded 2027, but D-030 consulted the calendar once to select the Asr
+  convention. The original v2.0 prediction is kept as a dated historical
+  experiment; 2028 remains the next untouched calendar. The chronology note at
+  the top of `FINDINGS.md` explains older dated uses of “held out”.
+- **Website:** shorter site identity; higher-contrast typography; locally hosted
+  Inter and Vazirmatn WOFF2 files with OFL licenses; English and Arabic route
+  foundations, per-page translation status, localized navigation/footer/search,
+  and explicit pending-translation notices. No scientific report has been
+  translated yet.
+- **Navigation compatibility:** custom language navigation retains Just the
+  Docs' page hierarchy, `nav_exclude` handling, custom collection navigation
+  and external-link support.
+- **Build/deploy safety:** Jekyll output is outside the checkout during
+  verification; the pinned Sass 3.7-compatible `Max()` spelling is retained;
+  Pages deploys only after successful verification of a push to `main` and
+  checks out that exact commit. PR builds do not publish.
+- **Verification:** commit `bb80ffd` passed both push run 51758408865 and PR
+  run 51758414791. Follow-up navigation/audit edits are a new commit and must
+  pass the workflow again before the PR is considered ready.
+
+PR #1 remains a draft. Browser visual review (desktop, mobile, 200% zoom,
+keyboard navigation and RTL) and the first gated Pages deployment remain
+outstanding. The archived ESA Google API key/source captures are intentionally
+untouched; the six workbook files remain unchanged and retain real Excel times
+formatted `h:mm AM/PM`.
