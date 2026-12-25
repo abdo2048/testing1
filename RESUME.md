@@ -3,7 +3,7 @@
 Handoff note so a new session (or another model) can continue without re-doing the investigation.
 **`FINDINGS.md` is the full report; this file is the "where we are".**
 
-Last updated: 2026-12-20
+Last updated: 2026-12-25
 
 ---
 
@@ -16,6 +16,17 @@ The last minute is closed in public, not in secret: the open-source **Mihrab Met
 We tested that engine against our own archive (it never had it): **100.000 % on the certified 2026 span**, but only **88.6 % exact / 99.82 % within ±1 min** for 2024–2025, and **82.1 %** for 2022–2025 (the 2023 coordinate incident). So the corrections are date-specific polish, not a generalisable model — and that answers the 2027 question.
 
 **As of 2026-12-17 that is no longer the ceiling.** ESA opened all of 2027 through the `praytimes.aspx` postback, the 2027 table was matched to it directly at **170,820 / 170,820 values identical**, and an independent **Mihrab Methods v1** now scores **93.65 % exact / 96.56 % within a minute** over 77 places against it (**98.22 %** on Cairo, beating our 84.16 % generator) — but scores **0 / 2,190 on طابا**, which is the Authority's own longitude error showing up in a third party's output. See §19.11 and §20.8.
+
+## Workbook display decision — D-036 Part B superseded
+
+An earlier D-036 Part B suggestion to remove AM/PM from workbook times and add
+hidden numeric helper columns is **superseded and must not be used**. The annual
+workbooks keep genuine Excel time values with the number format `h:mm AM/PM`.
+Do not convert these cells to text, remove the AM/PM marker, or add hidden helper
+columns. The current values already support sorting and arithmetic. If a future
+generator change regenerates workbooks, preserve this format and refresh the
+SHA-256 block in `downloads.md`; the cross-platform part-level CI guard remains
+the verification source of truth.
 
 ---
 
