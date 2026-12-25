@@ -1,0 +1,13 @@
+{% assign page_lang = page.lang | default: site.lang | default: "en" %}
+{% assign page_direction = page.direction | default: "ltr" %}
+<meta name="page-language" content="{{ page_lang }}">
+<meta name="page-direction" content="{{ page_direction }}">
+<script>
+(function () {
+  var root = document.documentElement;
+  var language = document.querySelector('meta[name="page-language"]');
+  var direction = document.querySelector('meta[name="page-direction"]');
+  if (language && language.content) root.setAttribute("lang", language.content);
+  if (direction && direction.content) root.setAttribute("dir", direction.content);
+})();
+</script>

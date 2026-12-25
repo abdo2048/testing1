@@ -15,7 +15,7 @@ what it is cited for, and what it cannot support.
 
 | Folder | What it holds | Read it for |
 |---|---|---|
-| `esa-2027-table/` | The Authority's own 2027 calendar, as PDF and XLSX | The held-out test set. Everything at §12 was scored against this. |
+| `esa-2027-table/` | The Authority's own 2027 calendar, as PDF and XLSX | Forward-validation data. It was excluded from numerical parameter fitting but consulted once for D-030 Asr method selection; it is not an untouched blind test (§12). |
 | `accurate-times-5.7/` | Eight screenshots of the Accurate Times 5.7 settings screens | The only source whose *parameters* we can read rather than infer (§20.6) |
 | `esa-facebook/` | Two prayer cards published by ESA on Facebook | The two out-of-sample checks that are not the PDF (2024-12-31, 2026-12-14) |
 | `esa-press-pages/` | Three HTML captures of ESA's print-sector pages | The closed lead: proof that printing and calculation are different sectors (§13.4.1) |

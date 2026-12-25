@@ -1,0 +1,12 @@
+{% assign current_lang = page.lang | default: site.lang | default: "en" %}
+{% if current_lang == "ar" %}
+  {% assign switch_target = page.translation_url | default: "/" %}
+  <nav class="language-switcher" aria-label="Language">
+    <a href="{{ switch_target | relative_url }}" lang="en" hreflang="en">English</a>
+  </nav>
+{% else %}
+  {% assign switch_target = page.translation_url | default: "/ar/" %}
+  <nav class="language-switcher" aria-label="Language">
+    <a href="{{ switch_target | relative_url }}" lang="ar" hreflang="ar">العربية <span class="language-switcher__status">قيد الإعداد</span></a>
+  </nav>
+{% endif %}

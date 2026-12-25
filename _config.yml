@@ -6,10 +6,11 @@
 # directories below are excluded deliberately: without them the build would copy
 # hundreds of megabytes of scraped HTML and a bare `node_modules`.
 
-title: ESA prayer times — reverse engineering
+title: ESA Prayer Times
 description: >-
-  How the Egyptian General Authority of Survey computes the prayer times it
-  publishes, recovered from its own published calendar and proved against it.
+  Independent, evidence-led reconstruction of the Egyptian General Authority
+  of Survey's published prayer-time calculations and historical timetable.
+lang: en
 
 # Just the Docs, pinned. The site is built by GitHub's own Pages runner, which
 # ships `github-pages` 232 (Jekyll 3.10.0, Liquid 4.0.4). 0.12.0 is the newest

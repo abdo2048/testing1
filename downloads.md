@@ -7,6 +7,8 @@ description: >-
   The prayer-time archive as files: six annual Excel workbooks generated from the
   Authority's own published calendar, and the gzipped CSV export the whole project
   is rebuilt from.
+lang: en
+direction: ltr
 ---
 
 # Downloads
@@ -18,6 +20,21 @@ modelled — every time in both is a value the Authority published.
 
 The live site does not serve these files itself; they are large binaries and CSV,
 so the links below point at the files in the repository.
+
+## Where these times come from
+
+The workbooks preserve the six times ESA published on its [daily prayer-times
+page](https://www.esa.gov.eg/praytimes.aspx). The archive was collected directly
+from that page through scripted HTTP requests using its ASP.NET WebForms calendar
+postback, in six harvest runs between **2026-12-07 and 2026-12-17**. Each request
+returned the Authority's daily city table; the project did not calculate or
+interpolate the prayer times in these files. The 2027 rows are also ESA-published
+values: they were served as a forward calendar and harvested on **2026-12-16**,
+before those dates occurred.
+
+The tracked CSV export is the source from which the database and annual workbooks
+are rebuilt. The data-quality report documents collection, coverage, re-fetches
+and known gaps: [Data-quality report](reports/qc/).
 
 ---
 

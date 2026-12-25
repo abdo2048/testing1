@@ -3,6 +3,8 @@ title: "Executive summary"
 layout: default
 nav_order: 3
 permalink: /reports/executive-summary/
+lang: en
+direction: ltr
 ---
 
 # Executive summary
@@ -46,7 +48,7 @@ omitted three city-days, and there is no usable Hijri column.
 | Horizon | **−0.833°** physical (fitted −0.845°); flat, **no elevation term** |
 | Solar declination | evaluated at **each prayer's own instant**, not at noon |
 | Asr | **standard Shafi'i** — shadow 1 × object + noon shadow |
-| Coordinates | per-city points recoverable to ~2 km in longitude; their offsets from city centres point to a survey control-point table (inferred, not documented) |
+| Coordinates | ESA-inferred per-city reference points, recoverable to ~2 km in longitude; exact original survey-station identities remain unconfirmed |
 | Rounding | nearest minute |
 | Hidden margin | **none** — the 1975 ±5-minute precaution is absent from every modern channel |
 
@@ -54,20 +56,21 @@ Reproduction, on the harvested 2022–2026 era sample:
 
 **89.25 % exact · 99.82 % within ±1 minute** (116,149 rows / 696,894 values).
 
-## Result 2 — the method survives a year outside the fit
+## Result 2 — 2027 forward validation, with method selection disclosed
 
-The 2027 calendar is real harvested output, not a prediction. Scored as a
-hold-out, on the clean 75-city subset (164,250 values):
+The 2027 calendar is ESA-published output, harvested from the Authority's site
+before the year began; it is not a model prediction. The numerical parameters
+were fitted without 2027. However, the calendar was consulted **once** during
+D-030 method selection to choose the Asr convention. It is therefore forward
+validation relative to the numerical fitting period, **not a completely untouched
+blind test**. On the clean 75-city subset (164,250 values), the v2.1 reconstruction scores:
 
 **96.93 % exact · 99.998 % within ±1 minute.**
 
-Exactness *rises* out of sample, which is the opposite of what a fitted model
-does. The reason is that the era sample includes years when ESA's own table was
-wrong (§below) and 2027 does not.
-
-One disclosure, because it bounds the claim: 2027 was consulted **once**, to choose
-between Asr conventions. Everything else about it was untouched. The next
-genuinely untouched calendar is 2028.
+The exact rate is higher than on the historical scoring sample. That is
+consistent with documented defects in parts of the historical ESA output; it
+should not be read as evidence that 2027 was never consulted. The next genuinely
+untouched calendar is 2028.
 
 ## What moved, and why it matters
 
