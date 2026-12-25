@@ -54,9 +54,9 @@ aux_links:
 aux_links_new_tab: true
 
 footer_content: >-
-  Every number in these reports is re-derivable from the tracked export in the
-  repository. Nothing here is a religious authority; it is a description of what
-  the Authority publishes.
+  <span lang="en" dir="ltr">Every number in these reports is re-derivable from
+  the tracked export in the repository. Nothing here is a religious authority;
+  it is a description of what the Authority publishes.</span>
 
 exclude:
   # Working data and code — hundreds of megabytes, none of it readable prose.
@@ -90,4 +90,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - .github
+  # Author notes for the font folder; the fonts and their OFL licences are
+  # published, but this README should not become a sidebar page.
+  - assets/fonts/README.md
 

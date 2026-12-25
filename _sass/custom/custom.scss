@@ -202,6 +202,18 @@ html[dir="rtl"] [dir="ltr"] {
 }
 html[dir="rtl"] .language-switcher { direction: rtl; }
 
+// Just the Docs hides its skip link off the left edge, which becomes a
+// 999px-wide horizontal scroll band once the reading direction is RTL.
+html[dir="rtl"] a.skip-to-main {
+  left: auto;
+  right: -999px;
+}
+html[dir="rtl"] a.skip-to-main:focus,
+html[dir="rtl"] a.skip-to-main:active {
+  right: auto;
+  left: 0;
+}
+
 // Mirror the fixed sidebar for Arabic reading while leaving the English
 // layout unchanged. Use Just the Docs' own width variables for alignment.
 html[dir="rtl"] .side-bar {
@@ -227,9 +239,14 @@ html[dir="rtl"] .side-bar + .main {
 }
 
 @media (max-width: 49.99rem) {
+  // Just the Docs drops the root font size to 14px below 500px, which shrinks
+  // body copy and tables to 10–14px. Keep the same 16px root as wider screens.
+  html { font-size: 1rem !important; }
   body { font-size: 16.5px; line-height: 1.68; }
   .main-content { font-size: 1.03125rem; }
   html[lang="ar"] .main-content { font-size: 1.0625rem; }
+  .main-content th,
+  .main-content td { font-size: 0.875rem !important; }
   .language-switcher { padding-inline: 0.4rem; font-size: 0.82rem; }
 }
 @media print {

@@ -522,3 +522,18 @@ validation, not a blind test; 2028 is the next untouched calendar. The same PR
 adds the English/Arabic site foundation and locally hosted fonts. These are
 reader-facing changes only; this QC report's measurements and verdict are
 unchanged. The PR is still a draft pending final browser review and merge.
+
+
+*2026-12-25 (later the same day) — browser visual review of PR #1.* The rebuilt
+site was inspected in headless Chrome at 1280 px, 768 px, 375 px and 200 % zoom
+on English and Arabic home, claims and downloads routes. No archive measurement
+changed. Four reader-facing defects were fixed: Just the Docs' off-left skip
+link produced a 999 px horizontal scroll band on every RTL page (now mirrored
+to the right edge with the focused link visible); the theme's 14 px mobile root
+made body copy and tables as small as 10.5 px (restored to a 16 px root with
+14 px table cells); the shared English footer sentence was not direction-isolated
+on Arabic pages; and the font folder README was published as a sidebar page
+(now excluded, with the fonts and OFL licences still served). The English search
+placeholder was shortened to match the site title. Post-fix checks show zero
+horizontal overflow, zero broken internal links, locally loaded Inter/Vazirmatn
+fonts, visible keyboard focus, and all English/Arabic routes rendering.

@@ -380,3 +380,14 @@ keyboard navigation and RTL) and the first gated Pages deployment remain
 outstanding. The archived ESA Google API key/source captures are intentionally
 untouched; the six workbook files remain unchanged and retain real Excel times
 formatted `h:mm AM/PM`.
+
+**Browser visual QA follow-up (2026-12-25).** Headless Chrome checks of the
+built PR site at 1280 px, 768 px, 375 px and 200 % zoom found and fixed four
+reader-facing issues: RTL horizontal overflow from the theme's off-left skip
+link, a 14 px mobile root that shrank body text and table cells, the shared
+English footer sentence not being direction-isolated on Arabic pages, and the
+font README being published as a sidebar page. The English search placeholder
+also uses the shorter site title. Post-fix checks show zero horizontal overflow,
+zero broken internal links, local fonts loaded, visible keyboard focus, and
+matching English/Arabic routes. No scientific data, model measurements,
+workbooks or the archived ESA key/source captures were touched.
