@@ -201,7 +201,8 @@ html[dir="rtl"] .side-bar + .main {
     margin-right: $nav-width-md;
   }
   @include mq(lg) {
-    margin-right: max(
+    // Just the Docs pins Sass 3.7; capital Max() preserves the CSS function.
+    margin-right: Max(
       #{$nav-width},
       calc((100% - #{$nav-width + $content-width}) / 2 + #{$nav-width})
     );
