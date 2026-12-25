@@ -1,6 +1,6 @@
 ---
 title: "التقارير"
-layout: default
+layout: localized
 permalink: /ar/reports/
 has_toc: false
 lang: ar

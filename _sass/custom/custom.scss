@@ -158,6 +158,23 @@ a:hover,
 html[lang="ar"] .site-nav-language--en { display: none !important; }
 html:not([lang="ar"]) .site-nav-language--ar { display: none !important; }
 
+.page-language--ar {
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.9;
+}
+.page-language--ar table { direction: rtl; }
+.page-language--ar pre,
+.page-language--ar pre code,
+.page-language--ar code,
+.page-language--ar [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
 html[lang="ar"] body,
 html[lang="ar"] .side-bar,
 html[lang="ar"] .main-header,

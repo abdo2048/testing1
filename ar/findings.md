@@ -1,6 +1,6 @@
 ---
 title: "سجل الأدلة الكامل"
-layout: default
+layout: localized
 permalink: /ar/findings/
 has_toc: false
 lang: ar

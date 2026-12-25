@@ -1,6 +1,6 @@
 ---
 title: "جودة البيانات"
-layout: default
+layout: localized
 permalink: /ar/reports/qc/
 has_toc: false
 lang: ar

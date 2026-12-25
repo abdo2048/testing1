@@ -1,6 +1,6 @@
 ---
 title: "مقارنة salatcalendar.com والهيئة"
-layout: default
+layout: localized
 permalink: /ar/reports/salatcalendar-vs-esa/
 has_toc: false
 lang: ar

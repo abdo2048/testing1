@@ -1,6 +1,6 @@
 ---
 title: "إعادة بناء طريقة الحساب"
-layout: default
+layout: localized
 permalink: /ar/reports/reverse-engineering/
 has_toc: false
 lang: ar

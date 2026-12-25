@@ -1,7 +1,16 @@
 {% assign page_lang = page.lang | default: site.lang | default: "en" %}
 {% assign page_direction = page.direction | default: "ltr" %}
 <script>
-  // Set language and reading direction before the document body is rendered.
+  // Set document language/direction before the page body is rendered. Arabic
+  // content also carries its own lang/dir wrapper as a no-JavaScript fallback.
   document.documentElement.setAttribute("lang", {{ page_lang | jsonify }});
   document.documentElement.setAttribute("dir", {{ page_direction | jsonify }});
 </script>
+{% if page_lang == "ar" %}
+<noscript>
+  <style>
+    .site-nav-language--en { display: none !important; }
+    .site-nav-language--ar { display: block !important; direction: rtl; text-align: right; }
+  </style>
+</noscript>
+{% endif %}

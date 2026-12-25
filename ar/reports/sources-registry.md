@@ -1,6 +1,6 @@
 ---
 title: "سجل المصادر"
-layout: default
+layout: localized
 permalink: /ar/reports/sources-registry/
 has_toc: false
 lang: ar

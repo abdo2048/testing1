@@ -1,6 +1,6 @@
 ---
 title: "الملخص التنفيذي"
-layout: default
+layout: localized
 permalink: /ar/reports/executive-summary/
 has_toc: false
 lang: ar

@@ -1,6 +1,6 @@
 ---
 title: "التنزيلات"
-layout: default
+layout: localized
 permalink: /ar/downloads/
 has_toc: false
 lang: ar

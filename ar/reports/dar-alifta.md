@@ -1,6 +1,6 @@
 ---
 title: "دار الإفتاء والهيئة"
-layout: default
+layout: localized
 permalink: /ar/reports/dar-alifta/
 has_toc: false
 lang: ar

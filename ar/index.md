@@ -1,6 +1,6 @@
 ---
 title: "الرئيسية"
-layout: default
+layout: localized
 permalink: /ar/
 has_toc: false
 lang: ar

@@ -1,6 +1,6 @@
 ---
 title: "الادعاءات"
-layout: default
+layout: localized
 permalink: /ar/reports/claims/
 has_toc: false
 lang: ar
