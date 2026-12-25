@@ -12,10 +12,19 @@ translation_status: pending
 # ESA Prayer Times — Reverse Engineering Findings
 
 **Target:** https://www.esa.gov.eg (الهيئة المصرية العامة للمساحة)
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-25
 **Status:** live-verified recon; all numbers below come from real requests made on the dates shown.
 
 > This is a living document. Add new findings under "Changelog" at the bottom.
+
+> **Chronology note on “held-out 2027” in earlier entries.** This evidence trail preserves
+> date-stamped experiments from earlier model versions. Some D-023 through D-029
+> entries accurately describe the 2027 data as held out from the method available
+> at that time. D-030 later consulted the same calendar once to choose the Asr
+> convention for v2.1. Therefore the current v2.1 result is **forward validation,
+> not a blind test**: 2027 was excluded from numerical parameter fitting but was
+> used once for method selection. The next untouched calendar is 2028; see
+> `reports/claims.md` C-09 and `reports/reverse-engineering.md` §8.5.
 
 ---
 
