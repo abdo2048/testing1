@@ -2104,6 +2104,15 @@ The procedure, `scripts/pdf685_final.mjs`: build the full **72 × 79 matrix** (e
 
 ### 19.7 The model result, and why 84.91 % is not a miss
 
+> **Historical 2027 experiment — not the current model result.** This subsection
+> preserves the earlier PDF-block comparison, scored with a pre-v2.1
+> reconstruction. Its 84.91 % exact rate and the residual figures below are
+> historical experiment results, not the current model's headline accuracy or
+> residual profile. D-030 later consulted the 2027 calendar once to select the
+> Asr convention, so 2027 is now described as forward validation, not a blind
+> or untouched test. See `reports/reverse-engineering.md` §8.5 for v2.1
+> results and FINDINGS §§12.16–12.17 for the corrected residual audit.
+
 ```
 blocks assigned : 69 of 72
 values compared : 150,636
@@ -2124,7 +2133,7 @@ within ±1 min   : 150,627 / 150,636 = 99.99 %
 
 Read this against §19.4. The leaked table is now known to be the Authority's own output, value for value. So this table is not a statement about the leak at all — **it is a statement about our reconstruction**, and the correct reading of 84.91 % is "our model reproduces the Authority's printed minute on five values in six, and is within one minute on essentially all of them."
 
-That is exactly what the model achieves on the archive it was fitted to: 80.24 % exact / 99.667 % ±1 over 696,894 values (§12.3), 81.20 % on the clean era. The 2027 table, unseen at fit time, scores marginally *better* than the fitting data — which is what a correct re-implementation of a deterministic algorithm looks like.
+That 80.24 % figure is the earlier noon-evaluated model's archive score (696,894 values; §12.3), while 81.20 % was its clean-period per-city result. The 2027 table had not been included in the original parameter fit, but D-030 later consulted it once when choosing the Asr convention. The project therefore reports 2027 as forward validation — not a blind or untouched final test — and the current v2.1 results are tabulated in `reports/reverse-engineering.md` §8.5.
 
 **Dhuhr at 97.81 % is the ceiling, not a weakness.** Dhuhr is solar noon, and it is the one prayer the model reproduces almost perfectly in the archive too (94.7 %, §12). Its high value confirms the DST window and the 12-hour-clock handling are both correct: get either wrong and Dhuhr collapses.
 
@@ -2141,7 +2150,7 @@ That is exactly what the model achieves on the archive it was fitted to: 80.24 %
 
 Floor and ceil both land near 50 % — a coin flip — while round lands at the same figures the model already produces. **The Authority rounds to the nearest minute; there is no truncation convention and nothing to correct.** Mean residual (table − rounded raw) is Fajr −0.031, Sunrise −0.042, Dhuhr +0.011, Asr +0.011, Maghrib +0.060, Isha +0.035 minutes — all effectively zero. The `+1` shoulder is ordinary rounding noise, and 15.09 % of values landing one minute off is what a difference of a few seconds around the half-minute boundary produces.
 
-**Maghrib's +0.060 min is the one non-zero residue, and it matches the archive.** It is the ~8-second Maghrib/Isha skew of §9 and §12.4, reappearing in an independent 2027 computation. praytimes.org is the only mainstream source that recommends a 1–3 minute Maghrib precaution, which is the practice this small positive bias is the residue of (§16).
+**Historical interpretation of the old model's Maghrib residual — superseded by D-027.** In this pre-v2.1 experiment, Maghrib's +0.060 min was the largest mean residual and was linked to the old §9 reading of an approximately eight-second Maghrib/Isha skew. The original write-up compared it with a 1–3 minute precaution mentioned by praytimes.org; that was a speculative explanation of an obsolete model residual, not evidence that ESA adopted such a precaution. The corrected v2.1 audit found Maghrib −0.0085 min and Isha +0.0004 min across 696,894 values, and D-027 withdrew the constant afternoon-bias interpretation (FINDINGS §§12.16–12.17; `reports/reverse-engineering.md` §8.5).
 
 ### 19.8 The three blocks the model could not place — and what they turned out to be
 

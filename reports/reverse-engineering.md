@@ -297,7 +297,9 @@ Things that are **not** in it, and were looked for specifically:
 
 Three separate measurements, in increasing order of strictness.
 
-### 8.1 One global fit, all 82 cities, all 1,804 harvested dates — `scripts/reconstruct.mjs`
+### 8.1 Historical global-fit baseline — all 82 cities, all 1,804 harvested dates
+
+**Historical baseline — not the current model's residual profile.** This is the global-fit output of the earlier `scripts/reconstruct.mjs` engine. Its per-prayer bias estimates predate the event-instant correction and the current v2.1 model documented in §§8.4–8.5. Keep the table as a record of that earlier diagnostic; do not read its +8-second Maghrib/Isha values as residual biases of v2.1. The current model's residual means are reported in §8.5 and FINDINGS §§12.16–12.17.
 
 Parameters fitted once globally (not per era, not per city): 19.5° / 17.5° / −0.833° / Shafi Asr, city coordinates from the archive-wide inversion.
 
@@ -311,13 +313,13 @@ Parameters fitted once globally (not per era, not per city): 19.5° / 17.5° / �
 | Isha | +8 s | 70.02 % | 68.49 % |
 | **Total** | | **76.72 %** | |
 
-The biases are **seconds**, not minutes. That is the crucial number: the model is not systematically wrong anywhere. It is wrong by single-digit seconds, which matters only because the output is rounded to 60-second buckets.
+In this historical baseline, the biases are **seconds**, not minutes. They describe how this earlier engine fell around 60-second rounding buckets; they are not evidence of a persistent offset in the current v2.1 model.
 
-Note Asr's bias is **+4 s**, not the ~15 minutes a wrong shadow rule would produce. That alone settles the Asr question (§10).
+Asr's baseline bias is **+4 s**, not the ~15 minutes a wrong shadow rule would produce. That remains useful context for the Asr question (§10), but the current model's measured residuals are in §8.5.
 
-### 8.2 Era-aware fit — models what ESA actually published
+### 8.2 Period-specific coordinate fit — models what ESA's published times imply
 
-ESA changed its coordinate table several times (§12). A **coordinate era** here is a period during which a given city's effective stored coordinate set stayed stable; the boundaries can differ by city. A single global fit cannot be right across all of them. Refitting longitude and latitude **per city per era** — which models what ESA's own database actually held at each point in time — is the right shape for the fit, and `scripts/eras.mjs` scores it. On the 696,894-value sample it returns **80.24 % exact / 99.667 % within ±1 minute**.
+ESA's published times imply that the effective coordinates for some cities changed several times (§12). A **coordinate era** is a period during which the effective coordinates inferred from a given city's published prayer times remain stable; this is an inference from the outputs, not a direct inspection of ESA's internal coordinate database. A single global fit cannot be right across all such periods. Refitting longitude and latitude **per city per period** models the effective positions implied by ESA's published times, and `scripts/eras.mjs` scores that reconstruction. On the 696,894-value sample it returns **80.24 % exact / 99.667 % within ±1 minute**.
 
 That figure is correct arithmetic for the model it scores, and it was the project's headline until the evaluation instant of the declination was examined (§8.4). The corrected model, `scripts/eras_v2.mjs`, scores the same sample at **89.25 % exact / 99.82 % within ±1 minute** and, on 2027 forward-validation data, **96.93 % exact / 99.998 %** on the clean 75-city subset of the Authority's own calendar (93.24 % / 96.61 % over all 78 cities). The models are reported side by side in §8.5, so no reader has to guess which number belongs to which method.
 
@@ -387,9 +389,11 @@ Two defects in the 2027 block constrain how that block may be read. Three cities
 
 ---
 
-## 9. What the leftover disagreement actually is
+## 9. Historical residual histogram — the earlier noon-evaluated model
 
-Because the model has no meaningful bias, the interesting information is in the *shape* of the ±1-minute residuals. `scripts/reconstruct.mjs` prints the full histogram; the counts at ±1 minute are:
+**Historical diagnostic — superseded for current-model interpretation.** This section preserves the residual histogram from the earlier `scripts/reconstruct.mjs` / noon-evaluated baseline. Its ±1-minute count asymmetries and the +8-second Maghrib/Isha reading are **not** measurements of the current v2.1 engine. D-027 re-tested the corrected model across all 696,894 historical values and withdrew the constant afternoon-bias claim: the fitted residual means are Fajr +0.0132, Sunrise +0.0074, Dhuhr −0.0004, Asr −0.0127, Maghrib −0.0085, and Isha +0.0004 minutes. See §8.5 and FINDINGS §§12.16–12.17. The table below remains as a record of what the earlier engine produced, not as the current model's leftover disagreement.
+
+In that earlier reconstruction, the overall mean was not the most informative feature; the interesting information appeared in the *shape* of the ±1-minute residuals. `scripts/reconstruct.mjs` prints the full historical histogram; the counts at ±1 minute are:
 
 | Prayer | −1 min | +1 min | Ratio | Reading |
 |---|---:|---:|---|---|
@@ -411,9 +415,9 @@ So the documented 1975 Egyptian margin has been **dropped** by the time of this 
 
 **Rejected: "ESA's Asr uses a different shadow rule."** See §10.
 
-**Accepted, and since identified: the model evaluated the sun too early.** The remaining asymmetry is `+8 s` for Maghrib and Isha, `+4 s` for Asr, `−4 s` for Fajr and Sunrise. Eight seconds is not a margin anybody could intend; it is the size of an unspecified last-digit convention. The candidate offered here originally was that ESA computes the equation of time at a slightly different epoch — at 0h UT instead of at the moment of the event. That guess was in the right direction and the corrected model makes it precise: §8.4 shows that evaluating the declination **and** the equation of time at each prayer's own instant, rather than once at local noon, is worth more than eight points of exactness and removes this asymmetry.
+**Historical explanation, superseded by the corrected residual audit.** In this earlier baseline, the apparent asymmetry was recorded as `+8 s` for Maghrib and Isha, `+4 s` for Asr, and `−4 s` for Fajr and Sunrise. The original interpretation pointed to evaluating solar quantities at the wrong instant; §8.4 describes the event-instant correction that improved the model. Those old +8-second values must not be carried forward as a remaining v2.1 offset: D-027 re-tested the corrected engine across all 696,894 historical values and withdrew the constant afternoon-bias claim. See §8.5 and FINDINGS §§12.16–12.17.
 
-The asymmetry in this table is therefore a *symptom* of the evaluation-instant error rather than a separate convention to be explained. The histogram itself stands: it is what a noon-evaluated model produces, and its near-perfect Sunrise symmetry is still the evidence that the horizon is right.
+This histogram remains a faithful record of the earlier engine's residuals, including its Sunrise symmetry; it is not a histogram of current-model residuals. Under v2.1 the fitted means are close to zero for all six prayers (see §8.5 and D-027), so the +8-second reading is superseded.
 
 **An honest caveat.** Latitude was fitted from `Maghrib − Sunrise`, so any error in the assumed −0.833° horizon is partly absorbed into the fitted latitude rather than appearing as a time residual. That is why §6.3 needed the independent 2015 example to confirm the horizon convention — the archive alone cannot fully separate the two.
 

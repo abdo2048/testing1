@@ -61,14 +61,16 @@ Its result, and the number everything else in this repository hangs from:
 | historical sample (period-specific city coordinates), 116,149 rows / 696,894 values | **89.25 %** | **99.82 %** |
 | 2027 forward validation (consulted once for D-030 method selection), clean 75-city subset, 164,250 values | **96.93 %** | **99.998 %** |
 
-A **coordinate era** is a period during which a given city's effective stored
-coordinate set stayed stable, not a prayer-time method. Boundaries can differ
-from city to city, so the broad archive picture — an early-2022 pilot table,
-corrected 2023 coordinates, the May–December 2023 regression, and the
-2024-onward clean table (§12) — is only an outline; for example, the May 2023
-regression rolled out in staggered steps during 3–18 May. The *historical
-sample* (also called the *era-aware sample* in §8.2 and §12) scores each row
-with the coordinates in force for that city on that date; it runs from
+A **coordinate era** is a period during which the effective coordinates
+inferred from a given city's published prayer times remain stable; this is an
+inference from ESA's outputs, not a direct read of the Authority's internal
+coordinate database. Boundaries can differ from city to city, so the broad
+archive picture — an early-2022 pilot solution, corrected 2023 positions, the
+May–December 2023 regression, and the 2024-onward clean solution (§12) — is only
+an outline; for example, the May 2023 regression rolled out in staggered steps
+during 3–18 May. The *historical sample* (also called the *era-aware sample* in
+§8.2 and §12) scores each row with the effective coordinates inferred for that
+city and date; it runs from
 2022-01-01 to the 2026-12-09 scoring cutoff, less 334 single-city `منوف` rows
 that cannot be timezone-anchored (§8.2, §12.9).
 

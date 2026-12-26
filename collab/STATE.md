@@ -420,11 +420,13 @@ the withdrawn ~8-second afternoon bias as an open limit, and QC wording could
 read as if the full 23-combination browser pass had been repeated after the
 documentation-only deployment. `reports/README.md` and
 `reports/executive-summary.md` now record the bias as withdrawn and leave only
-the unexplained eastward coordinate offset open; the historical discussion in
-`FINDINGS.md` and `reports/reverse-engineering.md` is left intact. The sample
-label is now **historical sample (period-specific city coordinates)** with
-“coordinate era” defined per city and a note that transition dates can differ
-by city. `reports/qc.md` distinguishes the browser pass against the live
+the unexplained eastward coordinate offset open; the detailed discussions in `FINDINGS.md` and
+`reports/reverse-engineering.md` were retained but explicitly marked as
+historical where their pre-v2.1 residual interpretation could be mistaken for
+current findings. The sample label is now **historical sample (period-specific
+city coordinates)**, with “coordinate era” defined as an inference from each
+city's published times rather than a direct read of ESA's internal database;
+transition dates can differ by city. `reports/qc.md` distinguishes the browser pass against the live
 `72814b7` site from the `/reports/` spot-check of the documentation-only
 `8115dce` deployment. No archive rows, model numbers, workbooks or code
 changed. The local main working tree was updated after this review and pushed
